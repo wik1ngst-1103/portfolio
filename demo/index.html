@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lê Thanh Sơn · Full Stack Developer</title>
+<meta name="description" content="Lê Thanh Sơn (WiK1ngST), Full Stack Developer tại Hà Nội: React, NestJS, MongoDB, Redis, Docker, Kubernetes." />
+<meta name="theme-color" content="#121110" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+</head>
+<body>
+<a class="skip" href="#about" data-t="skip"></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></symbol>
+  <symbol id="i-inspect" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5"/><path d="M12 12l8 3-3.5 1.5L15 20z" fill="currentColor"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.5 2 10.5 3.5 10.5 6v2H8v3h2.5v11H14V11h2.6L17 8z"/></symbol>
+  <symbol id="i-dc" viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 5.3A16.5 16.5 0 0 0 15.2 4l-.5 1a15 15 0 0 0-5.4 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C2.2 9.2 1.5 13 1.8 16.7a16.6 16.6 0 0 0 5 2.5l1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.8 11.8 0 0 0 11 0l.4.3-1.7.8 1 1.7a16.5 16.5 0 0 0 5-2.5c.4-4.3-.7-8-2.9-11.4zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></symbol>
+</svg>
+
+<header class="topbar">
+  <a class="logo" href="#top" aria-label="WiK1ngST">WiK1ngST</a>
+  <nav class="links" id="nav" aria-label="Sections"></nav>
+  <div class="tools">
+    <button class="tool" id="inspect-btn" type="button" aria-pressed="false"><svg><use href="#i-inspect"/></svg><span data-t="inspect"></span></button>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero: name, pitch, and the live request trace -->
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <p class="role" data-t="role"></p>
+      <h1 class="name">Lê Thanh Sơn</h1>
+      <p class="lede" data-t="lede"></p>
+      <div class="actions">
+        <a class="btn solid" href="#work"><span data-t="ctaWork"></span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="#contact" data-t="ctaContact"></a>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="trace-canvas" aria-hidden="true"></canvas>
+      <div class="labels" id="trace-labels"></div>
+      <div class="node-card" id="node-card" hidden></div>
+      <p class="stage-fallback" id="trace-fallback" hidden data-t="noWebgl"></p>
+    </div>
+
+    <div class="console" id="console">
+      <div class="console-head">
+        <h2 data-t="traceTitle"></h2>
+        <button class="mini" id="replay" type="button" data-t="replay"></button>
+      </div>
+      <p class="hint" data-t="traceHint"></p>
+      <div class="reqs" id="reqs" role="tablist"></div>
+      <p class="req-note" id="req-note"></p>
+      <div class="wf" id="wf"></div>
+      <p class="fine" data-t="traceNote"></p>
+    </div>
+  </section>
+
+  <section class="sec about" id="about">
+    <figure class="portrait" id="portrait">
+      <div class="frame" id="portrait-frame">
+        <canvas id="portrait-canvas" aria-hidden="true"></canvas>
+        <img id="portrait-img" src="portrait.jpg" width="416" height="520" alt="" />
+      </div>
+      <figcaption>
+        <span class="mono" id="bytes">0 B</span>
+        <span data-t="portraitCap"></span>
+        <button class="mini" id="reassemble" type="button" data-t="reassemble"></button>
+      </figcaption>
+    </figure>
+    <div class="about-body">
+      <h2 class="sl" data-t="aboutTitle"></h2>
+      <p class="big" data-t="aboutText"></p>
+      <dl class="facts" id="facts"></dl>
+      <div class="gh" id="gh">
+        <div><b id="gh-repos">—</b><span data-t="ghRepos"></span></div>
+        <div><b id="gh-foll">—</b><span data-t="ghFollowers"></span></div>
+        <div class="wide"><b id="gh-last" class="small">—</b><span data-t="ghLast"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="exp">
+    <div class="head"><h2 class="sl" data-t="expTitle"></h2><p data-t="expDesc"></p></div>
+    <div class="graph" id="graph"><svg class="rails" id="rails" aria-hidden="true"></svg><ol class="jobs" id="jobs"></ol></div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="head"><h2 class="sl" data-t="workTitle"></h2><p data-t="workDesc"></p></div>
+    <ol class="projects" id="projects"></ol>
+    <p class="fine" data-t="workFoot"></p>
+  </section>
+
+  <section class="sec" id="skills">
+    <div class="head"><h2 class="sl" data-t="skillsTitle"></h2><p data-t="skillsDesc"></p></div>
+    <div class="spec" id="spec"></div>
+    <p class="fine" data-t="skillsFoot"></p>
+  </section>
+
+  <section class="sec" id="oss">
+    <div class="head"><h2 class="sl" data-t="ossTitle"></h2><p data-t="ossDesc"></p></div>
+    <article class="atlas" id="atlas"></article>
+    <div class="oss" id="oss-list"></div>
+  </section>
+
+  <section class="sec" id="awards">
+    <div class="head"><h2 class="sl" data-t="awardsTitle"></h2><p data-t="awardsDesc"></p></div>
+    <div class="ledger" id="ledger"></div>
+  </section>
+
+  <section class="sec contact" id="contact">
+    <svg class="signal" id="signal" aria-hidden="true"></svg>
+    <div class="call">
+      <h2 class="sl" data-t="callTitle"></h2>
+      <p data-t="callDesc"></p>
+      <div class="mailrow"><a class="mail" id="mail" href="#"></a><button class="mini" id="copy" type="button"><svg><use href="#i-copy"/></svg><span data-t="copy"></span></button></div>
+      <div class="socials" id="socials"></div>
+    </div>
+    <div class="log">
+      <h3 data-t="logTitle"></h3>
+      <ol id="events"><li class="skel"></li><li class="skel"></li><li class="skel"></li></ol>
+    </div>
+  </section>
+
+  <footer class="foot"><span data-t="foot"></span><span class="mono">REV 2026.12</span></footer>
+</main>
+
+<div class="inspect-layer" id="inspect-layer" hidden><div class="box m"></div><div class="box p"></div><div class="box c"></div><div class="tip mono"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
