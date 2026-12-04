@@ -12,7 +12,7 @@ Static, no build step. Open `demo/index.html` through any static server (the `/a
 | `js/main.js` | Rendering, language switch, wiring |
 | `js/trace.js` | Request playback clock, picker and span waterfall (works without WebGL) |
 | `js/trace-scene.js` | three.js view of the stack that follows the trace player |
-| `js/portrait.js` | Portrait reassembled from pixel "packets" (three.js points) |
+| `js/scroll.js` | Scroll-driven pieces: progress rail, Plan Atlas story, horizontal projects, rolling year |
 | `js/inspect.js` | DevTools-style Inspect mode |
 | `js/signal.js` | Signal lines behind the contact block |
 | `js/fx.js` | Shared helpers: reveal on scroll, slice headings, theme, visibility |

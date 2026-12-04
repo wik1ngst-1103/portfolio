@@ -4,10 +4,13 @@
 import { LANGS, GH_USER, EMAIL, SOCIALS, FACTS, I18N, OSS, PLAN_ATLAS } from "../data/site.js";
 import { JOBS, PROJECTS, SPEC, ACH } from "../data/content.js";
 import { LAYERS, NODES, REQUESTS } from "../data/system.js";
-import { reveal, sliceHeading, watchVisible, reduced, esc, clamp } from "./fx.js";
+import { reveal, sliceHeading, watchVisible, reduced, esc } from "./fx.js";
 import { createTrace } from "./trace.js";
 import { initInspect } from "./inspect.js";
 import { initSignal } from "./signal.js";
+import { initScroll, countUp } from "./scroll.js";
+
+document.documentElement.classList.add("js");
 
 // ---------- language ----------
 let lang = "vi";
@@ -27,130 +30,51 @@ function toast(msg) {
 }
 
 // ---------- static copy ----------
-const SECTIONS = ["about", "exp", "work", "skills", "oss", "awards", "contact"];
+const SECTIONS = ["oss", "about", "exp", "work", "skills", "awards", "contact"];
 function renderStatic() {
   document.documentElement.lang = lang;
   document.title = t("pageTitle");
   document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
   document.querySelectorAll("h2.sl").forEach(sliceHeading);
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  $("#portrait-img").alt = t("portraitAlt");
   $("#nav").innerHTML = SECTIONS.map((id) => `<a href="#${id}">${esc(t("nav")[id])}</a>`).join("");
+  $("#hud").innerHTML = ["hero", ...SECTIONS].map((id) => `<a href="#${id}" data-id="${id}"><span>${esc(t("nav")[id])}</span><i></i></a>`).join("") + `<div class="pct" id="pct">0%</div>`;
   $("#facts").innerHTML = FACTS.map((f) => `<dt>${esc(L(f.k))}</dt><dd${f.next ? ' class="next"' : ""}>${esc(L(f.v))}</dd>`).join("");
   $("#mail").textContent = EMAIL; $("#mail").href = "mailto:" + EMAIL;
   $("#socials").innerHTML = SOCIALS.map((s) => `<a class="btn" href="${s.href}" target="_blank" rel="noopener">${icon(s.id)}${esc(s.label)}</a>`).join("");
 }
 
-// ---------- experience: commit graph ----------
-function renderJobs() {
-  $("#jobs").innerHTML = JOBS.map((j, i) => `
-    <li class="job">
-      <button type="button" aria-expanded="false" aria-controls="job-${i}">
-        <span class="when">${esc(L(j.when))}</span>
-        <span class="co">${esc(j.co)}${j.now ? `<em>${esc(t("now"))}</em>` : ""}</span>
-        <span class="rl">${esc(L(j.role))} · ${esc(L(j.project))}</span>
-        <span class="pm">${icon("plus")}</span>
-      </button>
-      <div class="body" id="job-${i}"><div><div class="inner">
-        <div><p>${esc(L(j.brief))}</p>${tags(j.skills)}</div>
-        <ul class="dots">${L(j.obj).map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
-      </div></div></div>
-    </li>`).join("");
-  document.querySelectorAll(".job > button").forEach((b) => b.addEventListener("click", () => {
-    const open = b.getAttribute("aria-expanded") !== "true";
-    b.setAttribute("aria-expanded", open); b.parentElement.classList.toggle("open", open);
-  }));
-}
-
-// Trunk through every job node; freelance (2021 → now) forks off and runs alongside to the top.
-function drawRails() {
-  const svg = $("#rails"), graph = $("#graph");
-  const narrow = graph.clientWidth < 560;
-  const xT = narrow ? 12 : 20, xB = narrow ? 30 : 44;
-  const ys = [...document.querySelectorAll(".job > button")].map((b) => b.offsetTop + 34);
-  if (!ys.length) return;
-  const iF = JOBS.findIndex((j) => j.co === "Freelance");
-  const y0 = ys[0], yN = ys.at(-1);
-  let html = `<path d="M${xT} ${y0} V${yN}"/><path class="draw" pathLength="1" d="M${xT} ${y0} V${yN}"/>`;
-  if (iF >= 0) {
-    const yF = ys[iF], d = `M${xT} ${yF} C${xT} ${yF - 28} ${xB} ${yF - 28} ${xB} ${yF - 56} V${y0}`;
-    html += `<path d="${d}"/><path class="draw br" pathLength="1" d="${d}"/><circle class="now" cx="${xB}" cy="${y0}" r="5"/>`;
-  }
-  html += ys.map((y, i) => `<circle${JOBS[i].now ? ' class="now"' : ""} cx="${xT}" cy="${y}" r="6"/>`).join("");
-  svg.innerHTML = html;
-  scrollRails();
-}
-function scrollRails() {
-  const g = $("#graph").getBoundingClientRect();
-  const p = reduced.matches ? 1 : clamp((innerHeight * 0.75 - g.top) / g.height);
-  document.querySelectorAll("#rails .draw").forEach((path) => { path.style.strokeDasharray = "1"; path.style.strokeDashoffset = String(1 - p); });
-}
-
-// ---------- projects ----------
-function renderProjects() {
-  const max = Math.max(...PROJECTS.map((p) => parseInt(p.commits.replace(/\D/g, ""), 10)));
-  $("#projects").innerHTML = PROJECTS.map((p, i) => {
-    const n = parseInt(p.commits.replace(/\D/g, ""), 10);
-    return `<li class="proj">
-      <div class="ct"><b>${esc(p.commits)}</b><span>${esc(t("commits"))}</span><div class="meter" style="--v:${(n / max).toFixed(3)}"><i></i></div></div>
-      <div>
-        <h3>${esc(L(p.title))}${p.active ? `<em>${esc(t("now"))}</em>` : ""}</h3>
-        <p>${esc(L(p.brief))}</p>${tags(p.skills)}
-        <button class="mini more" type="button" aria-expanded="false" aria-controls="pj-${i}">${icon("plus")}<span>${esc(t("more"))}</span></button>
-        <div class="body" id="pj-${i}"><div><ul class="dots">${L(p.obj).map((o) => `<li>${esc(o)}</li>`).join("")}</ul><div class="out">${esc(L(p.reward))}</div></div></div>
-      </div></li>`;
-  }).join("");
-  document.querySelectorAll(".proj .more").forEach((b) => b.addEventListener("click", () => {
-    const open = b.getAttribute("aria-expanded") !== "true";
-    b.setAttribute("aria-expanded", open); b.closest(".proj").classList.toggle("open", open);
-    b.querySelector("span").textContent = t(open ? "less" : "more");
-  }));
-}
-
-// ---------- skills ----------
-function renderSpec() {
-  $("#spec").innerHTML = SPEC.map((c) => {
-    const avg = Math.round(c.rows.reduce((s, r) => s + r[1], 0) / c.rows.length);
-    return `<div class="col"><h3>${esc(L(c.g))}<span>${t("avg")} ${avg}</span></h3>${c.rows.map(([n, v], r) => {
-      const on = Math.round(v / 10);
-      return `<div class="srow"><span>${esc(L(n))}</span><span class="bar" role="img" aria-label="${esc(L(n))}: ${v}/100">${Array.from({ length: 10 }, (_, k) => `<i${k < on ? ' class="on"' : ""} style="--k:${r * 10 + k}"></i>`).join("")}</span><span class="n">${v}</span></div>`;
-    }).join("")}</div>`;
-  }).join("") + `<div class="next-box"><h3>${esc(t("nextTitle"))}</h3><p>${esc(t("nextDesc"))}</p></div>`;
-}
-
-// ---------- open source: Plan Atlas + others ----------
-let film = PLAN_ATLAS.films[0], ladderTimer = 0, atlasSeen = false;
+// ---------- open source: Plan Atlas ----------
+let film = PLAN_ATLAS.films[0];
 function renderAtlas() {
   const A = PLAN_ATLAS;
   $("#atlas").innerHTML = `
-    <div class="atlas-top"><span class="pill">${esc(L(A.status))}</span><span class="st">${esc(A.stack)}</span><h3 class="big-name">${esc(A.name)}</h3></div>
-    <p class="tagline">${esc(L(A.tagline))}</p>
-    <div class="atlas-grid">
-      <div>
-        <div class="player" id="player"></div>
-        <div class="films" role="tablist" aria-label="${esc(t("films"))}">${A.films.map((f) => `
-          <button type="button" role="tab" data-id="${f.id}" aria-selected="${f === film}"><b>${esc(L(f.title))}</b><span class="len">${f.len}</span><small>${esc(t(f.muted ? "soundOff" : "soundOn"))}</small></button>`).join("")}</div>
-        <p class="film-lead" id="film-lead"></p>
-      </div>
-      <div>
-        <div class="req-chip">FR-002 <i id="ladder-state"></i></div>
-        <ol class="ladder" id="ladder">${A.ladder.map((s) => `<li><code>${s.s}</code><span>${esc(L(s.d))}</span></li>`).join("")}</ol>
-        <p class="ladder-note">${esc(L(A.ladderNote))}</p>
-        <div class="pa-facts">${A.facts.map((f) => `<div><b>${esc(f.n)}</b><span>${esc(L(f.l))}</span></div>`).join("")}</div>
+    <div>
+      <div class="atlas-top"><span class="pill">${esc(L(A.status))}</span><span class="st">${esc(A.stack)}</span></div>
+      <h3 class="big-name">${esc(A.name)}</h3>
+      <p class="tagline">${esc(L(A.tagline))}</p>
+      <div class="req-chip">FR-002 <i id="ladder-state"></i></div>
+      <ol class="ladder" id="ladder">${A.ladder.map((s) => `<li><code>${s.s}</code><span>${esc(L(s.d))}</span></li>`).join("")}</ol>
+      <div class="pa-facts">${A.facts.map((f) => `<div><b${/^\d+$/.test(f.n) ? ` class="count" data-to="${f.n}"` : ""}>${esc(f.n)}</b><span>${esc(L(f.l))}</span></div>`).join("")}</div>
+    </div>
+    <div>
+      <div class="player" id="player"></div>
+      <div class="films" role="tablist" aria-label="${esc(t("films"))}">${A.films.map((f) => `
+        <button type="button" role="tab" data-id="${f.id}" aria-selected="${f === film}"><b>${esc(L(f.title))}</b><span class="len">${f.len}</span><small>${esc(t(f.muted ? "soundOff" : "soundOn"))}</small></button>`).join("")}</div>
+      <p class="film-lead" id="film-lead"></p>
+      <div class="actions">
+        <a class="btn solid" href="${A.site}" target="_blank" rel="noopener"><span>${esc(t("visit"))}</span>${icon("arrow")}</a>
+        <a class="btn" href="${A.repo}" target="_blank" rel="noopener">${icon("gh")}<span>${esc(t("source"))}</span></a>
       </div>
     </div>
-    <div class="principles">${A.principles.map((p) => `<div><h4>${esc(L(p.t))}</h4><p>${esc(L(p.d))}</p></div>`).join("")}</div>
-    <div class="actions">
-      <a class="btn solid" href="${A.site}" target="_blank" rel="noopener"><span>${esc(t("visit"))}</span>${icon("arrow")}</a>
-      <a class="btn" href="${A.repo}" target="_blank" rel="noopener">${icon("gh")}<span>${esc(t("source"))}</span></a>
-    </div>`;
+    <div class="atlas-hint" aria-hidden="true">${esc(t("scrollHint"))}<i></i></div>`;
+  $("#principles").innerHTML = A.principles.map((p) => `<div><h4>${esc(L(p.t))}</h4><p>${esc(L(p.d))}</p></div>`).join("");
   document.querySelectorAll(".films button").forEach((b) => b.addEventListener("click", () => {
     film = PLAN_ATLAS.films.find((f) => f.id === b.dataset.id);
     document.querySelectorAll(".films button").forEach((x) => x.setAttribute("aria-selected", x === b));
     mountFilm(true);
   }));
   mountFilm(false);
-  stepLadder(reduced.matches ? PLAN_ATLAS.ladder.length - 1 : 0);
 }
 
 function mountFilm(play) {
@@ -165,19 +89,9 @@ function mountFilm(play) {
   if (play) v.play().catch(() => {});
 }
 
-// The FR-002 chip walks the coverage states, then holds on verified and starts over.
-function stepLadder(i) {
-  clearTimeout(ladderTimer);
-  const items = document.querySelectorAll("#ladder li"), last = items.length - 1;
-  items.forEach((li, k) => { li.classList.toggle("cur", k === i); li.classList.toggle("past", k < i); });
-  const st = $("#ladder-state"); if (st) st.textContent = PLAN_ATLAS.ladder[i].s;
-  if (reduced.matches || !atlasSeen) return;
-  ladderTimer = setTimeout(() => stepLadder(i === last ? 0 : i + 1), i === last ? 2800 : 1300);
-}
-
 function renderOss() {
   $("#oss-list").innerHTML = OSS.map((o) => `
-    <article class="oss-row-wrap"><div class="oss-row">
+    <article class="scan"><div class="oss-row">
       <div><span class="st">${esc(t("alsoTool"))} · ${esc(o.stack)}</span><h3>${esc(o.name)}</h3><p>${esc(L(o.desc))}</p>
         <div class="actions"><a class="btn" href="${o.site}" target="_blank" rel="noopener"><span>${esc(t("visit"))}</span>${icon("arrow")}</a><a class="btn" href="${o.repo}" target="_blank" rel="noopener">${icon("gh")}<span>${esc(t("source"))}</span></a></div></div>
       <div class="term" data-lines="${esc(JSON.stringify(o.cmd))}"></div>
@@ -198,17 +112,115 @@ function typeLines(el, lines) {
   step();
 }
 
+// ---------- experience ----------
+function renderJobs() {
+  $("#jobs").innerHTML = JOBS.map((j, i) => `
+    <li class="job">
+      <button type="button" aria-expanded="false" aria-controls="job-${i}">
+        <span class="when">${esc(L(j.when))}</span>
+        <span class="co">${esc(j.co)}${j.now ? `<em>${esc(t("now"))}</em>` : ""}</span>
+        <span class="rl">${esc(L(j.role))} · ${esc(L(j.project))}</span>
+        <span class="pm">${icon("plus")}</span>
+      </button>
+      <div class="body" id="job-${i}"><div><div class="inner">
+        <div><p>${esc(L(j.brief))}</p>${tags(j.skills)}</div>
+        <ul class="dots">${L(j.obj).map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
+      </div></div></div>
+    </li>`).join("");
+  document.querySelectorAll(".job > button").forEach((b) => b.addEventListener("click", () => {
+    const open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", open); b.parentElement.classList.toggle("open", open);
+  }));
+  // big rolling year: four digit columns
+  $("#year").innerHTML = Array.from({ length: 4 }, () => `<span class="dg"><i>${"0123456789".split("").map((d) => `<b>${d}</b>`).join("")}</i></span>`).join("");
+}
+const jobYear = (j) => (L(j.when).match(/\d{4}/) || ["2021"])[0];
+function setYear(i) {
+  const j = JOBS[i]; if (!j) return;
+  [...jobYear(j)].forEach((d, k) => $("#year").children[k]?.firstElementChild.style.setProperty("--n", d));
+  $("#year-co").innerHTML = `${esc(j.co)}<small>${esc(L(j.role))}</small>`;
+}
+
+// Trunk through every job node; freelance (2021 → now) forks off and runs alongside to the top.
+function drawRails() {
+  const svg = $("#rails"), graph = $("#graph");
+  const narrow = graph.clientWidth < 560;
+  const xT = narrow ? 12 : 20, xB = narrow ? 30 : 44;
+  const ys = [...document.querySelectorAll(".job > button")].map((b) => b.offsetTop + 34);
+  if (!ys.length) return;
+  const iF = JOBS.findIndex((j) => j.co === "Freelance");
+  const y0 = ys[0], yN = ys.at(-1);
+  let html = `<path d="M${xT} ${y0} V${yN}"/><path class="draw" pathLength="1" d="M${xT} ${y0} V${yN}"/>`;
+  if (iF >= 0) {
+    const yF = ys[iF], d = `M${xT} ${yF} C${xT} ${yF - 28} ${xB} ${yF - 28} ${xB} ${yF - 56} V${y0}`;
+    html += `<path d="${d}"/><path class="draw br" pathLength="1" d="${d}"/><circle class="now" cx="${xB}" cy="${y0}" r="5"/>`;
+  }
+  html += ys.map((y, i) => `<circle${JOBS[i].now ? ' class="now"' : ""} cx="${xT}" cy="${y}" r="6"/>`).join("");
+  svg.innerHTML = html;
+}
+
+// ---------- projects: panels on a horizontal track ----------
+function renderProjects() {
+  const num = (p) => parseInt(p.commits.replace(/\D/g, ""), 10);
+  const max = Math.max(...PROJECTS.map(num));
+  $("#projects").innerHTML = PROJECTS.map((p) => `
+    <li class="panel${p.active ? " cur-p" : ""}">
+      <div class="ct"><b class="count" data-to="${num(p)}" data-pre="~">${esc(p.commits)}</b><span>${esc(t("commits"))}</span>${p.active ? `<em>${esc(t("now"))}</em>` : ""}</div>
+      <div class="meter" style="--v:${(num(p) / max).toFixed(3)}"><i></i></div>
+      <h3>${esc(L(p.title))}</h3>
+      <p>${esc(L(p.brief))}</p>${tags(p.skills)}
+      <ul class="dots">${L(p.obj).map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
+      <div class="out">${esc(L(p.reward))}</div>
+    </li>`).join("");
+}
+
+// ---------- stack by layer: where each tool was used, derived from the jobs and projects ----------
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function usage(atom) {
+  const a = atom.toLowerCase();
+  const exact = new RegExp(`^${reEsc(a)}(\\s+[\\d.]+)?$`);
+  const inText = new RegExp(`(^|[^\\w])${reEsc(atom)}(?![\\w])`, "i");
+  const hit = (skills, texts) => skills.some((s) => exact.test(s.toLowerCase())) || texts.some((x) => inText.test(x));
+  const out = [];
+  JOBS.forEach((j) => { if (hit(j.skills, [j.brief.en, ...j.obj.en])) out.push({ kind: "job", name: `${j.co} · ${L(j.role)}` }); });
+  PROJECTS.forEach((p) => { if (hit(p.skills, [p.brief.en, ...p.obj.en])) out.push({ kind: "proj", name: L(p.title) }); });
+  return out;
+}
+let picked = "React";
+function renderStack() {
+  $("#spec").innerHTML = SPEC.map((g) => {
+    const atoms = g.rows.flatMap(([n]) => L(n).split(" · "));
+    return `<div class="lrow scan"><h3>${esc(L(g.g))}</h3><div class="chips">${atoms.map((a) => {
+      const n = usage(a).length;
+      return `<button class="chip" type="button" data-a="${esc(a)}" aria-pressed="${a === picked}">${esc(a)}${n ? `<small>${n}</small>` : ""}</button>`;
+    }).join("")}</div></div>`;
+  }).join("");
+  $("#next-box").innerHTML = `<h3>${esc(t("nextTitle"))}</h3><p>${esc(t("nextDesc"))}</p>`;
+  document.querySelectorAll(".chip").forEach((c) => {
+    const pick = () => { picked = c.dataset.a; document.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === c)); renderUsed(); };
+    c.addEventListener("click", pick);
+    c.addEventListener("mouseenter", () => matchMedia("(hover: hover)").matches && pick());
+  });
+  renderUsed();
+}
+function renderUsed() {
+  const list = usage(picked);
+  $("#used").innerHTML = `<span class="lbl">${esc(t("usedIn"))}</span><h3>${esc(picked)}</h3>` + (list.length
+    ? `<span class="cnt">${esc(t("usedCount")(list.length))}</span><ul>${list.map((u, i) => `<li style="--i:${i}"><small>${esc(t(u.kind === "job" ? "jobTag" : "projTag"))}</small>${esc(u.name)}</li>`).join("")}</ul>`
+    : `<p>${esc(t("usedNone"))}</p>`);
+}
+
 // ---------- achievements ----------
 function renderLedger() {
   const years = [];
   ACH.forEach((a) => { let y = years.find((x) => x.y === a.y); if (!y) years.push((y = { y: a.y, items: [] })); y.items.push(a); });
-  $("#ledger").innerHTML = years.map((y) => `<div class="yr rv"><b>${esc(y.y)}</b><ul>${y.items.map((a) => `
+  $("#ledger").innerHTML = years.map((y) => `<div class="yr scan"><b>${esc(y.y)}</b><ul>${y.items.map((a) => `
     <li${a.gold ? ' class="gold"' : ""}><h3>${esc(L(a.title))}</h3><p>${esc(L(a.d))}</p>
     <span class="org">${a.m ? esc(a.m) + "/" + esc(a.y) + " · " : ""}${esc(L(a.org))}${a.link ? ` · <a href="${a.link}" target="_blank" rel="noopener">${esc(t("viewCert"))}</a>` : ""}</span></li>`).join("")}</ul></div>`).join("");
 }
 
 // ---------- GitHub live ----------
-let gh = { user: null, events: null, err: false, done: false };
+let gh = { user: null, events: null, done: false };
 const minsAgo = (d) => Math.max(1, Math.round((Date.now() - new Date(d)) / 60000));
 function renderGitHub() {
   const evs = (gh.events || []).filter((e) => ["PushEvent", "CreateEvent", "WatchEvent", "PullRequestEvent"].includes(e.type)).slice(0, 7);
@@ -217,7 +229,7 @@ function renderGitHub() {
     const repo = e.repo.name.split("/")[1];
     return e.type === "PushEvent" ? ev.push(e.payload.size, repo) : e.type === "CreateEvent" ? ev.create(e.payload.ref_type, repo) : e.type === "WatchEvent" ? ev.star(repo) : ev.pr(repo);
   };
-  if (gh.user) { $("#gh-repos").textContent = gh.user.public_repos; $("#gh-foll").textContent = gh.user.followers; }
+  if (gh.user) { countUp($("#gh-repos"), gh.user.public_repos); countUp($("#gh-foll"), gh.user.followers); }
   const last = $("#gh-last"), list = $("#events");
   if (!gh.done) { last.textContent = t("ghLoading"); return; }
   if (gh.events) {
@@ -268,24 +280,8 @@ startScene().catch(() => { $("#trace-fallback").hidden = false; }).finally(() =>
   watchVisible($("#hero"), (v) => { trace.setVisible(v); scene?.setVisible(v); }, "0px");
 });
 
-// ---------- about: portrait ----------
-let portrait = null;
-watchVisible($("#portrait"), async (v) => {
-  if (v && !portrait && hasWebGL()) {
-    portrait = import("./portrait.js").then(({ createPortrait }) => createPortrait({
-      fig: $("#portrait-frame"), canvas: $("#portrait-canvas"), src: "portrait.jpg", bytesEl: $("#bytes"), button: $("#reassemble"), label: () => t("received"),
-    })).catch(() => null);
-  }
-  (await portrait)?.setVisible(v);
-}, "0px");
-
-// ---------- Plan Atlas: start the ladder and the silent intro film when it comes into view ----------
-watchVisible($("#atlas"), (v) => {
-  if (!v || atlasSeen) return;
-  atlasSeen = true; stepLadder(0);
-  const video = $("#player video"), saveData = navigator.connection?.saveData;
-  if (video && film.muted && !reduced.matches && !saveData) { video.preload = "auto"; video.play().catch(() => {}); }
-}, "-20% 0px");
+// ---------- scroll-driven pieces ----------
+const scroll = initScroll({ sections: ["hero", ...SECTIONS], ladder: PLAN_ATLAS.ladder, jobs: JOBS, setYear, film: () => film });
 
 // ---------- nav, copy, inspect, signal ----------
 const secIO = new IntersectionObserver((ents) => ents.forEach((en) => {
@@ -302,20 +298,19 @@ $("#copy").addEventListener("click", async () => {
 
 initInspect({ button: $("#inspect-btn"), layer: $("#inspect-layer"), toast, message: () => t("inspectOn") });
 initSignal($("#signal"));
-addEventListener("scroll", scrollRails, { passive: true });
-new ResizeObserver(drawRails).observe($("#jobs"));
+new ResizeObserver(() => { drawRails(); scroll.refresh(); }).observe($("#jobs"));
 
 // ---------- boot + language switch ----------
 function renderAll() {
-  renderStatic(); renderJobs(); renderProjects(); renderSpec(); renderAtlas(); renderOss(); renderLedger(); renderGitHub();
-  drawRails(); reveal();
-  document.querySelectorAll("h2.sl").forEach((h) => h.getBoundingClientRect().top < innerHeight && h.classList.add("in"));
+  renderStatic(); renderAtlas(); renderOss(); renderJobs(); renderProjects(); renderStack(); renderLedger(); renderGitHub();
+  drawRails(); reveal(); scroll.refresh();
+  document.querySelectorAll("h2.sl, .scan").forEach((h) => h.getBoundingClientRect().top < innerHeight && h.classList.add("in"));
 }
 renderAll();
 document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
   if (b.dataset.lang === lang) return;
   lang = b.dataset.lang;
   try { localStorage.setItem("lang", lang); } catch { /* ignore */ }
-  renderAll(); trace.relabel(); scene?.relabel(); portrait?.then((p) => p?.relabel());
+  renderAll(); trace.relabel(); scene?.relabel();
   if (!card.hidden) card.hidden = true;
 }));

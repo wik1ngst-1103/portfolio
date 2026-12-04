@@ -16,7 +16,7 @@ const revealIO = new IntersectionObserver((ents) => ents.forEach((e) => {
   revealIO.unobserve(e.target);
 }), { rootMargin: "0px 0px -10% 0px" });
 export function reveal(root = document) {
-  root.querySelectorAll(".rv:not(.in), h2.sl:not(.in), .proj:not(.in), .spec .col:not(.in)").forEach((e) => revealIO.observe(e));
+  root.querySelectorAll(".scan:not(.in), h2.sl:not(.in)").forEach((e) => revealIO.observe(e));
 }
 
 // Splits a heading into three stacked copies, each clipped to one horizontal band.
