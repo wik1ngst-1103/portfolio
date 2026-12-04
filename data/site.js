@@ -8,6 +8,7 @@ export const EMAIL = "thanhson0514@gmail.com";
 
 export const SOCIALS = [
   { id: "gh", label: "GitHub", href: "https://github.com/thanhson0514" },
+  { id: "blog", label: "Tech Blog", href: "https://tech-blog.io/" },
   { id: "fb", label: "Facebook", href: "https://www.facebook.com/lethanhson0514/" },
   { id: "dc", label: "Discord", href: "https://discordapp.com/users/1082880576178114663" },
 ];
