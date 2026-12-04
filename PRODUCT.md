@@ -51,7 +51,8 @@ Personal portfolio of Lê Thanh Sơn (handle WiK1ngST, GitHub `thanhson0514`), a
 - No self-assessed skill scores anywhere (decided December 2026). The stack shows where each tool was used, counted from the jobs and projects data.
 - Request timings in the hero waterfall are illustrative and labelled so.
 - Every animation has a reduced-motion state; the 3D parts are skipped when WebGL is unavailable.
-- Removed: the Valorant block and `/api/valorant`, the game metaphor, the photocopy-wall design, the portrait photo.
+- Removed: the Valorant block and `/api/valorant`, the game metaphor, the photocopy-wall design.
+- The portrait photo is back, at the top of the About side column next to the facts (`assets/portrait.webp`, 600×600 WebP).
 
 ## Brand Commitments
 

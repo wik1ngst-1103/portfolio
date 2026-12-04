@@ -277,6 +277,9 @@ h2.sl > span:nth-child(3) { clip-path: inset(70% 0 0 0); opacity: clamp(0, var(-
 /* ---------- about ---------- */
 .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
 .big { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; color: var(--ink2); max-width: 56ch; margin: 24px 0 0; }
+.portrait { max-width: 420px; margin: 0 0 24px; border: 1px solid var(--line2); background: var(--deep); }
+.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.portrait figcaption { padding: 9px 12px; border-top: 1px solid var(--line2); font: 400 12px var(--m); color: var(--ink3); letter-spacing: 0.02em; }
 .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 20px; margin: 0; border-top: 1px solid var(--line2); }
 .facts dt, .facts dd { margin: 0; padding: 11px 0; border-bottom: 1px solid var(--line); }
 .facts dt { color: var(--ink3); font-size: 14px; }
