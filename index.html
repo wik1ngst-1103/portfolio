@@ -1,1072 +1,174 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Lê Thanh Sơn · Full Stack Developer</title>
 <meta name="description" content="Lê Thanh Sơn (WiK1ngST), Full Stack Developer tại Hà Nội: React, NestJS, MongoDB, Redis, Docker, Kubernetes." />
-<meta name="theme-color" content="#d4ff3a" />
+<meta name="theme-color" content="#121110" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22340%20360%20560%20400%22%3E%3Crect%20x%3D%22340%22%20y%3D%22360%22%20width%3D%22560%22%20height%3D%22400%22%20rx%3D%2240%22%20fill%3D%22%23121110%22/%3E%3Cg%20fill%3D%22%23ff5b1f%22%3E%3Cpath%20d%3D%22M523%20453%20L606%20492%20L650%20492%20L733%20453%20L708%20511%20L548%20511%20Z%20M628%20419%20L660%20462%20L639%20485%20L617%20485%20L596%20462%20Z%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23ece7dc%22%3E%3Cpath%20d%3D%22M369%20521%20L431%20521%20L497%20628%20L568%20538%20L722%20722%20L660%20722%20L572%20604%20L497%20720%20Z%20M772%20523%20L808%20523%20L716%20600%20L812%20722%20L752%20722%20L652%20600%20Z%20M757%20578%20L816%20523%20L870%20523%20L870%20703%20L816%20703%20L816%20578%20Z%22/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<style>
-:root {
-  --paper: #ece8de;
-  --paper-hi: #f5f2ea;
-  --copy-1: #dcd8ce;
-  --copy-2: #cdc9bf;
-  --copy-3: #bfbbb1;
-  --copy-4: #b1ada3;
-  --ink: #111111;
-  --ink-2: #3b3a37;
-  --ink-3: #5d5b56;
-  --lime: #d4ff3a;
-  --lime-ink: #1a2200;
-  --rail: 248px;
-  --side: 340px;
-  --display: "Big Shoulders Display", "Archivo Narrow", sans-serif;
-  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
-  --body: "Archivo", system-ui, sans-serif;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --lift: 0 1px 1px rgba(17, 17, 17, 0.12), 0 6px 14px -6px rgba(17, 17, 17, 0.28);
-  --lift-hi: 0 2px 2px rgba(17, 17, 17, 0.12), 0 14px 28px -10px rgba(17, 17, 17, 0.35);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scrollbar-color: var(--ink-3) var(--copy-1); }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 16px/1.55 var(--body);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-::selection { background: var(--lime); color: var(--ink); }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 5px var(--lime); }
-img { display: block; max-width: 100%; }
-.mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
-
-/* photocopy grain over everything */
-body::after {
-  content: "";
-  position: fixed; inset: 0; z-index: 50; pointer-events: none;
-  opacity: 0.35; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* ---------- shell ---------- */
-.shell { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); min-height: 100vh; }
-.rail {
-  position: sticky; top: 0; height: 100vh;
-  display: flex; flex-direction: column; gap: 28px;
-  padding: 32px 22px 26px 28px;
-  border-right: 1px dashed rgba(17,17,17,0.25);
-}
-.logo { display: block; text-decoration: none; }
-.logo b { display: block; font: 900 46px/0.86 var(--display); letter-spacing: -0.01em; text-transform: uppercase; }
-.logo span { display: block; margin-top: 10px; color: var(--ink-2); }
-.rail nav { display: flex; flex-direction: column; gap: 2px; }
-.rail nav a {
-  position: relative; display: flex; align-items: center; gap: 12px;
-  padding: 9px 12px; text-decoration: none;
-  font: 700 21px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em;
-  transition: background 0.25s var(--ease), transform 0.25s var(--ease);
-}
-.rail nav a svg { width: 18px; height: 18px; flex: none; }
-.rail nav a:hover { background: var(--copy-1); transform: translateX(2px); }
-.rail nav a[aria-current="true"] { background: var(--lime); }
-.lang { display: flex; gap: 0; border: 1.5px solid var(--ink); width: max-content; }
-.lang button { font: 500 12px var(--mono); padding: 7px 12px; border: 0; background: none; cursor: pointer; color: var(--ink); }
-.lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.rail-foot { margin-top: auto; display: flex; flex-direction: column; gap: 16px; }
-.contact-tag { background: var(--ink); color: var(--paper); padding: 16px 16px 18px; position: relative; }
-.contact-tag h3 { margin: 0 0 6px; font: 800 22px/1 var(--display); text-transform: uppercase; color: var(--lime); }
-.contact-tag p { margin: 0 0 12px; font-size: 13px; color: #cfccc4; }
-.mail { display: block; margin: 0 0 14px; color: var(--paper); text-decoration: none; text-transform: none; font-size: 11px; letter-spacing: 0; overflow-wrap: anywhere; border-bottom: 1px solid #55534f; padding-bottom: 8px; }
-.mail:hover { color: var(--lime); }
-.socials { display: flex; gap: 8px; }
-.socials a {
-  width: 34px; height: 34px; display: grid; place-items: center;
-  border: 1px solid #55534f; color: var(--paper); text-decoration: none;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-}
-.socials a:hover { background: var(--lime); color: var(--ink); border-color: var(--lime); }
-.socials svg { width: 16px; height: 16px; }
-.build { color: var(--ink-3); font-size: 11px; }
-
-/* ---------- torn paper primitives ---------- */
-.torn { position: relative; }
-.staple {
-  position: absolute; width: 26px; height: 4px; border-radius: 2px; z-index: 3;
-  background: linear-gradient(180deg, #e4e4e4, #8d8d8d 60%, #b7b7b7);
-  box-shadow: 0 1px 1.5px rgba(0,0,0,0.45);
-}
-.staple::before, .staple::after { content: ""; position: absolute; top: 1px; width: 3px; height: 3px; border-radius: 50%; background: rgba(0,0,0,0.55); }
-.staple::before { left: -3px; } .staple::after { right: -3px; }
-.hole { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle, rgba(0,0,0,0.65) 35%, transparent 70%); z-index: 3; }
-.halftone::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: radial-gradient(rgba(17,17,17,0.55) 0.9px, transparent 1.2px);
-  background-size: 4px 4px; mix-blend-mode: multiply; opacity: 0.45;
-}
-.reg { position: absolute; width: 18px; height: 18px; pointer-events: none; opacity: 0.7; }
-.reg::before, .reg::after { content: ""; position: absolute; background: currentColor; }
-.reg::before { left: 50%; top: 0; bottom: 0; width: 1px; }
-.reg::after { top: 50%; left: 0; right: 0; height: 1px; }
-.reg i { position: absolute; inset: 4px; border: 1px solid currentColor; border-radius: 50%; }
-.barcode { height: 34px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 12px, var(--ink) 12px 13px, transparent 13px 16px); }
-
-/* ---------- wall (first viewport) ---------- */
-.wall { display: grid; grid-template-columns: minmax(0, 1fr) var(--side); gap: 0; min-height: 100vh; }
-.stack { padding: 26px 26px 34px; background: var(--ink); position: relative; display: flex; flex-direction: column; }
-.flyer {
-  position: relative; background: var(--lime); color: var(--ink);
-  padding: 40px 44px 46px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px;
-  min-height: 470px; z-index: 6;
-}
-.flyer h1 {
-  margin: 0; font: 900 clamp(64px, 7.4vw, 96px)/0.86 var(--display);
-  text-transform: uppercase; letter-spacing: -0.01em; text-wrap: balance;
-}
-.flyer h1 em { font-style: normal; display: block; -webkit-text-stroke: 2px var(--ink); color: transparent; }
-.flyer .lede { max-width: 46ch; margin: 22px 0 28px; font-size: 17px; line-height: 1.55; color: var(--lime-ink); }
-.flyer .name { font: 800 26px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; margin: 0 0 20px; display: flex; align-items: center; gap: 12px; }
-.flyer .name::after { content: ""; flex: 0 0 56px; height: 2px; background: var(--ink); }
-.btn {
-  display: inline-flex; align-items: center; gap: 12px; padding: 14px 20px 13px;
-  font: 800 19px/1 var(--display); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none;
-  border: 2px solid var(--ink); cursor: pointer; background: transparent; color: var(--ink);
-  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background 0.2s;
-}
-.btn svg { width: 18px; height: 18px; transition: transform 0.3s var(--ease); }
-.btn:hover { transform: translateY(-2px); box-shadow: var(--lift-hi); }
-.btn:hover svg { transform: translateX(4px); }
-.btn.solid { background: var(--ink); color: var(--paper); }
-.btn.solid svg { color: var(--lime); }
-.actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.flyer .meta { position: absolute; left: 44px; bottom: 16px; color: var(--lime-ink); opacity: 0.75; font-size: 11px; }
-.portrait {
-  position: relative; align-self: stretch; margin: -40px -44px -46px 0;
-  background: var(--lime); overflow: hidden;
-}
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply; }
-.portrait .reg { right: 16px; top: 16px; color: var(--ink); }
-.portrait .cap { position: absolute; left: 52px; bottom: 14px; background: var(--ink); color: var(--lime); padding: 5px 8px; font-size: 11px; }
-
-.strips { display: flex; flex-direction: column; margin-top: -14px; position: relative; z-index: 5; }
-.strip {
-  position: relative; margin-top: -10px; padding: 26px 30px 22px;
-  display: grid; grid-template-columns: 150px minmax(0,1fr) auto 44px; align-items: center; gap: 22px;
-  cursor: pointer; border: 0; text-align: left; width: 100%; font: inherit; color: var(--ink);
-  transition: transform 0.35s var(--ease), filter 0.35s var(--ease);
-}
-.strip:hover { transform: translateY(-3px) rotate(-0.15deg); filter: drop-shadow(0 10px 10px rgba(0,0,0,0.35)); }
-.strip .when { color: var(--ink-2); }
-.strip .co { font: 900 clamp(34px, 4vw, 54px)/0.9 var(--display); text-transform: uppercase; letter-spacing: -0.005em; }
-.strip .role { text-align: right; color: var(--ink-2); line-height: 1.5; }
-.strip .plus { width: 40px; height: 40px; display: grid; place-items: center; }
-.strip .plus svg { width: 26px; height: 26px; transition: transform 0.4s var(--ease); }
-.strip[aria-expanded="true"] .plus svg { transform: rotate(45deg); }
-.strip.s0 { background: var(--paper-hi); z-index: 5; }
-.strip.s1 { background: var(--copy-1); z-index: 4; }
-.strip.s2 { background: var(--copy-2); z-index: 3; }
-.strip.s3 { background: var(--copy-3); z-index: 2; }
-.strip.s4 { background: var(--copy-4); z-index: 1; }
-.strip .now { display: inline-block; margin-left: 10px; vertical-align: middle; background: var(--lime); padding: 4px 7px 3px; font: 500 11px var(--mono); letter-spacing: 0.06em; }
-.reveal {
-  background: var(--paper-hi); color: var(--ink); margin-top: -8px; padding: 30px 30px 26px;
-  display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 32px;
-  clip-path: inset(0 0 100% 0); max-height: 0; overflow: hidden; padding-top: 0; padding-bottom: 0;
-  transition: clip-path 0.6s var(--ease), max-height 0.6s var(--ease), padding 0.6s var(--ease);
-}
-.reveal.open { clip-path: inset(0 0 0 0); max-height: 900px; padding-top: 30px; padding-bottom: 26px; }
-.reveal p { margin: 0 0 14px; max-width: 62ch; }
-.reveal ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.reveal li { padding-left: 22px; position: relative; font-size: 15px; }
-.reveal li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 12px; height: 2px; background: var(--ink); }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.tag { font: 500 11px/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; padding: 6px 8px 5px; border: 1px solid var(--ink); }
-
-/* side column */
-.side { background: var(--paper); padding: 28px 26px 30px; display: flex; flex-direction: column; gap: 22px; border-left: 1px dashed rgba(17,17,17,0.25); }
-.side-h { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
-.side-h h2 { margin: 0; font: 800 26px/1 var(--display); text-transform: uppercase; }
-.side-h a { font: 500 12px var(--mono); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
-.drop { display: grid; grid-template-columns: 74px minmax(0,1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(17,17,17,0.18); }
-.drop .chip { aspect-ratio: 1; padding: 6px; display: grid; place-content: center; text-align: center; font: 900 30px/0.9 var(--display); text-transform: uppercase; }
-.drop .chip small { display: block; font: 500 10px var(--mono); margin-top: 6px; letter-spacing: 0.06em; }
-.drop .chip.lime { background: var(--lime); }
-.drop .chip.gray { background: var(--copy-2); }
-.drop h3 { margin: 0 0 4px; font: 800 24px/1 var(--display); text-transform: uppercase; }
-.drop p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
-.minibtns { display: flex; gap: 6px; }
-.minibtns a { font: 500 11px/1 var(--mono); padding: 7px 9px 6px; border: 1.5px solid var(--ink); text-decoration: none; text-transform: uppercase; transition: background 0.2s; }
-.minibtns a:first-child { background: var(--lime); }
-.minibtns a:hover { background: var(--ink); color: var(--paper); }
-.live { background: var(--ink); color: var(--paper); padding: 26px 20px 18px; position: relative; margin-top: 8px; }
-.live h3 { margin: 0 0 4px; font: 800 26px/1 var(--display); text-transform: uppercase; color: var(--lime); display: flex; align-items: center; gap: 10px; }
-.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
-.live .sub { color: #a9a69e; font-size: 11px; }
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #3a3936; margin: 16px 0 14px; }
-.stats div { background: var(--ink); padding: 10px 12px 8px; }
-.stats b { display: block; font: 900 40px/1 var(--display); font-variant-numeric: tabular-nums; }
-.stats span { color: #a9a69e; font-size: 11px; }
-.live .last { font-size: 12.5px; color: #d7d4cc; font-family: var(--mono); line-height: 1.5; }
-.live .reg { right: 14px; top: 14px; color: #6d6b66; }
-
-/* ---------- ticker ---------- */
-.ticker { background: var(--ink); color: var(--paper); overflow: hidden; border-top: 1px solid #2c2b29; }
-.ticker-track { display: flex; width: max-content; animation: tick 60s linear infinite; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
-.ticker span { font: 800 28px/1 var(--display); text-transform: uppercase; padding: 16px 0; white-space: nowrap; letter-spacing: 0.02em; }
-.ticker span i { font-style: normal; color: var(--lime); padding: 0 22px; }
-@keyframes tick { to { transform: translateX(-50%); } }
-
-/* ---------- sections ---------- */
-.sec { padding: 96px 56px 104px; position: relative; }
-.sec-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(0, 420px); gap: 40px; align-items: end; margin-bottom: 48px; }
-.sec-head h2 { margin: 0; padding-top: 0.12em; font: 900 clamp(56px, 7vw, 96px)/0.92 var(--display); text-transform: uppercase; letter-spacing: -0.01em; text-wrap: balance; }
-.sec-head p { margin: 0; color: var(--ink-2); max-width: 52ch; }
-.stamps { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-.stamp { border: 1.5px solid var(--ink); padding: 8px 10px 7px; transform: rotate(-1deg); }
-.stamp b { font: 900 22px/1 var(--display); margin-right: 6px; }
-.stamp:nth-child(2) { transform: rotate(0.8deg); }
-.stamp.lime { background: var(--lime); }
-
-/* project wall */
-.board { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 22px; align-items: start; }
-.poster {
-  position: relative; padding: 30px 28px 26px; background: var(--paper-hi);
-  box-shadow: var(--lift); transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
-}
-.poster:hover { transform: translateY(-4px) rotate(0deg) !important; box-shadow: var(--lift-hi); }
-.poster h3 { margin: 0 0 12px; font: 900 clamp(34px, 3.4vw, 48px)/0.96 var(--display); text-transform: uppercase; text-wrap: balance; }
-.poster p { margin: 0; font-size: 15px; color: var(--ink-2); max-width: 68ch; }
-.poster .count { display: flex; align-items: baseline; gap: 8px; margin-bottom: 16px; }
-.poster .count b { font: 900 54px/0.8 var(--display); font-variant-numeric: tabular-nums; }
-.poster .reward { margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(17,17,17,0.35); font-size: 14px; }
-.poster.dark { background: var(--ink); color: var(--paper); }
-.poster.dark p { color: #cfccc4; }
-.poster.dark .tag { border-color: #6d6b66; color: var(--paper); }
-.poster.dark .reward { border-color: #4a4945; color: #e6e3db; }
-.poster.c1 { background: var(--copy-1); } .poster.c2 { background: var(--copy-2); }
-.tape { position: absolute; top: 22px; right: 22px; color: var(--ink); background: var(--lime); padding: 6px 12px 5px; transform: rotate(-2deg); font: 500 11px var(--mono); letter-spacing: 0.06em; z-index: 4; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
-.more { margin-top: 18px; display: inline-flex; gap: 8px; align-items: center; font: 500 12px var(--mono); text-transform: uppercase; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; border-bottom: 1.5px solid currentColor; padding-bottom: 3px; }
-.more svg { width: 14px; height: 14px; transition: transform 0.4s var(--ease); }
-.more[aria-expanded="true"] svg { transform: rotate(45deg); }
-.obj { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; max-height: 0; overflow: hidden; clip-path: inset(0 0 100% 0); transition: max-height 0.6s var(--ease), clip-path 0.6s var(--ease), margin 0.6s var(--ease); }
-.obj.open { max-height: 500px; clip-path: inset(0 0 0 0); margin-top: 14px; }
-.obj li { font-size: 14px; padding-left: 20px; position: relative; }
-.obj li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 2px; background: currentColor; }
-
-/* open source */
-.oss { background: var(--ink); color: var(--paper); }
-.oss .sec-head p { color: #bdbab2; }
-.oss-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; }
-.oss-card { position: relative; padding: 40px 40px 34px; min-height: 420px; display: flex; flex-direction: column; transition: transform 0.45s var(--ease); }
-.oss-card:hover { transform: translateY(-4px); }
-.oss-card.a { background: var(--lime); color: var(--ink); }
-.oss-card.b { background: var(--paper); color: var(--ink); margin-top: 48px; }
-.oss-card .stack-l { display: block; }
-.oss-card h3 { margin: 0; padding-right: 96px; font: 900 clamp(44px, 4.6vw, 76px)/0.9 var(--display); text-transform: uppercase; letter-spacing: -0.01em; white-space: nowrap; }
-.oss-card .stack-l { margin: 16px 0 18px; }
-.oss-card p { max-width: 44ch; margin: 0 0 24px; font-size: 16px; }
-.oss-card .actions { margin-top: auto; }
-.oss-card .term { margin: 0 0 24px; background: var(--ink); color: var(--paper); font: 13px/1.7 var(--mono); padding: 14px 16px; max-width: 420px; }
-.oss-card .term span { color: var(--lime); }
-.oss-card.a .term { background: rgba(17,17,17,0.92); }
-.sticker { position: absolute; top: 26px; right: 26px; width: 84px; height: 84px; border-radius: 50%; background: var(--ink); color: var(--lime); display: grid; place-items: center; font: 900 24px/1 var(--display); transform: rotate(12deg); }
-
-/* skills spec sheet */
-.spec { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; border-top: 2px solid var(--ink); }
-.spec-col { padding: 22px 22px 26px 0; border-bottom: 1px solid rgba(17,17,17,0.2); }
-.spec-col:not(:nth-child(3n+1)) { padding-left: 22px; border-left: 1px dashed rgba(17,17,17,0.3); }
-.spec-col h3 { margin: 0 0 14px; font: 800 28px/1 var(--display); text-transform: uppercase; display: flex; justify-content: space-between; align-items: baseline; }
-.row { display: grid; grid-template-columns: minmax(0,1fr) 112px 30px; gap: 12px; align-items: center; padding: 7px 0; font-size: 15px; }
-.row .bar { height: 14px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px); clip-path: inset(0 calc(100% - var(--v)) 0 0); transition: clip-path 1s var(--ease); }
-.row .n { text-align: right; font: 500 12px var(--mono); }
-.spec-note { margin-top: 16px; color: var(--ink-3); }
-
-/* achievements: ticket stubs */
-.tickets { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
-.ticket {
-  position: relative; display: grid; grid-template-columns: 76px minmax(0,1fr); background: var(--paper-hi);
-  box-shadow: var(--lift); transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease); text-decoration: none;
-}
-.ticket:hover { transform: translateY(-3px); box-shadow: var(--lift-hi); }
-.ticket .d { background: var(--ink); color: var(--paper); display: grid; place-content: center; text-align: center; padding: 14px 6px; border-right: 2px dashed var(--paper); }
-.ticket .d b { font: 900 30px/0.9 var(--display); display: block; }
-.ticket .d small { font: 500 10px var(--mono); }
-.ticket.gold .d { background: var(--lime); color: var(--ink); border-right-color: var(--paper-hi); }
-.ticket .t { padding: 14px 16px 14px; }
-.ticket h3 { margin: 0 0 4px; font: 800 20px/1.02 var(--display); text-transform: uppercase; }
-.ticket p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.4; }
-.ticket .org { margin-top: 8px; color: var(--ink-3); font-size: 11px; }
-
-/* activity + contact */
-.end { display: grid; grid-template-columns: 380px minmax(0,1fr); gap: 40px; align-items: start; }
-.receipt {
-  background: #fbfaf6; padding: 26px 24px 30px; font: 12.5px/1.6 var(--mono); position: relative; box-shadow: var(--lift);
-  transform: rotate(-0.6deg);
-}
-.receipt h3 { margin: 0; font: 900 30px/1 var(--display); text-transform: uppercase; text-align: center; }
-.receipt .c { text-align: center; color: var(--ink-3); margin: 6px 0 0; text-transform: uppercase; font-size: 11px; }
-.receipt hr { border: 0; border-top: 1.5px dashed var(--ink); margin: 14px 0; }
-.ev { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 5px 0; }
-.ev span:last-child { color: var(--ink-3); white-space: nowrap; }
-.ev.skel span:first-child { background: var(--copy-1); color: transparent; border-radius: 2px; animation: skel 1.6s ease-in-out infinite; }
-@keyframes skel { 50% { opacity: 0.5; } }
-.receipt .barcode { margin-top: 18px; }
-.call { background: var(--lime); padding: 52px 52px 48px; position: relative; }
-.call h2 { margin: 0 0 18px; font: 900 clamp(60px, 8vw, 96px)/0.86 var(--display); text-transform: uppercase; letter-spacing: -0.01em; }
-.call p { max-width: 52ch; margin: 0 0 28px; font-size: 17px; color: var(--lime-ink); }
-.call .links { display: flex; flex-wrap: wrap; gap: 12px; }
-.mailrow { display: flex; align-items: stretch; gap: 0; margin: 0 0 22px; border: 2px solid var(--ink); width: fit-content; max-width: 100%; }
-.mailbig { font: 800 clamp(22px, 2.6vw, 34px)/1 var(--display); text-decoration: none; padding: 14px 18px 12px; letter-spacing: 0.01em; overflow-wrap: anywhere; }
-.mailbig:hover { background: var(--ink); color: var(--lime); }
-.copy { display: inline-flex; align-items: center; gap: 8px; border: 0; border-left: 2px solid var(--ink); background: transparent; padding: 0 16px; font: 500 12px var(--mono); text-transform: uppercase; cursor: pointer; color: var(--ink); }
-.copy svg { width: 16px; height: 16px; }
-.copy:hover { background: var(--ink); color: var(--lime); }
-footer { padding: 26px 56px 30px; display: flex; justify-content: space-between; gap: 20px; border-top: 2px solid var(--ink); color: var(--ink-2); flex-wrap: wrap; }
-
-/* Vietnamese stacked diacritics need taller display lines */
-html[lang="vi"] :is(.sec-head h2, .call h2, .flyer h1, .poster h3, .oss-card h3) { line-height: 1.04; }
-html[lang="vi"] .strip .co { line-height: 1; }
-
-/* ---------- motion ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .paste { animation: paste 0.9s var(--ease) both; animation-delay: calc(var(--d, 0) * 70ms + 80ms); }
-  @keyframes paste { from { transform: translateY(-14px) rotate(var(--r, -0.8deg)); opacity: 0.4; } }
-  .rip { clip-path: inset(0 0 100% 0); transition: clip-path 1.1s var(--ease); }
-  .rip.in { clip-path: inset(-40% -10% -40% -10%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-}
-
-/* ---------- responsive ---------- */
-@media (max-width: 1240px) {
-  .wall { grid-template-columns: minmax(0,1fr); }
-  .side { border-left: 0; border-top: 1px dashed rgba(17,17,17,0.25); display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
-  .side-h { grid-column: 1 / -1; } .live { margin-top: 0; grid-column: 1 / -1; }
-  .tickets { grid-template-columns: repeat(2, minmax(0,1fr)); }
-}
-@media (max-width: 980px) {
-  .shell { grid-template-columns: minmax(0, 1fr); }
-  .rail { position: sticky; top: 0; z-index: 40; height: auto; flex-direction: row; align-items: center; padding: 12px 18px; gap: 16px; background: var(--paper); border-right: 0; border-bottom: 1px dashed rgba(17,17,17,0.25); }
-  .logo b { font-size: 28px; } .logo span, .rail nav, .rail-foot .contact-tag, .build { display: none; }
-  .rail-foot { margin: 0 0 0 auto; }
-  .flyer { grid-template-columns: 1fr; padding: 30px 26px 40px; }
-  .portrait { margin: 8px -26px -40px; height: 320px; }
-  .flyer .meta { display: none; }
-  .strip { grid-template-columns: minmax(0,1fr) 40px; padding: 18px 20px 14px; gap: 6px 14px; }
-  .strip .when { grid-column: 1; } .strip .co { grid-column: 1; } .strip .role { grid-column: 1; text-align: left; } .strip .plus { grid-column: 2; grid-row: 1 / 4; }
-  .reveal, .reveal.open { grid-template-columns: 1fr; }
-  .sec { padding: 72px 22px 80px; }
-  .sec-head { grid-template-columns: 1fr; gap: 18px; }
-  .board > * { grid-column: 1 / -1 !important; }
-  .oss-grid { grid-template-columns: minmax(0, 1fr); } .oss-card.b { margin-top: 0; }
-  .oss-card { padding: 30px 22px 28px; min-height: 0; }
-  .oss-card h3 { font-size: 46px; padding-right: 64px; }
-  .sticker { width: 60px; height: 60px; font-size: 18px; top: 18px; right: 16px; }
-  .spec { grid-template-columns: 1fr; } .spec-col:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
-  .end { grid-template-columns: minmax(0, 1fr); }
-  .mailbig { font-size: 20px; padding: 12px 12px 10px; }
-  .copy span { display: none; }
-  .copy { padding: 0 14px; }
-  .side { grid-template-columns: 1fr; }
-  .call { padding: 36px 26px; }
-  footer { padding: 22px; }
-}
-@media (max-width: 560px) { .tickets { grid-template-columns: 1fr; } .stack { padding: 14px 12px 22px; } }
-
-/* ---------- architecture: layered system schematic ---------- */
-.arch {
-  background-color: var(--ink); color: var(--paper);
-  background-image: linear-gradient(rgba(236,232,222,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(236,232,222,0.045) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-.arch .sec-head p { color: #bdbab2; }
-.arch-meta { display: flex; flex-wrap: wrap; gap: 0; margin: -16px 0 40px; border-top: 1px solid #3a3936; border-bottom: 1px solid #3a3936; }
-.arch-meta div { padding: 14px 22px 12px 0; margin-right: 22px; border-right: 1px dashed #3a3936; }
-.arch-meta div:last-child { border-right: 0; }
-.arch-meta b { display: block; font: 900 40px/1 var(--display); color: var(--paper); font-variant-numeric: tabular-nums; }
-.arch-meta span { color: #a9a69e; font-size: 11px; }
-.layers { position: relative; padding-left: 48px; }
-.trace { position: absolute; left: 14px; top: 10px; bottom: 10px; width: 2px; background: repeating-linear-gradient(180deg, #55534f 0 6px, transparent 6px 10px); }
-.trace i { position: absolute; left: -4px; width: 10px; height: 10px; background: var(--lime); top: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .trace i { animation: trace 7s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-  @keyframes trace { 0% { top: 0; } 90%, 100% { top: calc(100% - 10px); } }
-}
-.layer {
-  position: relative; display: grid; grid-template-columns: 230px minmax(0, 1fr) minmax(0, 290px); gap: 28px; align-items: start;
-  padding: 22px 24px 20px; background: #191917; border: 1px solid #2f2e2b;
-  transition: opacity 0.35s var(--ease), border-color 0.35s var(--ease), background 0.35s var(--ease), transform 0.35s var(--ease);
-}
-.layer::before { content: ""; position: absolute; left: -40px; top: 30px; width: 34px; height: 1px; background: #55534f; }
-.layer::after { content: ""; position: absolute; left: -38px; top: 26px; width: 9px; height: 9px; border: 1px solid #8a8780; background: var(--ink); }
-.layers:hover .layer { opacity: 0.45; }
-.layers .layer:hover, .layers .layer:focus-within { opacity: 1; border-color: var(--lime); background: #1f201b; transform: translateX(4px); }
-.layer:hover::after { background: var(--lime); border-color: var(--lime); }
-.layer .lid { display: flex; align-items: baseline; gap: 14px; }
-.layer .lid i { font: 900 44px/0.8 var(--display); font-style: normal; color: var(--lime); font-variant-numeric: tabular-nums; min-width: 26px; }
-.layer .did .mono { color: var(--lime); font-size: 11px; }
-.layer .lid b { font: 900 30px/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.005em; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip-t { font: 500 12px/1 var(--mono); padding: 7px 9px 6px; border: 1px solid #4a4945; color: #e6e3db; background: rgba(236,232,222,0.03); transition: border-color 0.2s, color 0.2s; }
-.chip-t.key { border-color: var(--paper); color: var(--paper); }
-.layer:hover .chip-t.key { border-color: var(--lime); color: var(--lime); }
-.layer .did { margin: 0; font-size: 14px; line-height: 1.5; color: #cfccc4; }
-.wire { position: relative; height: 34px; display: flex; align-items: center; padding-left: 282px; }
-.wire span .down { width: 11px; height: 11px; transform: rotate(90deg); vertical-align: -1px; margin-right: 6px; }
-.wire span { font-size: 11px; color: #8f8c85; padding: 3px 8px; border: 1px dashed #3d3c39; background: var(--ink); }
-.arch-foot { margin-top: 24px; color: #8f8c85; }
-@media (max-width: 1100px) {
-  .layer { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .wire { padding-left: 24px; }
-}
-@media (max-width: 980px) {
-  .layers { padding-left: 30px; }
-  .trace { left: 6px; }
-  .layer::before { left: -24px; width: 20px; }
-  .layer::after { left: -28px; }
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
 </head>
 <body>
+<a class="skip" href="#about" data-t="skip"></a>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14"/><path d="M3 6l9 7 9-7"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13"/><path d="M16 8V3H3v13h5"/></symbol>
-  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></symbol>
-  <symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13"/><path d="M9 7V4h6v3M3 13h18"/></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></symbol>
-  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></symbol>
-  <symbol id="i-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 6 6.4.5-4.9 4.2 1.5 6.3L12 16.6 6.4 20l1.5-6.3L3 9.5 9.4 9z"/></symbol>
-  <symbol id="i-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h5l3-7 4 14 3-7h5"/></symbol>
-  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.8 18.3 5.1 18.3 5.1c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></symbol>
-  <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.8.5-1 1-1h3V1h-4C10.7 1 10 3.4 10 5v3H7v4h3v11h4V12h3.4l.6-4z"/></symbol>
-  <symbol id="i-dc" viewBox="0 0 24 24" fill="currentColor"><path d="M20 5a17 17 0 0 0-4.3-1.3l-.5 1a16 16 0 0 0-6.4 0l-.5-1A17 17 0 0 0 4 5C1.3 9 .6 13 1 16.9a17 17 0 0 0 5.2 2.6l1.1-1.8-1.8-.9.4-.3a12 12 0 0 0 12.2 0l.4.3-1.8.9 1.1 1.8A17 17 0 0 0 23 16.9C23.5 12.4 22.2 8.5 20 5zM8.5 14.5c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></symbol>
+  <symbol id="logo-mark" viewBox="360 410 520 320"><g class="crown" style="fill: var(--logo-crown, #ff5b1f)"><path d="M523 453 L606 492 L650 492 L733 453 L708 511 L548 511 Z M628 419 L660 462 L639 485 L617 485 L596 462 Z"/></g><g class="letters" style="fill: var(--logo-ink, currentColor)"><path d="M369 521 L431 521 L497 628 L568 538 L722 722 L660 722 L572 604 L497 720 Z M772 523 L808 523 L716 600 L812 722 L752 722 L652 600 Z M757 578 L816 523 L870 523 L870 703 L816 703 L816 578 Z"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></symbol>
+  <symbol id="i-inspect" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5"/><path d="M12 12l8 3-3.5 1.5L15 20z" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.5 2 10.5 3.5 10.5 6v2H8v3h2.5v11H14V11h2.6L17 8z"/></symbol>
+  <symbol id="i-dc" viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 5.3A16.5 16.5 0 0 0 15.2 4l-.5 1a15 15 0 0 0-5.4 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C2.2 9.2 1.5 13 1.8 16.7a16.6 16.6 0 0 0 5 2.5l1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.8 11.8 0 0 0 11 0l.4.3-1.7.8 1 1.7a16.5 16.5 0 0 0 5-2.5c.4-4.3-.7-8-2.9-11.4zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></symbol>
 </svg>
 
-<div class="shell">
-  <aside class="rail">
-    <a class="logo" href="#top"><b>Lê<br>Thanh<br>Sơn</b><span class="mono">WiK1ngST · Full Stack</span></a>
-    <nav data-i18n-aria="navAria">
-      <a href="#top" aria-current="true"><svg><use href="#i-home"/></svg><span data-i18n="navHome"></span></a>
-      <a href="#exp"><svg><use href="#i-brief"/></svg><span data-i18n="navExp"></span></a>
-      <a href="#work"><svg><use href="#i-grid"/></svg><span data-i18n="navWork"></span></a>
-      <a href="#arch"><svg><use href="#i-layers"/></svg><span data-i18n="navArch"></span></a>
-      <a href="#skills"><svg><use href="#i-bars"/></svg><span data-i18n="navSkills"></span></a>
-      <a href="#oss"><svg><use href="#i-code"/></svg><span data-i18n="navOss"></span></a>
-      <a href="#awards"><svg><use href="#i-star"/></svg><span data-i18n="navAwards"></span></a>
-      <a href="#activity"><svg><use href="#i-pulse"/></svg><span data-i18n="navContact"></span></a>
-    </nav>
-    <div class="lang" role="group" data-i18n-aria="langAria"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></div>
-    <div class="rail-foot">
-      <div class="contact-tag">
-        <h3 data-i18n="openTo"></h3>
-        <a class="mail mono" href="mailto:thanhson0514@gmail.com">thanhson0514@gmail.com</a>
-        <div class="socials">
-          <a href="mailto:thanhson0514@gmail.com" aria-label="Gmail"><svg><use href="#i-mail"/></svg></a>
-          <a href="https://github.com/thanhson0514" aria-label="GitHub"><svg><use href="#i-gh"/></svg></a>
-          <a href="https://www.facebook.com/lethanhson0514/" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
-          <a href="https://discordapp.com/users/1082880576178114663" aria-label="Discord"><svg><use href="#i-dc"/></svg></a>
-        </div>
+<canvas class="field" id="field" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="logo" href="#top" aria-label="WiK1ngST"><svg class="mk" aria-hidden="true"><use href="#logo-mark"/></svg><span class="wm">WiK1ngST</span></a>
+  <nav class="links" id="nav" aria-label="Sections"></nav>
+  <div class="tools">
+    <button class="tool" id="inspect-btn" type="button" aria-pressed="false"><svg><use href="#i-inspect"/></svg><span data-t="inspect"></span></button>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero: name, pitch, and the live request trace -->
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <p class="role" data-t="role"></p>
+      <h1 class="name">Lê Thanh Sơn</h1>
+      <p class="lede" data-t="lede"></p>
+      <div class="actions">
+        <a class="btn solid" href="#oss"><span data-t="ctaWork"></span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="#contact" data-t="ctaContact"></a>
       </div>
-      <span class="build mono">REV 2026.12 · HÀ NỘI</span>
     </div>
-  </aside>
 
-  <main id="top">
-    <section class="wall">
-      <div class="stack">
-        <article class="flyer torn paste" data-tear="bottom" style="--d:0;--r:-1.2deg">
-          <span class="staple" style="left:22px;top:18px;transform:rotate(-8deg)"></span>
-          <span class="staple" style="right:46%;top:14px;transform:rotate(5deg)"></span>
-          <div>
-            <h1>Full stack <em>developer</em></h1>
-            <p class="lede" data-i18n="lede"></p>
-            <div class="actions">
-              <a class="btn solid" href="#work"><span data-i18n="ctaWork"></span><svg><use href="#i-arrow"/></svg></a>
-              <a class="btn" href="#contact" data-i18n="ctaContact"></a>
-            </div>
-          </div>
-          <figure class="portrait torn halftone" data-tear="left">
-            <img src="assets/portrait-xerox.jpg" data-i18n-alt="portraitAlt" alt="" width="600" height="679" />
-            <span class="reg"><i></i></span>
-            <figcaption class="cap mono" data-i18n="portraitCap"></figcaption>
-          </figure>
-          <span class="meta mono" data-i18n="flyerMeta"></span>
-        </article>
-        <div class="strips" id="exp" data-i18n-aria="expAria"></div>
+    <div class="stage" id="stage">
+      <canvas id="trace-canvas" aria-hidden="true"></canvas>
+      <div class="labels" id="trace-labels"></div>
+      <div class="node-card" id="node-card" hidden></div>
+      <p class="stage-fallback" id="trace-fallback" hidden data-t="noWebgl"></p>
+    </div>
+
+    <div class="console" id="console">
+      <div class="console-head">
+        <h2 data-t="traceTitle"></h2>
+        <button class="mini" id="replay" type="button" data-t="replay"></button>
       </div>
+      <p class="hint" data-t="traceHint"></p>
+      <div class="reqs" id="reqs" role="tablist"></div>
+      <p class="req-note" id="req-note"></p>
+      <div class="wf" id="wf"></div>
+      <p class="fine" data-t="traceNote"></p>
+    </div>
+  </section>
 
-      <aside class="side" data-i18n-aria="sideAria">
-        <div class="side-h"><h2 data-i18n="navOss"></h2><a href="#oss"><span data-i18n="seeAll"></span> <svg width="14" height="14"><use href="#i-arrow"/></svg></a></div>
-        <div class="drop paste" style="--d:2;--r:0.6deg">
-          <div class="chip lime">Rust<small>Tauri · MIT</small></div>
-          <div><h3>cc-monitor</h3><p data-i18n="ccShort"></p>
-          <div class="minibtns"><a href="https://cc-monitor.online/">Website</a><a href="https://github.com/wik1ngst-1103/cc-monitor">GitHub</a></div></div>
-        </div>
-        <div class="drop paste" style="--d:3;--r:-0.6deg">
-          <div class="chip gray">Rust<small>Svelte · MIT</small></div>
-          <div><h3>plan-atlas</h3><p data-i18n="paShort"></p>
-          <div class="minibtns"><a href="https://wik1ngst-1103.github.io/plan-atlas/">Website</a><a href="https://github.com/wik1ngst-1103/plan-atlas">GitHub</a></div></div>
-        </div>
-        <div class="live torn paste" data-tear="top" style="--d:4">
-          <span class="reg"><i></i></span>
-          <h3><span class="pulse" aria-hidden="true"></span>GitHub · live</h3>
-          <span class="sub mono" id="gh-sync"></span>
-          <div class="stats">
-            <div><b id="gh-repos">—</b><span class="mono" data-i18n="repos"></span></div>
-            <div><b id="gh-foll">—</b><span class="mono" data-i18n="followers"></span></div>
-          </div>
-          <div class="last" id="gh-last"></div>
-        </div>
-      </aside>
-    </section>
+  <!-- Open source first: Plan Atlas as a scroll-driven story -->
+  <section class="band deep" id="oss">
+    <div class="sec">
+      <div class="head scan"><h2 class="sl" data-t="ossTitle"></h2><p data-t="ossDesc"></p></div>
+    </div>
+    <div class="atlas-scrolly" id="atlas-scrolly"><article class="atlas" id="atlas"></article></div>
+    <div class="sec tight">
+      <div class="principles scan" id="principles"></div>
+      <div class="oss" id="oss-list"></div>
+    </div>
+  </section>
 
-    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
-
-    <section class="sec" id="work">
-      <div class="sec-head rip">
-        <div>
-          <h2 data-i18n-html="workTitle"></h2>
-          <div class="stamps">
-            <span class="stamp mono"><b>~2.4K</b><span data-i18n="stCommits"></span></span>
-            <span class="stamp mono"><b>90</b><span data-i18n="stModules"></span></span>
-            <span class="stamp lime mono"><b>#1</b><span data-i18n="stRank"></span></span>
-          </div>
-        </div>
-        <p data-i18n="workDesc"></p>
+  <section class="band" id="about">
+    <div class="sec about">
+      <div class="about-body scan">
+        <h2 class="sl" data-t="aboutTitle"></h2>
+        <p class="big" data-t="aboutText"></p>
       </div>
-      <div class="board" id="board"></div>
-      <p class="spec-note mono" style="margin-top:28px" data-i18n="workFoot"></p>
-    </section>
-
-    <section class="sec arch" id="arch">
-      <div class="sec-head rip">
-        <h2 data-i18n-html="archTitle"></h2>
-        <p data-i18n="archDesc"></p>
-      </div>
-      <div class="layers" id="layers"><span class="trace" aria-hidden="true"><i></i></span></div>
-      <p class="arch-foot mono" data-i18n="archFoot"></p>
-    </section>
-
-    <section class="sec" id="skills">
-      <div class="sec-head rip">
-        <h2 data-i18n="skillsTitle"></h2>
-        <p data-i18n="skillsDesc"></p>
-      </div>
-      <div class="spec" id="spec"></div>
-      <p class="spec-note mono" data-i18n="skillsFoot"></p>
-    </section>
-
-    <section class="sec oss" id="oss">
-      <div class="sec-head rip">
-        <h2 data-i18n="navOss"></h2>
-        <p data-i18n="ossDesc"></p>
-      </div>
-      <div class="oss-grid">
-        <article class="oss-card a torn" data-tear="bottom">
-          <span class="sticker" data-i18n="newTag"></span>
-          <span class="staple" style="left:40px;top:16px;transform:rotate(-6deg)"></span>
-          <h3>cc-monitor</h3>
-          <span class="mono stack-l">Rust · Tauri · MIT</span>
-          <p data-i18n="ccDesc"></p>
-          <div class="term"><span>$</span> cc-monitor<br>sessions · sub-agents · workflows · MCP</div>
-          <div class="actions"><a class="btn solid" href="https://cc-monitor.online/"><span data-i18n="visit"></span><svg><use href="#i-arrow"/></svg></a><a class="btn" href="https://github.com/wik1ngst-1103/cc-monitor">GitHub</a></div>
-        </article>
-        <article class="oss-card b torn" data-tear="top">
-          <span class="staple" style="right:50px;top:16px;transform:rotate(7deg)"></span>
-          <h3>plan-atlas</h3>
-          <span class="mono stack-l">Rust · Svelte · MIT</span>
-          <p data-i18n="paDesc"></p>
-          <div class="actions"><a class="btn solid" href="https://wik1ngst-1103.github.io/plan-atlas/"><span data-i18n="visit"></span><svg><use href="#i-arrow"/></svg></a><a class="btn" href="https://github.com/wik1ngst-1103/plan-atlas">GitHub</a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="sec" id="awards">
-      <div class="sec-head rip">
-        <h2 data-i18n="awardsTitle"></h2>
-        <p data-i18n="awardsDesc"></p>
-      </div>
-      <div class="tickets" id="tickets"></div>
-    </section>
-
-    <section class="sec" id="activity" style="padding-top:24px">
-      <div class="end">
-        <div class="receipt torn" data-tear="both">
-          <h3 data-i18n="logTitle"></h3>
-          <p class="c">thanhson0514 · <span id="rc-time"></span></p>
-          <hr />
-          <div id="events">
-            <div class="ev skel"><span>████████████████</span><span>—</span></div>
-            <div class="ev skel"><span>████████████</span><span>—</span></div>
-            <div class="ev skel"><span>██████████████████</span><span>—</span></div>
-          </div>
-          <hr />
-          <div class="ev"><span data-i18n="total"></span><span id="rc-total">—</span></div>
-          <div class="barcode"></div>
-        </div>
-        <div class="call torn" id="contact" data-tear="top">
-          <span class="staple" style="left:48px;top:18px;transform:rotate(-4deg)"></span>
-          <span class="staple" style="right:60px;top:20px;transform:rotate(6deg)"></span>
-          <h2 data-i18n="callTitle"></h2>
-          <p data-i18n="callDesc"></p>
-          <div class="mailrow"><a class="mailbig" href="mailto:thanhson0514@gmail.com">thanhson0514@gmail.com</a><button class="copy" type="button" data-copy="thanhson0514@gmail.com"><svg><use href="#i-copy"/></svg><span data-i18n="copy"></span></button></div>
-          <div class="links">
-            <a class="btn solid" href="mailto:thanhson0514@gmail.com"><svg><use href="#i-mail"/></svg><span data-i18n="sendMail"></span></a>
-            <a class="btn" href="https://github.com/thanhson0514"><svg><use href="#i-gh"/></svg>GitHub</a>
-            <a class="btn" href="https://www.facebook.com/lethanhson0514/"><svg><use href="#i-fb"/></svg>Facebook</a>
-            <a class="btn" href="https://discordapp.com/users/1082880576178114663"><svg><use href="#i-dc"/></svg>Discord</a>
-          </div>
+      <div class="about-side scan">
+        <dl class="facts" id="facts"></dl>
+        <div class="gh" id="gh">
+          <div><b id="gh-repos" class="count">—</b><span data-t="ghRepos"></span></div>
+          <div><b id="gh-foll" class="count">—</b><span data-t="ghFollowers"></span></div>
+          <div class="wide"><b id="gh-last" class="small">—</b><span data-t="ghLast"></span></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <footer class="mono"><span data-i18n="footL"></span><span data-i18n="footR"></span></footer>
-  </main>
-</div>
+  <section class="band alt" id="exp">
+    <div class="sec">
+      <div class="head scan"><h2 class="sl" data-t="expTitle"></h2><p data-t="expDesc"></p></div>
+      <div class="exp-grid">
+        <div class="year-col" aria-hidden="true"><div class="year" id="year"></div><div class="year-co" id="year-co"></div></div>
+        <div class="graph" id="graph"><svg class="rails" id="rails" aria-hidden="true"></svg><ol class="jobs" id="jobs"></ol></div>
+      </div>
+    </div>
+  </section>
 
-<script>
-const GH_USER = "thanhson0514";
-const I18N = {
-  vi: {
-    pageTitle: "Lê Thanh Sơn · Full Stack Developer",
-    navAria: "Mục lục", langAria: "Ngôn ngữ", expAria: "Kinh nghiệm làm việc", sideAria: "Mã nguồn mở và GitHub",
-    navHome: "Trang chủ", navExp: "Kinh nghiệm", navWork: "Dự án", navArch: "Kiến trúc", navSkills: "Kỹ năng", navOss: "Mã nguồn mở", navAwards: "Thành tựu", navContact: "Liên hệ",
-    openTo: "Đang mở cơ hội",
-    lede: "Xây web app từ đầu đến cuối: React ở frontend, NestJS ở backend, MongoDB và Redis lưu dữ liệu, triển khai bằng Docker và Kubernetes. Hiện làm Full Stack tại Baezeni, trên một nền tảng dữ liệu cho ngành xây dựng.",
-    ctaWork: "Xem dự án", ctaContact: "Liên hệ",
-    portraitAlt: "Ảnh chân dung Lê Thanh Sơn", portraitCap: "Hà Nội · 21.03°N 105.85°E", flyerMeta: "Bản in 2026.12 · github.com/thanhson0514",
-    seeAll: "Xem hết",
-    ccShort: "Trung tâm điều khiển desktop cho Claude Code: session, sub-agent, workflow theo thời gian thực.",
-    paShort: "Không gian cục bộ cho kế hoạch Claude Code viết: đọc như tài liệu, theo dõi task, xem subagent.",
-    repos: "Repo công khai", followers: "Người theo dõi",
-    ghSyncing: "Đang đồng bộ…", ghSynced: (t) => `Đồng bộ lúc ${t}`, ghLimit: "GitHub đang giới hạn lượt gọi · thử lại sau",
-    ghLastLoading: "Đang đọc lần đẩy code gần nhất…", ghLast: (r, t) => `Lần cuối: ${r} · ${t} trước`, ghLastErr: "Chưa đọc được hoạt động gần nhất.",
-    now: "Đang làm", more: "Xem chi tiết", commit: "commit",
-    workTitle: "Nền tảng CDE<br>ngành xây dựng",
-    stCommits: "commit", stModules: "module NestJS", stRank: "người đóng góp",
-    workDesc: "Môi trường dữ liệu chung cho dự án xây dựng: tệp và phiên bản, phê duyệt, issue, báo cáo thi công, viewer 3D, bản đồ GIS và trợ lý AI. Mình làm xuyên suốt frontend, backend, pipeline C++ và hạ tầng; dưới đây là từng mảng.",
-    workFoot: "Commit đếm từ git log 02/2024 → 12/2026 · số theo mảng ước tính theo từ khoá, có chồng lấn",
-    archTitle: "Kiến trúc<br>theo từng tầng",
-    archDesc: "Sơ đồ hệ thống CDE mình làm việc hằng ngày, đọc từ trên xuống như một request đi qua các tầng. Mỗi tầng ghi công nghệ đã dùng và phần mình trực tiếp làm.",
-    archFoot: "Rê chuột vào một tầng để soi · nét đứt = giao thức giữa hai tầng",
-    skillsTitle: "Bảng thông số", skillsDesc: "Công cụ dùng hằng ngày, nhóm theo tầng. Thanh mã vạch là điểm tự đánh giá trên thang 0–100, không phải chứng chỉ.", skillsFoot: "Tự đánh giá · thang 0–100", avg: "TB",
-    ossDesc: "Hai công cụ mình viết cho chính quy trình làm việc với Claude Code, mỗi cái có website riêng. Viết bằng Rust, giấy phép MIT.",
-    newTag: "Mới", visit: "Vào website",
-    ccDesc: "Trung tâm điều khiển desktop cho Claude Code: theo dõi session, sub-agent, workflow và tác vụ nền theo thời gian thực; quản lý skill, plugin, MCP server và agent.",
-    paDesc: "Không gian làm việc cục bộ cho các kế hoạch triển khai Claude Code viết ra: sắp xếp theo dự án, đọc như tài liệu, theo dõi task và xem subagent làm việc trực tiếp. Một binary Rust duy nhất.",
-    awardsTitle: "Thành tựu", awardsDesc: "Cúp, chứng chỉ và nghiên cứu từ thời sinh viên đến nay, trích từ CV.", viewCert: "Xem chứng chỉ ›",
-    logTitle: "Nhật ký GitHub", total: "TỔNG", events: (n) => `${n} sự kiện`, logEmpty: "Chưa có hoạt động công khai gần đây.", logErr: "Không đọc được nhật ký (GitHub giới hạn lượt gọi). Thử lại sau.",
-    ev: { push: (n, r) => `Push ${n || ""} commit · ${r}`, create: (t, r) => `Tạo ${t} · ${r}`, star: (r) => `Gắn sao · ${r}`, pr: (r) => `Pull request · ${r}` },
-    ago: (m) => (m < 60 ? `${m} phút` : m < 1440 ? `${Math.round(m / 60)} giờ` : `${Math.round(m / 1440)} ngày`),
-    callTitle: "Cần một full stack dev?",
-    callDesc: "Mình nhận việc từ giao diện, API đến hạ tầng triển khai. Gửi email là cách chắc chắn nhất.",
-    copy: "Sao chép", copied: "Đã chép", copyFail: "Chép thủ công", sendMail: "Gửi email",
-    footL: "© 2026 Lê Thanh Sơn · Hà Nội", footR: "Mỗi lớp giấy là một dòng code đã ship",
-    locale: "vi-VN",
-  },
-  en: {
-    pageTitle: "Lê Thanh Sơn · Full Stack Developer",
-    navAria: "Contents", langAria: "Language", expAria: "Work experience", sideAria: "Open source and GitHub",
-    navHome: "Home", navExp: "Experience", navWork: "Projects", navArch: "Architecture", navSkills: "Skills", navOss: "Open source", navAwards: "Achievements", navContact: "Contact",
-    openTo: "Open to work",
-    lede: "I build web apps end to end: React on the front, NestJS behind it, MongoDB and Redis underneath, shipped with Docker and Kubernetes. Currently full stack at Baezeni, on a data platform for the construction industry.",
-    ctaWork: "See projects", ctaContact: "Contact",
-    portraitAlt: "Portrait of Lê Thanh Sơn", portraitCap: "Hanoi · 21.03°N 105.85°E", flyerMeta: "Print 2026.12 · github.com/thanhson0514",
-    seeAll: "See all",
-    ccShort: "Desktop control center for Claude Code: sessions, sub-agents and workflows, live.",
-    paShort: "A local home for the plans Claude Code writes: read them as docs, track tasks, watch subagents.",
-    repos: "Public repos", followers: "Followers",
-    ghSyncing: "Syncing…", ghSynced: (t) => `Synced at ${t}`, ghLimit: "GitHub rate limit hit · try again later",
-    ghLastLoading: "Reading the latest push…", ghLast: (r, t) => `Last: ${r} · ${t} ago`, ghLastErr: "Couldn't read recent activity.",
-    now: "Current", more: "Details", commit: "commits",
-    workTitle: "A construction<br>CDE platform",
-    stCommits: "commits", stModules: "NestJS modules", stRank: "contributor",
-    workDesc: "A Common Data Environment for construction projects: files and versions, approvals, issues, site reports, 3D viewers, GIS maps and an AI assistant. I work across the frontend, backend, C++ pipeline and infrastructure; each area is below.",
-    workFoot: "Commits from git log 02/2024 → 12/2026 · per-area counts are keyword estimates and overlap",
-    archTitle: "Architecture,<br>layer by layer",
-    archDesc: "The CDE system I work in every day, read top to bottom like a request passing through each layer. Each layer lists the tech used and the part I built myself.",
-    archFoot: "Hover a layer to inspect it · dashed tags = protocol between two layers",
-    skillsTitle: "Spec sheet", skillsDesc: "Tools I use every day, grouped by layer. The barcode bar is a self-assessed score on a 0–100 scale, not a certificate.", skillsFoot: "Self-assessed · 0–100 scale", avg: "AVG",
-    ossDesc: "Two tools I wrote for my own Claude Code workflow, each with its own site. Written in Rust, MIT licensed.",
-    newTag: "New", visit: "Visit site",
-    ccDesc: "Desktop control center for Claude Code: watch sessions, sub-agents, workflows and background tasks live; manage skills, plugins, MCP servers and agents.",
-    paDesc: "A local workspace for the implementation plans Claude Code writes: organize them by project, read them as documents, track tasks and watch subagents work live. Single Rust binary.",
-    awardsTitle: "Achievements", awardsDesc: "Trophies, certificates and research from university to now, taken from my CV.", viewCert: "View certificate ›",
-    logTitle: "GitHub log", total: "TOTAL", events: (n) => `${n} events`, logEmpty: "No recent public activity.", logErr: "Couldn't read the log (GitHub rate limit). Try again later.",
-    ev: { push: (n, r) => `Pushed ${n || ""} commit${n === 1 ? "" : "s"} · ${r}`, create: (t, r) => `Created ${t} · ${r}`, star: (r) => `Starred · ${r}`, pr: (r) => `Pull request · ${r}` },
-    ago: (m) => (m < 60 ? `${m}m` : m < 1440 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`),
-    callTitle: "Need a full stack dev?",
-    callDesc: "I take work from the interface and the API down to deployment infrastructure. Email is the surest way to reach me.",
-    copy: "Copy", copied: "Copied", copyFail: "Copy manually", sendMail: "Send email",
-    footL: "© 2026 Lê Thanh Sơn · Hanoi", footR: "Every layer of paper is a line of code that shipped",
-    locale: "en-US",
-  },
-};
+  <!-- Projects: vertical scroll drives a horizontal track -->
+  <section class="band deep" id="work">
+    <div class="hscroll" id="hscroll">
+      <div class="hpin">
+        <div class="sec hhead scan"><h2 class="sl" data-t="workTitle"></h2><p data-t="workDesc"></p></div>
+        <div class="track-wrap" id="track-wrap"><ol class="track" id="projects"></ol></div>
+        <div class="sec hfoot"><div class="hbar"><i id="hbar"></i></div><span class="mono" id="hcount"></span>
+          <span class="hnav"><button class="mini" id="hprev" type="button" aria-label="Previous">←</button><button class="mini" id="hnext" type="button" aria-label="Next">→</button></span></div>
+      </div>
+    </div>
+    <div class="sec tight"><p class="fine" data-t="workFoot"></p></div>
+  </section>
 
-const JOBS = [
-  { when: { vi: "05/2023 → nay", en: "05/2023 → now" }, co: "Baezeni", role: "Full Stack Developer", project: "BIM-hub · CDE (ADSCivil)", now: true,
-    brief: { vi: "Bắt đầu với BIM-hub (đọc và hiển thị IFC), rồi xây CDE: môi trường dữ liệu chung cho cả dự án xây dựng. Người đóng góp nhiều nhất repo với ~2.4K commit, làm cả frontend, backend, pipeline C++ lẫn hạ tầng.",
-             en: "Started on BIM-hub (reading and rendering IFC), then built the CDE: a shared data environment for whole construction projects. Top contributor in the repo with ~2.4K commits, across frontend, backend, the C++ pipeline and infrastructure." },
-    obj: { vi: ["Backend NestJS 10 với 90 module: CQRS, Ports & Adapters, guard theo dự án/công ty, Swagger",
-                "Frontend React 18 + Vite, Ant Design 6, Zustand, TanStack Query; viewer Three.js + 3D Tiles tự viết",
-                "GIS trên Cesium, duy trì thư viện @adscivil/cesium-viewer từ v1.2 đến v1.7",
-                "Trợ lý AI: agent LangGraph, MCP server có kiểm quyền, RAG trên Elasticsearch",
-                "Kafka + CDC, BullMQ, LFS trên MinIO, runner C++ trên Kubernetes, GitLab CI",
-                "Đợt rà soát bảo mật: thêm guard thiếu, TTL cho key Redis, sửa race condition Kafka, khoá endpoint dev"],
-           en: ["NestJS 10 backend with 90 modules: CQRS, Ports & Adapters, project/company guards, Swagger",
-                "React 18 + Vite frontend, Ant Design 6, Zustand, TanStack Query; a custom Three.js + 3D Tiles viewer",
-                "GIS on Cesium, maintaining the @adscivil/cesium-viewer library from v1.2 to v1.7",
-                "AI assistant: LangGraph agents, a permission-aware MCP server, RAG on Elasticsearch",
-                "Kafka + CDC, BullMQ, LFS on MinIO, C++ runners on Kubernetes, GitLab CI",
-                "Security audit pass: missing guards added, TTLs on Redis keys, a Kafka race fixed, dev endpoints locked down"] },
-    skills: ["React", "NestJS", "MongoDB", "Kafka", "BullMQ", "MinIO", "Three.js", "CesiumJS", "LangGraph", "Kubernetes"] },
-  { when: "01 – 05/2023", co: "VSEC", role: "Backend Developer", project: "Jobfair",
-    brief: { vi: "Hệ thống tổ chức thi tuyển và kiểm tra năng lực nhân sự trong công ty.", en: "A system for running recruitment exams and skill tests inside the company." },
-    obj: { vi: ["Chuyển mã nguồn từ ExpressJS sang NestJS", "Chuyển CSDL từ MongoDB sang PostgreSQL, thiết kế lại theo mô hình quan hệ", "Viết lại tài liệu API bằng Postman, deploy VPS Ubuntu với PM2 và Nginx"],
-           en: ["Migrated the codebase from ExpressJS to NestJS", "Moved the database from MongoDB to PostgreSQL with a relational redesign", "Rewrote the API docs in Postman, deployed to an Ubuntu VPS with PM2 and Nginx"] },
-    skills: ["NestJS", "Express", "PostgreSQL", "MongoDB", "Nginx"] },
-  { when: "10/2022 – 01/2023", co: "IKAME", role: "Full Stack Developer", project: { vi: "Blog ý tưởng nội bộ", en: "Internal ideas blog" },
-    brief: { vi: "Website nội bộ để nhân viên đăng ý tưởng, tin tức và chia sẻ theo nhiều chủ đề.", en: "An internal site where staff post ideas and news and share them across topics." },
-    obj: { vi: ["Quản lý dự án", "Core API RESTful bằng Node.js/Express", "Frontend React TypeScript với Redux Toolkit và Vite", "Triển khai web server bằng Nginx và Docker"],
-           en: ["Managed the project", "Built the core RESTful API with Node.js/Express", "React TypeScript frontend with Redux Toolkit and Vite", "Deployed the web server with Nginx and Docker"] },
-    skills: ["Node.js", "Express", "React", "TypeScript", "Redux Toolkit", "Docker"] },
-  { when: "05 – 09/2022", co: "Appota", role: "Backend Trainee", project: { vi: "Chainverse · ví blockchain", en: "Chainverse · blockchain wallet" },
-    brief: { vi: "Ví điện tử dùng crypto trên nền blockchain. Chương thực tập, lần đầu làm việc với hệ thống thật.", en: "A crypto wallet built on blockchain. The internship, and my first real production system." },
-    obj: { vi: ["Kiến trúc microservice và message queue với Kafka", "Demo Change Data Capture: Debezium nối PostgreSQL trên Docker", "Service NestJS + GraphQL sau gateway Kong"],
-           en: ["Microservice architecture and message queues with Kafka", "A Change Data Capture demo: Debezium on PostgreSQL in Docker", "NestJS + GraphQL services behind a Kong gateway"] },
-    skills: ["NestJS", "GraphQL", "KafkaJS", "Debezium", "Kong"] },
-  { when: { vi: "2021 → nay", en: "2021 → now" }, co: "Freelance", role: { vi: "Freelancer · quản lý dự án", en: "Freelancer · project lead" }, project: { vi: "Nhiều khách hàng", en: "Various clients" },
-    brief: { vi: "Nhận làm website và công cụ cho cửa hàng, doanh nghiệp nhỏ và sinh viên.", en: "Websites and tools for shops, small businesses and students." },
-    obj: { vi: ["Website quảng cáo nhà hàng, website bán đồng hồ", "Hệ thống quản lý nhân sự và thông tin bất động sản", "Đồ án tốt nghiệp trọn gói: code và báo cáo"],
-           en: ["A restaurant promo site and a watch store", "An HR and real-estate listing management system", "End-to-end graduation projects: code and report"] },
-    skills: [] },
-];
+  <section class="band light" id="skills">
+    <div class="sec">
+      <div class="head scan"><h2 class="sl" data-t="skillsTitle"></h2><p data-t="skillsDesc"></p></div>
+      <div class="stack-grid">
+        <div class="layers-list" id="spec"></div>
+        <aside class="used" id="used" aria-live="polite"></aside>
+      </div>
+      <div class="next-box scan" id="next-box"></div>
+    </div>
+  </section>
 
-const PROJECTS = [
-  { span: 7, cls: "", r: -0.6, commits: "~685", title: { vi: "Viewer 3D BIM", en: "3D BIM viewer" },
-    brief: { vi: "Mở mô hình IFC, DWG, RVT ngay trên trình duyệt. Bắt đầu trên ODA VisualizeJS, sau đó tự viết viewer Three.js + 3D Tiles để mô hình rất lớn vẫn mượt.", en: "Open IFC, DWG and RVT models right in the browser. It started on ODA VisualizeJS, then I wrote a Three.js + 3D Tiles viewer so very large models stay smooth." },
-    obj: { vi: ["GPU picking, BVH, wireframe, màu và độ trong suốt theo đối tượng được lưu lại", "Thuộc tính, góc nhìn, issue gắn trên mô hình, ghép nhiều mô hình", "Chuẩn hoá đơn vị hỗn hợp, điều khiển cảm ứng, giải phóng bộ nhớ GPU"],
-           en: ["GPU picking, BVH, wireframe, per-object colour and transparency that persist", "Properties, viewpoints, issues pinned on the model, combined models", "Mixed-unit normalisation, touch controls, GPU memory disposal"] },
-    skills: ["Three.js", "three-mesh-bvh", "3d-tiles-renderer", "ODA VisualizeJS", "React"],
-    reward: { vi: "Kỹ sư soát mô hình lớn ngay trên web, không cần phần mềm CAD.", en: "Engineers review big models on the web, no CAD software needed." } },
-  { span: 5, cls: "dark", r: 0.8, commits: "~290", active: true, title: { vi: "Trợ lý AI của CDE", en: "CDE AI assistant" },
-    brief: { vi: "Trợ lý hiểu dữ liệu dự án: trả lời từ tài liệu và mô hình 3D, tạo issue, điều khiển viewer bằng câu nói bình thường.", en: "An assistant that knows the project: answers from documents and 3D data, files issues, drives the viewer from plain sentences." },
-    obj: { vi: ["Agent LangGraph StateGraph, dừng bằng interrupt() chờ xác nhận trước khi ghi", "MCP server lọc công cụ theo quyền, OAuth 2.1 + PKCE", "RAG kNN trên Elasticsearch, bộ đánh giá tự động bằng Playwright"],
-           en: ["LangGraph StateGraph agents that pause with interrupt() for confirmation before writes", "An MCP server that filters tools by permission, OAuth 2.1 + PKCE", "kNN RAG on Elasticsearch, an automated Playwright eval harness"] },
-    skills: ["LangGraph", "MCP", "Elasticsearch", "Claude · Gemini · Ollama"],
-    reward: { vi: "Người dùng chỉ cần hỏi, trợ lý thao tác thay.", en: "Users just ask; the assistant does the work." } },
-  { span: 4, cls: "c1", r: 0.5, commits: "~334", title: { vi: "Bản đồ GIS 3D", en: "3D GIS map" },
-    brief: { vi: "Đặt mô hình công trình lên bản đồ 3D thật để xem tuyến, địa hình và hiện trường theo thời gian.", en: "Place project models on a real 3D map to see route, terrain and site over time." },
-    obj: { vi: ["Thư viện @adscivil/cesium-viewer, v1.2 → v1.7", "Ảnh 360° so sánh theo dòng thời gian, địa hình tự host trên MinIO", "Chọn hệ toạ độ, đặt vị trí từng tệp, xuất KMZ"],
-           en: ["The @adscivil/cesium-viewer library, v1.2 → v1.7", "360° photos compared on a timeline, self-hosted terrain on MinIO", "CRS selection, per-file placement, KMZ export"] },
-    skills: ["CesiumJS", "Resium", "3D Tiles", "MinIO"],
-    reward: { vi: "Cả công trình tuyến dài trên một bản đồ.", en: "A whole linear project on one map." } },
-  { span: 4, cls: "", r: -0.4, commits: "~184", title: { vi: "Kho tệp lớn (LFS)", en: "Large file storage" },
-    brief: { vi: "Lưu bản vẽ, mô hình rất nặng trên MinIO, kho SVN chỉ giữ tệp con trỏ nhỏ.", en: "Heavy drawings and models live on MinIO; SVN keeps only a tiny pointer file." },
-    obj: { vi: ["Lõi LFS theo hexagonal: BlobStorePort, adapter MinIO", "Command/query tách riêng (CQRS), token tải zip", "Hook CLI bằng Bun tự kéo tệp thật khi checkout"],
-           en: ["A hexagonal LFS core: BlobStorePort, a MinIO adapter", "Separate commands and queries (CQRS), zip download tokens", "A Bun CLI hook that pulls real files on checkout"] },
-    skills: ["NestJS", "MinIO", "CQRS", "Bun"],
-    reward: { vi: "Kho dự án gọn nhẹ dù tệp rất lớn.", en: "Repos stay lean even with huge files." } },
-  { span: 4, cls: "c2", r: 0.7, commits: "~165", title: { vi: "Mặt cắt & bản vẽ tuyến", en: "Sections & alignments" },
-    brief: { vi: "Cắt mô hình để ra bản vẽ 2D có kích thước, độ dốc và vật liệu.", en: "Cut the model into 2D drawings with dimensions, slopes and materials." },
-    obj: { vi: ["Mặt cắt X/Y, hộp cắt, cắt theo đường", "Chế độ tuyến/đường sắt: trắc dọc, trắc ngang", "Xuất DWG khổ A3, kiểm tra va chạm có toạ độ giao"],
-           en: ["X/Y planes, section box, cuts along a path", "Alignment/railway mode: long and cross sections", "DWG export on A3 layouts, clash checks with intersection points"] },
-    skills: ["Three.js", "ODA", "C++ ClashRunner"],
-    reward: { vi: "Từ mô hình 3D ra bản vẽ thi công.", en: "From the 3D model to construction drawings." } },
-  { span: 4, cls: "dark", r: -0.5, commits: "~141", title: { vi: "Pipeline chuyển đổi C++", en: "C++ conversion pipeline" },
-    brief: { vi: "Biến tệp CAD/BIM gốc thành 3D Tiles để xem trên web, chạy tự động khi có tệp mới.", en: "Turns raw CAD/BIM files into 3D Tiles for the web, automatically on upload." },
-    obj: { vi: ["ifc-3dtiles: khoét lỗ mở qua IfcRelVoidsElement, instancing", "oda-3dtiles: xuất theo layer DWG, giới hạn RAM cho RVT", "runner-api C++ trên Kubernetes, ghi thẳng vào MinIO"],
-           en: ["ifc-3dtiles: openings cut via IfcRelVoidsElement, instancing", "oda-3dtiles: DWG layer export, a RAM budget for RVT", "A C++ runner-api on Kubernetes, writing straight to MinIO"] },
-    skills: ["C++14", "ODA SDK", "meshoptimizer", "Kubernetes"],
-    reward: { vi: "Tải tệp lên là có mô hình để xem.", en: "Upload a file, get a model to view." } },
-  { span: 4, cls: "c1", r: 0.4, commits: "~224", title: { vi: "Phê duyệt & tiến độ 4D", en: "Approvals & 4D progress" },
-    brief: { vi: "Luồng việc hằng ngày của ban dự án: hồ sơ phê duyệt, báo cáo thi công, tiến độ.", en: "Daily flows for project teams: approvals, site reports, schedule progress." },
-    obj: { vi: ["Biên bản phê duyệt có chữ ký, email thông báo", "Báo cáo thi công kèm phụ lục PDF và kịch bản rủi ro", "Timeline 4D, liên kết task với mô hình, Gantt ảo hoá dòng"],
-           en: ["Approval records with signatures, email notifications", "Site reports with PDF appendices and risk scenarios", "A 4D timeline, task-to-model links, a virtualised Gantt"] },
-    skills: ["React Flow", "Ant Design", "NestJS", "pdf-lib"],
-    reward: { vi: "Hồ sơ đi đúng quy trình, tra cứu được.", en: "Paperwork follows the process and stays traceable." } },
-  { span: 4, cls: "", r: -0.3, commits: "~209", title: { vi: "Hạ tầng & bảo mật", en: "Infra & security" },
-    brief: { vi: "Nền chạy bên dưới: sự kiện giữa các service, trạng thái realtime, triển khai và rà soát bảo mật.", en: "What runs underneath: events between services, realtime status, deployment and a security audit." },
-    obj: { vi: ["Kafka + CDC từ MongoDB change stream, bỏ EventStoreDB", "Trạng thái tệp realtime qua WebSocket, thẻ sức khoẻ cụm", "Guard dự án/công ty, TTL Redis, sửa race condition, khoá endpoint dev"],
-           en: ["Kafka + CDC from MongoDB change streams, EventStoreDB removed", "Realtime file status over WebSockets, cluster health cards", "Project/company guards, Redis TTLs, a race fixed, dev endpoints locked"] },
-    skills: ["Kafka", "Socket.IO", "Redis", "GitLab CI"],
-    reward: { vi: "Hệ thống chạy ổn và an toàn hơn.", en: "A steadier, safer system." } },
-];
+  <section class="band" id="awards">
+    <div class="sec">
+      <div class="head scan"><h2 class="sl" data-t="awardsTitle"></h2><p data-t="awardsDesc"></p></div>
+      <div class="ledger" id="ledger"></div>
+    </div>
+  </section>
 
-const LAYERS = [
-  { id: "L1", name: { vi: "Client", en: "Client" }, tag: { vi: "Trình duyệt", en: "Browser" },
-    key: ["React 18", "Vite 5", "TypeScript"], tech: ["Ant Design 6", "Tailwind", "Zustand", "TanStack Query", "Three.js", "3d-tiles-renderer", "CesiumJS", "React Flow", "pdf.js"],
-    did: { vi: "Phần lớn giao diện CDE: viewer 3D, bản đồ GIS, widget chat AI, Gantt, phê duyệt.", en: "Most of the CDE UI: 3D viewer, GIS map, AI chat widget, Gantt, approvals." },
-    wire: "HTTPS · REST · WebSocket" },
-  { id: "L2", name: { vi: "Edge & xác thực", en: "Edge & auth" }, tag: "Gateway",
-    key: ["nginx", "JWT"], tech: ["WebSocket upgrade", "Blue/green", "Personal access token", "Rate limit", "OAuth 2.1 + PKCE", "Keycloak"],
-    did: { vi: "Token cá nhân theo scope, rate limit theo token và công ty, OAuth cho MCP.", en: "Scoped personal tokens, per-token and per-company rate limits, OAuth for MCP." },
-    wire: "Guard · Passport" },
-  { id: "L3", name: { vi: "Ứng dụng", en: "Application" }, tag: "NestJS",
-    key: ["NestJS 10", "CQRS"], tech: ["Ports & Adapters", "Swagger", "SVN gateway", "agent-analyzer", "Elastic APM"],
-    did: { vi: "Module backend từ tệp, phê duyệt, GIS đến LFS; đợt rà soát guard và bảo mật.", en: "Backend modules from files and approvals to GIS and LFS; the guard and security audit." },
-    wire: "MCP · Streamable HTTP" },
-  { id: "L4", name: { vi: "AI · Agent", en: "AI · Agents" }, tag: "LLM",
-    key: ["LangGraph", "MCP"], tech: ["LangChain", "RAG kNN", "pgvector", "Claude", "OpenAI", "Gemini", "Ollama", "Playwright eval"],
-    did: { vi: "Agent có xác nhận trước khi ghi, MCP server lọc theo quyền, công cụ điều khiển viewer.", en: "Agents that confirm before writing, a permission-filtered MCP server, viewer-driving tools." },
-    wire: "Kafka topic · BullMQ job" },
-  { id: "L5", name: { vi: "Sự kiện · Hàng đợi", en: "Events · Queues" }, tag: "Async",
-    key: ["Kafka", "BullMQ"], tech: ["CDC change stream", "Kafka UI", "Socket.IO", "Redis"],
-    did: { vi: "Dựng Kafka và CDC, hàng đợi chuyển đổi, đẩy trạng thái realtime.", en: "Set up Kafka and CDC, conversion queues, realtime status pushes." },
-    wire: "HTTP · runner-api" },
-  { id: "L6", name: { vi: "Xử lý 3D", en: "3D compute" }, tag: "C++",
-    key: ["C++14", "ODA SDK"], tech: ["FBX SDK", "tinygltf", "meshoptimizer", "cpp-httplib", "ClashRunner BVH", "glTF-Transform", "ODA Open Cloud"],
-    did: { vi: "Converter IFC/DWG/RVT sang 3D Tiles, xuất KMZ, runner-api.", en: "IFC/DWG/RVT to 3D Tiles converters, KMZ export, the runner-api." },
-    wire: "Driver · S3 API" },
-  { id: "L7", name: { vi: "Dữ liệu · Lưu trữ", en: "Data · Storage" }, tag: "State",
-    key: ["MongoDB", "MinIO"], tech: ["Mongoose", "Redis", "Elasticsearch 8", "PostgreSQL + pgvector", "SVN"],
-    did: { vi: "Schema Mongoose, LFS và tileset trên MinIO, chỉ mục RAG trên Elasticsearch.", en: "Mongoose schemas, LFS and tilesets on MinIO, RAG indexes on Elasticsearch." },
-    wire: "Container · Manifest" },
-  { id: "L8", name: { vi: "Hạ tầng · DevOps", en: "Infra · DevOps" }, tag: "Ops",
-    key: ["Docker", "Kubernetes"], tech: ["docker-compose", "Kustomize", "GitLab CI", "Private registry", "Filebeat", "Kibana"],
-    did: { vi: "Compose cho Kafka/ODA, runner trên K8s, pipeline test → build → deploy.", en: "Compose stacks for Kafka/ODA, runners on K8s, a test → build → deploy pipeline." } },
-];
+  <section class="band acc" id="contact">
+    <svg class="signal" id="signal" aria-hidden="true"></svg>
+    <div class="sec contact">
+      <div class="call">
+        <h2 class="sl" data-t="callTitle"></h2>
+        <p data-t="callDesc"></p>
+        <div class="mailrow"><a class="mail" id="mail" href="#"></a><button class="mini" id="copy" type="button"><svg><use href="#i-copy"/></svg><span data-t="copy"></span></button></div>
+        <div class="socials" id="socials"></div>
+      </div>
+      <div class="log">
+        <h3 data-t="logTitle"></h3>
+        <ol id="events"><li class="skel"></li><li class="skel"></li><li class="skel"></li></ol>
+      </div>
+    </div>
+  </section>
 
-const SPEC = [
-  { g: "Frontend", rows: [["React", 86], ["Ant Design · Tailwind", 82], ["Zustand · React Query", 78], ["React Flow · Slate · Konva", 70]] },
-  { g: "Backend", rows: [["Node.js", 80], ["NestJS", 78], ["BullMQ · Socket.IO", 74], ["Kafka · CQRS", 70]] },
-  { g: { vi: "Dữ liệu", en: "Data" }, rows: [["MongoDB", 76], ["Redis", 70], ["PostgreSQL", 62], ["Elasticsearch · MinIO", 64]] },
-  { g: "DevOps", rows: [["Docker", 72], ["Kubernetes", 55], ["GitLab CI", 60], ["Nginx", 64]] },
-  { g: "AI · Agent", rows: [["LangGraph", 72], ["LangChain · RAG", 70], ["MCP", 74], ["Claude · Gemini · OpenAI", 70]] },
-  { g: "3D · GIS", rows: [["Three.js", 80], ["3D Tiles", 76], ["CesiumJS", 74], [{ vi: "Đo đạc · Va chạm", en: "Measure · Clash" }, 72]] },
-];
+  <footer class="foot"><svg class="foot-mark" aria-hidden="true"><use href="#logo-mark"/></svg><span data-t="foot"></span><span class="mono">REV 2026.12</span></footer>
+</main>
 
-const ACH = [
-  { m: "11", y: "2023", org: { vi: "SV Startup · ĐH Ngoại Thương", en: "SV Startup · Foreign Trade Univ." }, title: { vi: "Top 10 · SV Startup 2023 cấp cơ sở", en: "Top 10 · SV Startup 2023, university round" }, d: { vi: "Học sinh, sinh viên với ý tưởng khởi nghiệp.", en: "Student startup ideas competition." } },
-  { gold: true, y: "2023", org: { vi: "Thành phố Hà Nội", en: "Hanoi City" }, title: { vi: "Giải sáng kiến cấp thành phố", en: "City-level innovation award" }, d: { vi: "Hệ thống dùng YOLOv8 và AWS để nhận diện dâu tây giả.", en: "A YOLOv8 + AWS system that detects fake strawberries." } },
-  { m: "05", y: "2023", org: { vi: "Nghiên cứu khoa học", en: "Student research" }, title: { vi: "Giải nhì · Nghiên cứu khoa học", en: "2nd prize · Student research" }, d: { vi: "Giải nhì cuộc thi nghiên cứu khoa học sinh viên.", en: "Second prize in the student research contest." } },
-  { y: "2023", org: "Junction · Viettel", title: { vi: "Top 4 · JunctionX Hanoi 2023", en: "Top 4 · JunctionX Hanoi 2023" }, d: { vi: "Hackathon, track Cloud Application for community: app OHK, kiến trúc AWS.", en: "Hackathon, Cloud Application for community track: the OHK app on AWS." } },
-  { y: "2023", org: "HackerRank", link: "https://www.hackerrank.com/certificates/cff50d7d2293", title: "JavaScript (Basic & Intermediate)", d: { vi: "Chứng chỉ kỹ năng JavaScript.", en: "JavaScript skills certificate." } },
-  { y: "2023", org: "HackerRank", link: "https://www.hackerrank.com/certificates/b551fe3859d4", title: "SQL (Basic & Intermediate)", d: { vi: "Chứng chỉ kỹ năng SQL.", en: "SQL skills certificate." } },
-  { y: "2022", org: { vi: "NCKH khoa CNTT", en: "IT faculty research" }, title: { vi: "Cảnh báo môi trường làm việc có hại", en: "Harmful workplace alert app" }, d: { vi: "Mạng nơ-ron nhận biết biểu cảm khuôn mặt theo thời gian.", en: "A neural network reading facial expressions over time." } },
-  { m: "07", y: "2022", org: { vi: "CLB Sinh viên 4.0", en: "Student 4.0 Club" }, title: { vi: "Phó chủ nhiệm · CTO", en: "Vice president · CTO" }, d: { vi: "Phụ trách mảng kỹ thuật của câu lạc bộ.", en: "Led the club's technical side." } },
-  { m: "07", y: "2022", org: "Appota", title: { vi: "Thực tập xuất sắc · The NextGen", en: "Outstanding intern · The NextGen" }, d: { vi: "Microservice, Kafka, Debezium CDC, NestJS + GraphQL.", en: "Microservices, Kafka, Debezium CDC, NestJS + GraphQL." } },
-  { y: "2022", org: { vi: "Khoa CNTT", en: "IT Faculty" }, title: { vi: "Sinh viên loại giỏi", en: "Excellent academic standing" }, d: { vi: "Danh hiệu sinh viên học lực giỏi của khoa CNTT.", en: "IT faculty title for excellent grades." } },
-  { y: "2022", org: { vi: "Khoa CNTT", en: "IT Faculty" }, title: { vi: "Học bổng học tập 2022", en: "Academic scholarship 2022" }, d: { vi: "Học bổng học tập của khoa CNTT.", en: "IT faculty academic scholarship." } },
-  { y: "21–22", org: { vi: "Phong trào sinh viên", en: "Student movement" }, title: { vi: "Sinh viên xuất sắc", en: "Outstanding student" }, d: { vi: "Danh hiệu trong phong trào sinh viên năm học 2021–2022.", en: "Title in the student movement, school year 2021–2022." } },
-  { m: "10", y: "2021", org: { vi: "Sinh viên Thủy lợi", en: "Thuy Loi students" }, title: { vi: "Giải ba · Ý tưởng khởi nghiệp 2021", en: "3rd prize · Startup ideas 2021" }, d: { vi: "Đề tài kiểm soát xe bằng RFID.", en: "With the RFID car-control project." } },
-  { m: "07", y: "2021", org: { vi: "Khoa CNTT", en: "IT Faculty" }, title: { vi: "Giải nhì · NCKH cấp khoa", en: "2nd prize · Faculty research" }, d: { vi: "Hệ thống kiểm soát xe bằng RFID (Arduino, C/C++).", en: "RFID car access control (Arduino, C/C++)." } },
-  { m: "12", y: "2020", org: "Internet Day 2020", title: { vi: "Khuyến khích · Internet Day Code Challenge", en: "Honorable mention · Internet Day Code Challenge" }, d: { vi: "Giải khuyến khích cuộc thi lập trình.", en: "Honorable mention in the coding challenge." } },
-  { gold: true, m: "07", y: "2020", org: "Codelearn.io", title: { vi: "Hạng nhất · Newbie Challenge kỳ 12", en: "1st place · Newbie Challenge #12" }, d: { vi: "Đứng đầu kỳ thi lập trình cho người mới.", en: "Top of a coding contest for newcomers." } },
-  { y: "2019", org: { vi: "Cấp trường", en: "School level" }, title: { vi: "Olympic Tin học", en: "Informatics Olympiad" }, d: { vi: "Luyện và thi tuyển chọn đội tuyển đi thi cấp tỉnh.", en: "Trained and competed for the provincial team." } },
-];
+<div class="inspect-layer" id="inspect-layer" hidden><div class="box m"></div><div class="box p"></div><div class="box c"></div><div class="tip mono"></div></div>
+<nav class="hud" id="hud" aria-label="Progress"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-const STACK = ["TypeScript", "React", "NestJS", "Node.js", "MongoDB", "Redis", "PostgreSQL", "Docker", "Kubernetes", "Kafka", "BullMQ", "LangGraph", "MCP", "Three.js", "CesiumJS", "C++"];
-
-// ---------- helpers ----------
-const LANGS = ["vi", "en"];
-let lang = "vi";
-try {
-  const q = new URLSearchParams(location.search).get("lang");
-  const saved = localStorage.getItem("lang");
-  if (LANGS.includes(q)) lang = q; else if (LANGS.includes(saved)) lang = saved;
-} catch (e) {}
-const t = (k) => I18N[lang][k];
-const L = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x[lang] : x);
-const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-const icon = (id) => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
-const tags = (list) => (list.length ? `<div class="tags">${list.map((s) => `<span class="tag">${s}</span>`).join("")}</div>` : "");
-
-// ---------- torn edges: a jagged clip-path regenerated at the element's current size ----------
-function rand(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
-function tear(el, idx) {
-  const w = el.offsetWidth, ht = el.offsetHeight; if (!w || !ht) return;
-  const mode = el.dataset.tear, amp = 7, r = rand(idx * 977 + 13);
-  const top = mode === "top" || mode === "both", bot = mode === "bottom" || mode === "both", left = mode === "left";
-  const pts = [];
-  if (top) { for (let x = 0; x <= w; x += 5 + r() * 9) pts.push(`${x.toFixed(1)}px ${(r() * amp).toFixed(1)}px`); pts.push(`${w}px ${(r() * amp).toFixed(1)}px`); }
-  else pts.push(`${left ? 40 : 0}px 0px`, `${w}px 0px`);
-  if (bot) { for (let x = w; x >= 0; x -= 5 + r() * 9) pts.push(`${x.toFixed(1)}px ${(ht - r() * amp).toFixed(1)}px`); pts.push(`0px ${(ht - r() * amp).toFixed(1)}px`); }
-  else { pts.push(`${w}px ${ht}px`); if (left) { for (let y = ht; y >= 0; y -= 5 + r() * 9) pts.push(`${(6 + (y / ht) * 28 + r() * 16).toFixed(1)}px ${y.toFixed(1)}px`); } else pts.push(`0px ${ht}px`); }
-  el.style.clipPath = `polygon(${pts.join(",")})`;
-}
-function tearAll() {
-  document.querySelectorAll(".torn").forEach((e, i) => {
-    if (e.classList.contains("rip") && !e.classList.contains("in")) return;
-    if (e.classList.contains("reveal") && !e.classList.contains("open")) { e.style.clipPath = ""; return; }
-    tear(e, i + 1);
-  });
-}
-
-// ---------- renderers ----------
-function renderStatic() {
-  document.documentElement.lang = lang;
-  document.title = t("pageTitle");
-  document.querySelectorAll("[data-i18n]").forEach((e) => (e.textContent = t(e.dataset.i18n)));
-  document.querySelectorAll("[data-i18n-html]").forEach((e) => (e.innerHTML = t(e.dataset.i18nHtml)));
-  document.querySelectorAll("[data-i18n-aria]").forEach((e) => e.setAttribute("aria-label", t(e.dataset.i18nAria)));
-  document.querySelectorAll("[data-i18n-alt]").forEach((e) => (e.alt = t(e.dataset.i18nAlt)));
-  document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-}
-
-function renderJobs() {
-  const box = document.getElementById("exp"); box.innerHTML = "";
-  JOBS.forEach((j, i) => {
-    const b = h("button", `strip torn paste s${i}`);
-    b.type = "button"; b.style.setProperty("--d", i + 1); b.style.setProperty("--r", (i % 2 ? 0.5 : -0.5) + "deg");
-    b.dataset.tear = "both"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "rv" + i);
-    b.innerHTML = `<span class="when mono">${L(j.when)}</span><span class="co">${j.co}${j.now ? `<span class="now">${t("now")}</span>` : ""}</span><span class="role mono">${L(j.role)}<br>${L(j.project)}</span><span class="plus">${icon("plus")}</span>`;
-    if (i % 2 === 0) b.insertAdjacentHTML("afterbegin", `<span class="staple" style="left:${40 + i * 13}%;top:8px;transform:rotate(${i * 3 - 4}deg)"></span>`);
-    const rv = h("div", "reveal torn"); rv.id = "rv" + i; rv.dataset.tear = "bottom"; rv.style.zIndex = 6 - i;
-    rv.innerHTML = `<div><p>${L(j.brief)}</p>${tags(j.skills)}</div><ul>${L(j.obj).map((o) => `<li>${o}</li>`).join("")}</ul>`;
-    b.addEventListener("click", () => {
-      const open = b.getAttribute("aria-expanded") !== "true";
-      b.setAttribute("aria-expanded", open); rv.classList.toggle("open", open);
-      requestAnimationFrame(tearAll);
-    });
-    box.append(b, rv);
-  });
-}
-
-function renderProjects() {
-  const board = document.getElementById("board"); board.innerHTML = "";
-  PROJECTS.forEach((p, i) => {
-    const a = h("article", `poster torn rip in ${p.cls}`);
-    a.style.gridColumn = `span ${p.span}`; a.style.transform = `rotate(${p.r}deg)`; a.dataset.tear = i % 2 ? "top" : "bottom";
-    const id = "ob" + i;
-    a.innerHTML = `${p.active ? `<span class="tape">${t("now")}</span>` : ""}<span class="hole" style="left:50%;top:10px"></span>
-      <div class="count"><b>${p.commits}</b><span class="mono">${t("commit")}</span></div>
-      <h3>${L(p.title)}</h3><p>${L(p.brief)}</p>${tags(p.skills)}
-      <button class="more" type="button" aria-expanded="false" aria-controls="${id}">${t("more")} ${icon("plus")}</button>
-      <ul class="obj" id="${id}">${L(p.obj).map((o) => `<li>${o}</li>`).join("")}</ul>
-      <div class="reward">${L(p.reward)}</div>`;
-    const btn = a.querySelector(".more");
-    btn.addEventListener("click", () => {
-      const open = btn.getAttribute("aria-expanded") !== "true";
-      btn.setAttribute("aria-expanded", open); a.querySelector(".obj").classList.toggle("open", open);
-      setTimeout(tearAll, 650);
-    });
-    board.append(a);
-  });
-}
-
-function renderArch() {
-  const box = document.getElementById("layers");
-  box.querySelectorAll(".layer, .wire").forEach((e) => e.remove());
-  LAYERS.forEach((l) => {
-    const row = h("div", "layer");
-    row.tabIndex = 0;
-    row.innerHTML = `<div class="lid"><i>${l.id.slice(1)}</i><b>${L(l.name)}</b></div>
-      <div class="chips">${l.key.map((k) => `<span class="chip-t key">${k}</span>`).join("")}${l.tech.map((k) => `<span class="chip-t">${k}</span>`).join("")}</div>
-      <p class="did"><span class="mono">${L(l.tag)}</span> · ${L(l.did)}</p>`;
-    box.append(row);
-    if (l.wire) box.append(h("div", "wire", `<span class="mono"><svg class="down" aria-hidden="true"><use href="#i-arrow"/></svg>${l.wire}</span>`));
-  });
-}
-
-function renderSpec() {
-  const spec = document.getElementById("spec"); spec.innerHTML = "";
-  SPEC.forEach((c) => {
-    const avg = Math.round(c.rows.reduce((s, r) => s + r[1], 0) / c.rows.length);
-    spec.append(h("div", "spec-col", `<h3>${L(c.g)}<span class="mono">${t("avg")} ${avg}</span></h3>` +
-      c.rows.map(([n, v]) => `<div class="row"><span>${L(n)}</span><span class="bar" style="--v:${v}%" role="img" aria-label="${L(n)}: ${v}/100"></span><span class="n">${v}</span></div>`).join("")));
-  });
-}
-
-function renderAch() {
-  const box = document.getElementById("tickets"); box.innerHTML = "";
-  ACH.forEach((a) => {
-    const el = h(a.link ? "a" : "div", `ticket${a.gold ? " gold" : ""}`);
-    if (a.link) { el.href = a.link; el.target = "_blank"; el.rel = "noopener"; }
-    el.innerHTML = `<div class="d">${a.m ? `<b>${a.m}</b><small>${a.y}</small>` : `<b style="font-size:${a.y.length > 4 ? 20 : 24}px">${a.y}</b>`}</div>
-      <div class="t"><h3>${L(a.title)}</h3><p>${L(a.d)}</p><div class="org mono">${L(a.org)}${a.link ? " · " + t("viewCert") : ""}</div></div>`;
-    box.append(el);
-  });
-}
-
-function renderTicker() {
-  const line = STACK.map((s) => `${s}<i>/</i>`).join("");
-  document.getElementById("ticker").innerHTML = `<span>${line}</span><span>${line}</span>`;
-}
-
-// ---------- GitHub live ----------
-let ghUser = null, ghEvents = null, ghErr = { user: false, events: false };
-const minsAgo = (d) => Math.max(1, Math.round((Date.now() - new Date(d)) / 60000));
-function renderGitHub() {
-  const fmt = (o) => new Date().toLocaleString(t("locale"), o);
-  document.getElementById("rc-time").textContent = fmt({ dateStyle: "short", timeStyle: "short" });
-  const sync = document.getElementById("gh-sync");
-  if (ghUser) {
-    document.getElementById("gh-repos").textContent = ghUser.public_repos;
-    document.getElementById("gh-foll").textContent = ghUser.followers;
-    sync.textContent = t("ghSynced")(fmt({ hour: "2-digit", minute: "2-digit" }));
-  } else sync.textContent = ghErr.user ? t("ghLimit") : t("ghSyncing");
-  const last = document.getElementById("gh-last"), box = document.getElementById("events");
-  if (ghEvents) {
-    const ev = t("ev");
-    const rows = ghEvents.filter((e) => ["PushEvent", "CreateEvent", "WatchEvent", "PullRequestEvent"].includes(e.type)).slice(0, 8).map((e) => {
-      const repo = e.repo.name.split("/")[1];
-      const txt = e.type === "PushEvent" ? ev.push(e.payload.size, repo) : e.type === "CreateEvent" ? ev.create(e.payload.ref_type, repo) : e.type === "WatchEvent" ? ev.star(repo) : ev.pr(repo);
-      return `<div class="ev"><span>${txt}</span><span>${t("ago")(minsAgo(e.created_at))}</span></div>`;
-    });
-    box.innerHTML = rows.length ? rows.join("") : `<div class="ev"><span>${t("logEmpty")}</span><span></span></div>`;
-    document.getElementById("rc-total").textContent = t("events")(rows.length);
-    last.textContent = ghEvents[0] ? t("ghLast")(ghEvents[0].repo.name, t("ago")(minsAgo(ghEvents[0].created_at))) : t("logEmpty");
-  } else if (ghErr.events) {
-    box.innerHTML = `<div class="ev"><span>${t("logErr")}</span><span></span></div>`;
-    last.textContent = t("ghLastErr");
-  } else last.textContent = t("ghLastLoading");
-  tearAll();
-}
-// Prefer the cached serverless proxy (api/github.js); fall back to the public API when it is absent (local file, other hosts).
-const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
-(location.protocol.startsWith("http") ? getJSON("/api/github") : Promise.reject())
-  .catch(() => Promise.all([getJSON(`https://api.github.com/users/${GH_USER}`).catch(() => null), getJSON(`https://api.github.com/users/${GH_USER}/events/public?per_page=30`).catch(() => null)]).then(([user, events]) => ({ user, events })))
-  .then(({ user, events }) => { ghUser = user; ghEvents = events; ghErr.user = !user; ghErr.events = !events; })
-  .finally(renderGitHub);
-
-// ---------- boot + language switch ----------
-function renderAll() { renderStatic(); renderJobs(); renderProjects(); renderArch(); renderSpec(); renderAch(); renderTicker(); renderGitHub(); requestAnimationFrame(tearAll); }
-renderAll();
-document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
-  if (b.dataset.lang === lang) return;
-  lang = b.dataset.lang;
-  try { localStorage.setItem("lang", lang); } catch (e) {}
-  renderAll();
-}));
-
-new ResizeObserver(() => tearAll()).observe(document.body);
-document.fonts && document.fonts.ready.then(tearAll);
-
-// sections rip in once as they scroll into view
-const io = new IntersectionObserver((ents) => ents.forEach((en) => {
-  if (!en.isIntersecting) return;
-  en.target.classList.add("in"); io.unobserve(en.target); setTimeout(tearAll, 1150);
-}), { rootMargin: "0px 0px -12% 0px" });
-document.querySelectorAll(".sec-head.rip").forEach((e) => io.observe(e));
-
-// rail highlights the section in view
-const navLinks = [...document.querySelectorAll(".rail nav a")];
-const secIO = new IntersectionObserver((ents) => ents.forEach((en) => {
-  if (!en.isIntersecting) return;
-  navLinks.forEach((a) => a.setAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id ? "true" : "false"));
-}), { rootMargin: "-45% 0px -50% 0px" });
-["top", "exp", "work", "arch", "skills", "oss", "awards", "activity"].forEach((id) => { const e = document.getElementById(id); if (e) secIO.observe(e); });
-
-document.querySelectorAll(".copy").forEach((b) => b.addEventListener("click", async () => {
-  const lbl = b.querySelector("span");
-  try { await navigator.clipboard.writeText(b.dataset.copy); lbl.textContent = t("copied"); }
-  catch (e) { lbl.textContent = t("copyFail"); }
-  setTimeout(() => (lbl.textContent = t("copy")), 1800);
-}));
-</script>
-
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

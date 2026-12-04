@@ -1,6 +1,6 @@
-# Portfolio redesign (demo)
+# Portfolio · Lê Thanh Sơn (WiK1ngST)
 
-Static, no build step. Open `demo/index.html` through any static server (the `/api/github` proxy is used when deployed on Vercel, the public GitHub API otherwise).
+Static, no build step, deployed on Vercel. Open `index.html` through any static server (the `/api/github` proxy is used when deployed on Vercel, the public GitHub API otherwise).
 
 ## Layout
 
