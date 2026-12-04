@@ -277,9 +277,17 @@ h2.sl > span:nth-child(3) { clip-path: inset(70% 0 0 0); opacity: clamp(0, var(-
 /* ---------- about ---------- */
 .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
 .big { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; color: var(--ink2); max-width: 56ch; margin: 24px 0 0; }
-.portrait { max-width: 420px; margin: 0 0 24px; border: 1px solid var(--line2); background: var(--deep); }
-.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.portrait figcaption { padding: 9px 12px; border-top: 1px solid var(--line2); font: 400 12px var(--m); color: var(--ink3); letter-spacing: 0.02em; }
+.portrait { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 28px); width: fit-content; max-width: 100%; margin: 40px 0 0; padding: 12px clamp(18px, 2.4vw, 28px) 12px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; }
+.portrait-photo { position: relative; flex: none; width: clamp(112px, 11vw, 148px); aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--deep); }
+.portrait-photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); pointer-events: none; }
+.portrait-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.04); transition: transform .6s var(--ease); }
+.portrait:hover .portrait-photo img { transform: scale(1.1); }
+.portrait figcaption { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.portrait figcaption b { font-size: clamp(20px, 1.8vw, 24px); font-weight: 700; font-stretch: 112%; line-height: 1.1; color: var(--ink); }
+.portrait figcaption > span { font-size: 14px; color: var(--ink3); }
+.portrait figcaption > .portrait-tag { display: inline-flex; align-items: center; gap: 8px; width: fit-content; margin-top: 4px; padding: 5px 10px; border: 1px solid var(--line2); border-radius: 999px; font: 400 12px var(--m); color: var(--ink2); }
+.portrait-tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); }
+@media (prefers-reduced-motion: reduce) { .portrait-photo img { transition: none; } .portrait:hover .portrait-photo img { transform: scale(1.04); } }
 .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 20px; margin: 0; border-top: 1px solid var(--line2); }
 .facts dt, .facts dd { margin: 0; padding: 11px 0; border-bottom: 1px solid var(--line); }
 .facts dt { color: var(--ink3); font-size: 14px; }

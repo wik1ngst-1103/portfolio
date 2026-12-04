@@ -52,7 +52,7 @@ Personal portfolio of Lê Thanh Sơn (handle WiK1ngST, GitHub `thanhson0514`), a
 - Request timings in the hero waterfall are illustrative and labelled so.
 - Every animation has a reduced-motion state; the 3D parts are skipped when WebGL is unavailable.
 - Removed: the Valorant block and `/api/valorant`, the game metaphor, the photocopy-wall design.
-- The portrait photo is back, at the top of the About side column next to the facts (`assets/portrait.webp`, 600×600 WebP).
+- The portrait photo is back, as a compact profile card under the About text (`assets/portrait.webp`, 600×600 WebP). The card is the one deliberate exception to the 2px-corner rule: softer 20px/14px radii, at the owner's request.
 
 ## Brand Commitments
 
