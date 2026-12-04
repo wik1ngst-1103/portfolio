@@ -6,6 +6,7 @@
 <title>Lê Thanh Sơn · Full Stack Developer</title>
 <meta name="description" content="Lê Thanh Sơn (WiK1ngST), Full Stack Developer tại Hà Nội: React, NestJS, MongoDB, Redis, Docker, Kubernetes." />
 <meta name="theme-color" content="#121110" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22340%20360%20560%20400%22%3E%3Crect%20x%3D%22340%22%20y%3D%22360%22%20width%3D%22560%22%20height%3D%22400%22%20rx%3D%2240%22%20fill%3D%22%23121110%22/%3E%3Cg%20fill%3D%22%23ff5b1f%22%3E%3Cpath%20d%3D%22M523%20453%20L606%20492%20L650%20492%20L733%20453%20L708%20511%20L548%20511%20Z%20M628%20419%20L660%20462%20L639%20485%20L617%20485%20L596%20462%20Z%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23ece7dc%22%3E%3Cpath%20d%3D%22M369%20521%20L431%20521%20L497%20628%20L568%20538%20L722%20722%20L660%20722%20L572%20604%20L497%20720%20Z%20M772%20523%20L808%20523%20L716%20600%20L812%20722%20L752%20722%20L652%20600%20Z%20M757%20578%20L816%20523%20L870%20523%20L870%20703%20L816%20703%20L816%20578%20Z%22/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -16,6 +17,7 @@
 <a class="skip" href="#about" data-t="skip"></a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-mark" viewBox="360 410 520 320"><g class="crown" style="fill: var(--logo-crown, #ff5b1f)"><path d="M523 453 L606 492 L650 492 L733 453 L708 511 L548 511 Z M628 419 L660 462 L639 485 L617 485 L596 462 Z"/></g><g class="letters" style="fill: var(--logo-ink, currentColor)"><path d="M369 521 L431 521 L497 628 L568 538 L722 722 L660 722 L572 604 L497 720 Z M772 523 L808 523 L716 600 L812 722 L752 722 L652 600 Z M757 578 L816 523 L870 523 L870 703 L816 703 L816 578 Z"/></g></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></symbol>
@@ -33,7 +35,7 @@
 <canvas class="field" id="field" aria-hidden="true"></canvas>
 
 <header class="topbar">
-  <a class="logo" href="#top" aria-label="WiK1ngST">WiK1ngST</a>
+  <a class="logo" href="#top" aria-label="WiK1ngST"><svg class="mk" aria-hidden="true"><use href="#logo-mark"/></svg><span class="wm">WiK1ngST</span></a>
   <nav class="links" id="nav" aria-label="Sections"></nav>
   <div class="tools">
     <button class="tool" id="inspect-btn" type="button" aria-pressed="false"><svg><use href="#i-inspect"/></svg><span data-t="inspect"></span></button>
@@ -160,7 +162,7 @@
     </div>
   </section>
 
-  <footer class="foot"><span data-t="foot"></span><span class="mono">REV 2026.12</span></footer>
+  <footer class="foot"><svg class="foot-mark" aria-hidden="true"><use href="#logo-mark"/></svg><span data-t="foot"></span><span class="mono">REV 2026.12</span></footer>
 </main>
 
 <div class="inspect-layer" id="inspect-layer" hidden><div class="box m"></div><div class="box p"></div><div class="box c"></div><div class="tip mono"></div></div>

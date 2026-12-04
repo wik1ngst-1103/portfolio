@@ -41,7 +41,11 @@ svg { width: 18px; height: 18px; flex: none; }
 /* ---------- top bar ---------- */
 .topbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 24px; height: 56px; padding: 0 max(4vw, 16px);
   background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.logo { font-weight: 800; font-stretch: 125%; font-size: 17px; text-decoration: none; letter-spacing: -0.01em; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
+.logo .mk { width: 40px; height: 25px; }
+.logo .wm { font-weight: 800; font-stretch: 125%; font-size: 16px; letter-spacing: 0.01em; }
+.mk, .foot-mark { --logo-crown: var(--acc); --logo-ink: var(--ink); color: var(--ink); overflow: visible; transition: transform .5s var(--ease); }
+.logo:hover .mk { transform: translateY(-1px) scale(1.06); }
 .links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; }
 .links a { flex: none; padding: 8px 10px; font-size: 14px; color: var(--ink2); text-decoration: none; border-radius: 2px; transition: color .2s; }
 .links a:hover { color: var(--ink); }
@@ -416,7 +420,9 @@ ul.dots li::before { content: ""; position: absolute; left: 0; top: .62em; width
 .log li span:last-child { color: var(--ink3); flex: none; }
 .log li.skel { height: 34px; background: linear-gradient(90deg, transparent, var(--line), transparent) 0 0 / 200% 100%; animation: sk 1.4s infinite; }
 @keyframes sk { to { background-position: -200% 0; } }
-.foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 22px max(4vw, 16px); border-top: 1px solid var(--line); color: var(--ink3); font-size: 13px; }
+.foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 22px max(4vw, 16px); border-top: 1px solid var(--line); color: var(--ink3); font-size: 13px; }
+.foot .mono { margin-left: auto; }
+.foot-mark { width: 52px; height: 32px; --logo-ink: var(--ink2); }
 
 /* ---------- inspect overlay ---------- */
 body.inspecting, body.inspecting * { cursor: crosshair !important; }
@@ -464,6 +470,7 @@ body.inspecting, body.inspecting * { cursor: crosshair !important; }
 @media (max-width: 600px) {
   .topbar { gap: 10px; }
   .links { display: none; }
+  .logo .wm { display: none; }
   .tools { margin-left: auto; }
   .graph { padding-left: 40px; }
   .rails { width: 40px; }
