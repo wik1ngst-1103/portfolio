@@ -337,7 +337,7 @@ ul.dots li::before { content: ""; position: absolute; left: 0; top: .62em; width
 .hhead { padding-top: 28px; padding-bottom: 0; width: 100%; }
 .hhead.head { margin-bottom: 24px; }
 .track-wrap { overflow: hidden; }
-.track { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0 max(4vw, 16px, calc((100vw - 1320px) / 2 + 4vw)); will-change: transform; }
+.htrack { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0 max(4vw, 16px, calc((100vw - 1320px) / 2 + 4vw)); will-change: transform; }
 .panel { flex: none; width: min(500px, 80vw); display: flex; flex-direction: column; gap: 12px; padding: 24px; background: var(--bg2); border: 1px solid var(--line2); border-radius: 2px; position: relative; transition: border-color .3s, transform .5s var(--ease); }
 .panel:hover { border-color: var(--ink3); }
 .panel.cur-p { border-top: 2px solid var(--acc); }
@@ -361,7 +361,7 @@ ul.dots li::before { content: ""; position: absolute; left: 0; top: .62em; width
 /* native mode (phones, short screens, reduced motion): a plain swipeable row */
 .hscroll.native .hpin { position: static; height: auto; }
 .hscroll.native .track-wrap { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
-.hscroll.native .track { transform: none !important; }
+.hscroll.native .htrack { transform: none !important; }
 .hscroll.native .panel { scroll-snap-align: center; }
 
 /* ---------- stack by layer: patch panel ---------- */
