@@ -4,11 +4,12 @@
 import { LANGS, GH_USER, EMAIL, SOCIALS, FACTS, I18N, OSS, PLAN_ATLAS } from "../data/site.js";
 import { JOBS, PROJECTS, SPEC, ACH } from "../data/content.js";
 import { LAYERS, NODES, REQUESTS } from "../data/system.js";
-import { reveal, sliceHeading, watchVisible, reduced, esc } from "./fx.js";
+import { sliceHeading, watchVisible, reduced, esc } from "./fx.js";
 import { createTrace } from "./trace.js";
 import { initInspect } from "./inspect.js";
 import { initSignal } from "./signal.js";
 import { initScroll, countUp } from "./scroll.js";
+import { mountPlayer } from "./player.js";
 
 document.documentElement.classList.add("js");
 
@@ -38,7 +39,7 @@ function renderStatic() {
   document.querySelectorAll("h2.sl").forEach(sliceHeading);
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("#nav").innerHTML = SECTIONS.map((id) => `<a href="#${id}">${esc(t("nav")[id])}</a>`).join("");
-  $("#hud").innerHTML = ["hero", ...SECTIONS].map((id) => `<a href="#${id}" data-id="${id}"><span>${esc(t("nav")[id])}</span><i></i></a>`).join("") + `<div class="pct" id="pct">0%</div>`;
+  $("#hud").innerHTML = ["hero", ...SECTIONS].map((id) => `<a href="#${id}" data-id="${id}"><span>${esc(t("nav")[id])}</span><i></i></a>`).join("") + `<div class="pct" id="pct">0%</div><div class="spd" id="spd" title="${esc(t("speed"))}"><i></i></div>`;
   $("#facts").innerHTML = FACTS.map((f) => `<dt>${esc(L(f.k))}</dt><dd${f.next ? ' class="next"' : ""}>${esc(L(f.v))}</dd>`).join("");
   $("#mail").textContent = EMAIL; $("#mail").href = "mailto:" + EMAIL;
   $("#socials").innerHTML = SOCIALS.map((s) => `<a class="btn" href="${s.href}" target="_blank" rel="noopener">${icon(s.id)}${esc(s.label)}</a>`).join("");
@@ -78,14 +79,15 @@ function renderAtlas() {
 }
 
 function mountFilm(play) {
-  const box = $("#player");
-  box.innerHTML = `<video controls playsinline preload="none" width="1920" height="1080" poster="${L(film.poster)}"${film.muted ? " muted" : ""} aria-label="${esc(L(film.title))}"><source src="${L(film.src)}" type="video/mp4"></video>`;
-  $("#film-lead").textContent = L(film.lead);
-  const v = box.querySelector("video"), tab = $(`.films button[data-id="${film.id}"]`);
-  v.addEventListener("timeupdate", () => v.duration && tab.style.setProperty("--pp", (v.currentTime / v.duration).toFixed(3)));
-  v.querySelector("source").addEventListener("error", () => {
-    box.insertAdjacentHTML("beforeend", `<p class="err">${esc(t("videoErr"))} <a href="${PLAN_ATLAS.site}" target="_blank" rel="noopener">${esc(PLAN_ATLAS.site)}</a></p>`);
+  const box = $("#player"), tab = $(`.films button[data-id="${film.id}"]`);
+  const v = mountPlayer(box, {
+    src: L(film.src), poster: L(film.poster), muted: film.muted, title: L(film.title),
+    labels: { ...t("player"), silent: t("soundOff") },
+    onProgress: (p) => tab?.style.setProperty("--pp", p.toFixed(3)),
   });
+  $("#film-lead").textContent = L(film.lead);
+  box.querySelector(".vp-fail")?.remove();
+  box.insertAdjacentHTML("beforeend", `<p class="vp-fail">${esc(t("videoErr"))} <a href="${PLAN_ATLAS.site}" target="_blank" rel="noopener">${esc(PLAN_ATLAS.site)}</a></p>`);
   if (play) v.play().catch(() => {});
 }
 
@@ -280,6 +282,9 @@ startScene().catch(() => { $("#trace-fallback").hidden = false; }).finally(() =>
   watchVisible($("#hero"), (v) => { trace.setVisible(v); scene?.setVisible(v); }, "0px");
 });
 
+// ---------- background field: a point terrain you fly through as the page scrolls ----------
+if (hasWebGL()) import("./field.js").then(({ createField }) => createField($("#field"), $("#hero"))).catch(() => {});
+
 // ---------- scroll-driven pieces ----------
 const scroll = initScroll({ sections: ["hero", ...SECTIONS], ladder: PLAN_ATLAS.ladder, jobs: JOBS, setYear, film: () => film });
 
@@ -303,8 +308,7 @@ new ResizeObserver(() => { drawRails(); scroll.refresh(); }).observe($("#jobs"))
 // ---------- boot + language switch ----------
 function renderAll() {
   renderStatic(); renderAtlas(); renderOss(); renderJobs(); renderProjects(); renderStack(); renderLedger(); renderGitHub();
-  drawRails(); reveal(); scroll.refresh();
-  document.querySelectorAll("h2.sl, .scan").forEach((h) => h.getBoundingClientRect().top < innerHeight && h.classList.add("in"));
+  drawRails(); scroll.refresh();
 }
 renderAll();
 document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {

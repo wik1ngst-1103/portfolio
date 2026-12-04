@@ -6,6 +6,9 @@ import { reduced, clamp } from "./fx.js";
 
 const TOP = 56; // sticky offset under the top bar
 
+// Shared scroll state for other effects (the background field reads it every frame).
+export const motion = { y: 0, vel: 0 };
+
 export function countUp(el, to, pre = "") {
   if (!el) return;
   if (reduced.matches) { el.textContent = pre + to; return; }
@@ -115,6 +118,47 @@ export function initScroll({ sections, ladder, jobs, setYear, film }) {
     if (idx !== lastJob) { lastJob = idx; setYear(idx); }
   }
 
+  // ---------- reversible reveals: progress follows position, both directions ----------
+  let revealEls = [], bands = [];
+  const root = document.documentElement.style;
+  function collect() {
+    revealEls = [...document.querySelectorAll(".scan, h2.sl")];
+    bands = [...document.querySelectorAll(".band")];
+    bands.forEach((b, i) => b.classList.toggle("flip", i % 2 === 1));
+  }
+  function updateReveal() {
+    const vh = innerHeight;
+    if (reduced.matches) return;
+    revealEls.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top > vh * 1.2 || r.bottom < -vh * 0.4) return;
+      const p = clamp((vh * 0.98 - r.top) / (vh * 0.36));   // entering from below
+      // leaving through the top (blocks inside a pinned stage stay put, so they never sink)
+      const q = el.closest(".hpin, .atlas") ? 1 : clamp((r.bottom - vh * 0.06) / (vh * 0.32));
+      el.style.setProperty("--p", p.toFixed(3));
+      el.style.setProperty("--q", q.toFixed(3));
+    });
+    bands.forEach((b) => {
+      const r = b.getBoundingClientRect();
+      if (r.top > vh || r.bottom < 0) return;
+      b.style.setProperty("--e", ((1 - clamp((vh - r.top) / (vh * 0.7))) * 110).toFixed(1) + "px");
+    });
+  }
+
+  // ---------- scroll velocity: drives heading shear, the field and the speed meter ----------
+  let lastY = scrollY, lastT = performance.now();
+  function updateVelocity(now) {
+    const dt = Math.max(8, now - lastT), dy = scrollY - lastY;
+    lastY = scrollY; lastT = now;
+    motion.vel += ((dy * 16) / dt - motion.vel) * 0.18;
+    if (Math.abs(motion.vel) < 0.02) motion.vel = 0;
+    motion.y = scrollY;
+    const v = reduced.matches ? 0 : clamp(motion.vel, -60, 60);
+    root.setProperty("--vel", v.toFixed(2));
+    root.setProperty("--av", Math.abs(v).toFixed(2));
+    const spd = $("#spd"); if (spd) spd.style.setProperty("--s", Math.min(1, Math.abs(v) / 40).toFixed(3));
+  }
+
   // ---------- progress rail ----------
   function updateHud() {
     let cur = sections[0];
@@ -125,7 +169,11 @@ export function initScroll({ sections, ladder, jobs, setYear, film }) {
   }
 
   let raf = 0;
-  const frame = () => { raf = 0; updateHud(); updateAtlas(); updateTrack(); updateExp(); };
+  const frame = (now = performance.now()) => {
+    raf = 0;
+    updateVelocity(now); updateHud(); updateAtlas(); updateTrack(); updateExp(); updateReveal();
+    if (motion.vel !== 0) raf = requestAnimationFrame(frame); // keep easing the velocity back to rest
+  };
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(frame); };
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", () => { layoutTrack(); onScroll(); });
@@ -133,7 +181,7 @@ export function initScroll({ sections, ladder, jobs, setYear, film }) {
 
   return {
     refresh() {
-      lastJob = -1; layoutTrack(); frame();
+      lastJob = -1; collect(); layoutTrack(); frame();
       if (!atlasPinned()) {
         if (atlasSeen || reduced.matches) timerLadder(Math.max(0, lastStep));
         else setStep(0);
