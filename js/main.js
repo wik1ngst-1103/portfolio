@@ -10,6 +10,7 @@ import { initInspect } from "./inspect.js";
 import { initSignal } from "./signal.js";
 import { initScroll, countUp } from "./scroll.js";
 import { mountPlayer } from "./player.js";
+import { createPatch } from "./patch.js";
 
 document.documentElement.classList.add("js");
 
@@ -176,40 +177,34 @@ function renderProjects() {
     </li>`).join("");
 }
 
-// ---------- stack by layer: where each tool was used, derived from the jobs and projects ----------
+// ---------- stack by layer: a patch panel wired from the jobs and projects that used each tool ----------
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-function usage(atom) {
-  const a = atom.toLowerCase();
-  const exact = new RegExp(`^${reEsc(a)}(\\s+[\\d.]+)?$`);
+const PLACES = [
+  ...JOBS.map((j, i) => ({ id: "j" + i, kind: "job", src: j })),
+  ...PROJECTS.map((p, i) => ({ id: "p" + i, kind: "proj", src: p })),
+];
+function usedAt(atom) {
+  const exact = new RegExp(`^${reEsc(atom.toLowerCase())}(\\s+[\\d.]+)?$`);
   const inText = new RegExp(`(^|[^\\w])${reEsc(atom)}(?![\\w])`, "i");
-  const hit = (skills, texts) => skills.some((s) => exact.test(s.toLowerCase())) || texts.some((x) => inText.test(x));
-  const out = [];
-  JOBS.forEach((j) => { if (hit(j.skills, [j.brief.en, ...j.obj.en])) out.push({ kind: "job", name: `${j.co} · ${L(j.role)}` }); });
-  PROJECTS.forEach((p) => { if (hit(p.skills, [p.brief.en, ...p.obj.en])) out.push({ kind: "proj", name: L(p.title) }); });
-  return out;
+  return new Set(PLACES.filter(({ src }) => src.skills.some((x) => exact.test(x.toLowerCase())) || [src.brief.en, ...src.obj.en].some((x) => inText.test(x))).map((p) => p.id));
 }
-let picked = "React";
+const patch = createPatch({ root: $("#patch"), toolsEl: $("#spec"), placesEl: $("#places"), svg: $("#wires"), statusEl: $("#patch-status") });
 function renderStack() {
-  $("#spec").innerHTML = SPEC.map((g) => {
-    const atoms = g.rows.flatMap(([n]) => L(n).split(" · "));
-    return `<div class="lrow scan"><h3>${esc(L(g.g))}</h3><div class="chips">${atoms.map((a) => {
-      const n = usage(a).length;
-      return `<button class="chip" type="button" data-a="${esc(a)}" aria-pressed="${a === picked}">${esc(a)}${n ? `<small>${n}</small>` : ""}</button>`;
-    }).join("")}</div></div>`;
-  }).join("");
-  $("#next-box").innerHTML = `<h3>${esc(t("nextTitle"))}</h3><p>${esc(t("nextDesc"))}</p>`;
-  document.querySelectorAll(".chip").forEach((c) => {
-    const pick = () => { picked = c.dataset.a; document.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === c)); renderUsed(); };
-    c.addEventListener("click", pick);
-    c.addEventListener("mouseenter", () => matchMedia("(hover: hover)").matches && pick());
+  const groups = SPEC.map((g) => ({ name: L(g.g), atoms: g.rows.flatMap(([n]) => L(n).split(" · ")) }));
+  const links = new Map(groups.flatMap((g) => g.atoms).map((a) => [a, usedAt(a)]));
+  const place = (p) => p.kind === "job"
+    ? { id: p.id, name: p.src.co, sub: L(p.src.role) }
+    : { id: p.id, name: L(p.src.title), sub: `${p.src.commits} ${t("commits")}` };
+  const all = PLACES.map(place);
+  patch.render({
+    t, groups, links, start: "NestJS",
+    placeById: Object.fromEntries(all.map((p) => [p.id, p])),
+    placeGroups: [
+      { name: t("jobTag"), places: all.filter((p) => p.id[0] === "j") },
+      { name: t("projTag"), places: all.filter((p) => p.id[0] === "p") },
+    ],
   });
-  renderUsed();
-}
-function renderUsed() {
-  const list = usage(picked);
-  $("#used").innerHTML = `<span class="lbl">${esc(t("usedIn"))}</span><h3>${esc(picked)}</h3>` + (list.length
-    ? `<span class="cnt">${esc(t("usedCount")(list.length))}</span><ul>${list.map((u, i) => `<li style="--i:${i}"><small>${esc(t(u.kind === "job" ? "jobTag" : "projTag"))}</small>${esc(u.name)}</li>`).join("")}</ul>`
-    : `<p>${esc(t("usedNone"))}</p>`);
+  $("#next-box").innerHTML = `<h3>${esc(t("nextTitle"))}</h3><p>${esc(t("nextDesc"))}</p>`;
 }
 
 // ---------- achievements ----------

@@ -8,55 +8,72 @@ web
 
 ## Users
 
-Two audiences read the same page (confirmed 2026-12-02):
+Two audiences read the same page:
 
 - **Recruiters / HR** skimming in under a minute: who is this, what level, what stack, how to reach him.
-- **Engineers / tech leads** evaluating depth: real systems shipped, architecture decisions, open-source work, GitHub activity.
+- **Engineers / tech leads** evaluating depth: systems shipped, how a request moves through them, open-source work, GitHub activity.
 
-The page must give the first group the answer in the first viewport and let the second group dig down without leaving.
+The first viewport answers the first group (name, role, one-paragraph pitch, contact). Everything below lets the second group dig in without leaving the page.
 
 ## Product Purpose
 
-Personal portfolio of Lê Thanh Sơn (handle WiK1ngST, GitHub `thanhson0514`), a Full Stack software engineer in Vietnam. It exists to get him hired or contacted, by showing concrete, verifiable work rather than claims.
+Personal portfolio of Lê Thanh Sơn (handle WiK1ngST, GitHub `thanhson0514`), a full-stack developer in Hanoi. It exists to get him hired or contacted and to promote his open-source work, by showing concrete, verifiable work rather than claims.
 
 ## Positioning
 
-A **full-stack developer** first (confirmed by the owner 2026-12-02: "tôi là fullstack developer", not a 3D specialist). Builds web apps end to end: React on the front, NestJS behind it, MongoDB and Redis underneath, shipped with Docker and Kubernetes. The 3D/BIM viewer, GIS map, file pipelines and LangGraph + MCP assistant are projects he shipped inside that full-stack role on a construction CDE platform, shown as proof of range, never as the headline identity. Also ships open-source Claude Code tooling (cc-monitor, plan-atlas).
+- **Full-stack developer first** (confirmed by the owner): React on the front, NestJS behind it, MongoDB and Redis underneath, shipped with Docker and Kubernetes.
+- **Expanding into low-voltage (ELV) systems and information security** (stated by the owner, December 2026). The page says "expanding into" and shows no scores or projects for these areas until real ones exist.
+- The 3D/BIM viewer, GIS map, file pipelines and LangGraph + MCP assistant are features he shipped inside that full-stack role on a construction CDE platform at Baezeni. They are proof of range, never the headline identity.
+- **Plan Atlas** is the open-source project in active development and is promoted near the top of the page. It is not sold: copy describes what it does and never uses sales language ("try now", "free", "get started").
 
 ## Operating Context
 
-- Single static `index.html` (vanilla HTML/CSS/JS, no build), deployed on Vercel with one serverless function in `api/`.
-- Bilingual VI/EN switch (`?lang=` and localStorage), Vietnamese default.
-- Live data pulled client-side from the GitHub API (profile stats, repo spotlight, recent activity log), subject to GitHub rate limits; needs loading and error states.
+- Static site, no build step: `index.html`, `styles.css`, ES modules in `js/`, content in `data/`. Deployed on Vercel with one serverless function, `api/github.js`.
+- three.js 0.170.0 from jsdelivr (import map). The WebGL parts load lazily and the page works without them.
+- Bilingual VI/EN switch (`?lang=` and localStorage), Vietnamese default. All copy lives in `data/site.js` and `data/content.js`.
+- Live GitHub data (repo count, followers, last push, recent events) through `/api/github`, falling back to the public API; needs loading and error states.
+- Plan Atlas videos are served from the project's GitHub Pages site so this repo stays small.
+
+## Page Structure
+
+1. Hero: name, role, pitch, and the request trace (3D system diagram + span waterfall).
+2. Open source: Plan Atlas as a pinned scroll story with its two films, then cc-monitor.
+3. About: statement, key facts (including the "expanding into" line), GitHub numbers.
+4. Experience: commit graph of jobs with a rolling year.
+5. Projects at Baezeni: horizontal track of eight workstreams with commit counts.
+6. Stack by layer: patch panel wiring each tool to the jobs and projects that used it.
+7. Achievements: ledger by year.
+8. Contact: signal-orange band with email, socials and the GitHub activity log.
 
 ## Capabilities and Constraints
 
-- Keep: VI/EN switch, GitHub live data (stats, spotlight repos, activity log).
-- Remove (decided 2026-12-02): the Valorant hobby block and the `/api/valorant` dependency from the page.
-- Remove (decided 2026-12-02): the game metaphor (Hunter License, E→EX ranks, quests, skill tree as RPG, arsenal rarity, oracle quotes). Content is reframed in plain professional language: About, Experience, Projects, Skills/Stack, Open source, Achievements, Activity.
-- Skill scores are self-assessed; any numeric display must say so.
+- Keep: VI/EN switch, GitHub live data, every fact in `data/content.js`.
+- No self-assessed skill scores anywhere (decided December 2026). The stack shows where each tool was used, counted from the jobs and projects data.
+- Request timings in the hero waterfall are illustrative and labelled so.
+- Every animation has a reduced-motion state; the 3D parts are skipped when WebGL is unavailable.
+- Removed: the Valorant block and `/api/valorant`, the game metaphor, the photocopy-wall design, the portrait photo.
 
 ## Brand Commitments
 
 - Name: Lê Thanh Sơn; handle WiK1ngST; GitHub thanhson0514.
-- Existing assets: avatar images `assets/whale.png`, `assets/whale1.png`; `assets/vietnam-flag.png`.
+- Logo: the WK1 crown mark (redrawn as an inline SVG symbol, crown in the accent colour) used in the top bar, footer and favicon; the WiK1ngST wordmark beside it on wide screens. The wordmark is currently set in Archivo; replace it with the owner's SVG when available.
 
 ## Evidence on Hand
 
-All factual content currently lives in `index.html` data arrays and must be preserved, not invented:
+All factual content lives in `data/` and must be preserved, not invented:
 
-- `JOBS`: Baezeni (05/2023–now, BIM-hub · CDE/ADSCivil). CDE repo git log (read 2026-12-02): 2,416 commits by the owner from 2024-02-26 to 2026-12-01, the most of ~20 committers; BE has 90 NestJS modules, VSEC, IKAME, Appota, freelance since 2021.
-- `QUESTS`: six CDE workstreams (3D BIM viewer, 3D GIS map, CDE AI assistant, LFS storage, 3D conversion pipeline, project workflows) with commit counts.
-- Open source: cc-monitor (Rust · Tauri, MIT), plan-atlas (Rust · Svelte, MIT), each with its own site.
+- `JOBS`: Baezeni (05/2023 → now, BIM-hub · CDE/ADSCivil; ~2.4K commits, top contributor, 90 NestJS modules), VSEC, IKAME, Appota, freelance since 2021.
+- `PROJECTS`: eight CDE workstreams with commit counts (keyword estimates that overlap; the page says so).
+- Open source: Plan Atlas (Rust · Svelte · SQLite · MCP, MIT, in development; copy follows its README) and cc-monitor (Rust · Tauri, MIT).
 - `ACH`: awards, certificates (HackerRank links), research and activities.
-- `TREE`, `ITEMS`, `SKILLS`: stack inventory and self-assessed scores.
-- CV PDF in `assets/` (untracked; do not publish without the owner's say).
+- `SPEC`: the tools used daily, grouped by layer (scores in the data are no longer displayed).
 
-No testimonials, client logos, or metrics beyond these exist; do not fabricate.
+No testimonials, client logos or metrics beyond these exist; do not fabricate.
 
 ## Product Principles
 
-1. Proof over adjectives: every claim sits next to the system, commit count, or link that backs it.
+1. Proof over adjectives: every claim sits next to the system, commit count, wire or link that backs it.
 2. Recruiter answer first, engineer depth below.
-3. Restraint signals seniority: polish and precision, not spectacle.
-4. Both languages are first-class; layouts must survive Vietnamese diacritics and longer strings.
+3. The page behaves like the work: requests travel through layers, tools patch into projects, the career is a commit graph.
+4. Motion follows the reader: effects are tied to scroll position and speed, run both ways, and stop when the reader stops.
+5. Both languages are first-class; layouts must survive Vietnamese diacritics and longer strings.

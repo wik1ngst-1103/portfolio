@@ -15,6 +15,7 @@ Static, no build step, deployed on Vercel. Open `index.html` through any static 
 | `js/scroll.js` | Scroll-driven pieces: progress rail, Plan Atlas story, horizontal projects, rolling year |
 | `js/player.js` | Video player with custom controls (play, timecode, scrub, mute, fullscreen) |
 | `js/field.js` | Background point field: scroll flies through it, speed raises waves and accent |
+| `js/patch.js` | Stack patch panel: wires between tools and the jobs/projects that used them |
 | `js/inspect.js` | DevTools-style Inspect mode |
 | `js/signal.js` | Signal lines behind the contact block |
 | `js/fx.js` | Shared helpers: reveal on scroll, slice headings, theme, visibility |

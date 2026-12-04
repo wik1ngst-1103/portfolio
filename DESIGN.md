@@ -1,53 +1,49 @@
 ---
 name: Lê Thanh Sơn · Full Stack Developer
-description: A wall of photocopied flyers stapled over each other, printed in xerox greys and one fluorescent lime.
+description: A working engineer's console. Requests travel through layers, tools patch into projects, and the page moves with the reader's scroll.
 colors:
-  lime: "#d4ff3a"
-  lime-ink: "#1a2200"
-  ink: "#111111"
-  ink-2: "#3b3a37"
-  ink-3: "#5d5b56"
-  paper: "#ece8de"
-  paper-hi: "#f5f2ea"
-  receipt: "#fbfaf6"
-  copy-1: "#dcd8ce"
-  copy-2: "#cdc9bf"
-  copy-3: "#bfbbb1"
-  copy-4: "#b1ada3"
-  night-panel: "#191917"
-  night-rule: "#3a3936"
-  night-wire: "#55534f"
-  night-muted: "#a9a69e"
-  night-text: "#cfccc4"
+  bg: "#121110"
+  bg2: "#181715"
+  panel: "#1d1c19"
+  deep: "#0b0a09"
+  deep2: "#151412"
+  alt: "#181715"
+  ink: "#ece7dc"
+  ink2: "#aaa498"
+  ink3: "#807a70"
+  line: "rgba(236, 231, 220, 0.12)"
+  line2: "rgba(236, 231, 220, 0.22)"
+  acc: "#ff5b1f"
+  acc-ink: "#170700"
+  acc-soft: "rgba(255, 91, 31, 0.14)"
+  light-bg: "#ebe8e1"
+  light-bg2: "#e2ded5"
+  light-panel: "#f4f2ed"
+  light-ink: "#171614"
+  light-ink2: "#4c4943"
+  light-ink3: "#6c6860"
+  light-acc: "#e04a0b"
 typography:
-  display:
-    fontFamily: "Big Shoulders Display, Archivo Narrow, sans-serif"
-    fontSize: "clamp(64px, 7.4vw, 96px)"
-    fontWeight: 900
-    lineHeight: 0.86
-    letterSpacing: "-0.01em"
+  name:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(44px, 6.4vw, 104px)"
+    fontWeight: 800
+    fontStretch: "125%"
+    lineHeight: 0.9
+    letterSpacing: "-0.025em"
   headline:
-    fontFamily: "Big Shoulders Display, Archivo Narrow, sans-serif"
-    fontSize: "clamp(56px, 7vw, 96px)"
-    fontWeight: 900
-    lineHeight: 0.92
-    letterSpacing: "-0.01em"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(32px, 4.2vw, 54px)"
+    fontWeight: 750
+    fontStretch: "112%"
+    lineHeight: 1.02
+    letterSpacing: "-0.02em"
   title:
-    fontFamily: "Big Shoulders Display, Archivo Narrow, sans-serif"
-    fontSize: "clamp(34px, 3.4vw, 48px)"
-    fontWeight: 900
-    lineHeight: 0.96
-  title-sm:
-    fontFamily: "Big Shoulders Display, Archivo Narrow, sans-serif"
-    fontSize: "26px"
-    fontWeight: 800
-    lineHeight: 1
-  button:
-    fontFamily: "Big Shoulders Display, Archivo Narrow, sans-serif"
-    fontSize: "19px"
-    fontWeight: 800
-    lineHeight: 1
-    letterSpacing: "0.04em"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(22px, 2.2vw, 28px)"
+    fontWeight: 700
+    fontStretch: "112%"
+    lineHeight: 1.12
   body:
     fontFamily: "Archivo, system-ui, sans-serif"
     fontSize: "16px"
@@ -58,212 +54,155 @@ typography:
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.55
-  label:
+  data:
     fontFamily: "Geist Mono, ui-monospace, Menlo, monospace"
-    fontSize: "12px"
-    fontWeight: 500
-    letterSpacing: "0.04em"
+    fontSize: "11.5px–13px"
+    fontWeight: 400
     fontFeature: "tnum"
+  figure:
+    fontFamily: "Geist Mono, ui-monospace, Menlo, monospace"
+    fontSize: "clamp(40px, 4vw, 56px)"
+    fontWeight: 500
+    letterSpacing: "-0.03em"
 rounded:
-  none: "0px"
+  all: "2px"
 spacing:
-  chip: "6px"
-  gutter: "22px"
-  block: "28px"
-  head: "48px"
-  section-x: "56px"
-  section-x-narrow: "22px"
-  section-y: "96px"
-components:
-  button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    typography: "{typography.button}"
-    rounded: "{rounded.none}"
-    padding: "14px 20px 13px"
-  button-outline:
-    textColor: "{colors.ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.none}"
-    padding: "14px 20px 13px"
-  tag:
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "6px 8px 5px"
-  nav-link:
-    textColor: "{colors.ink}"
-    padding: "9px 12px"
-  nav-link-hover:
-    backgroundColor: "{colors.copy-1}"
-  nav-link-active:
-    backgroundColor: "{colors.lime}"
-  flyer:
-    backgroundColor: "{colors.lime}"
-    textColor: "{colors.ink}"
-    padding: "40px 44px 46px"
-  poster:
-    backgroundColor: "{colors.paper-hi}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "30px 28px 26px"
-  poster-dark:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-  ink-panel:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    padding: "26px 20px 18px"
-  call-block:
-    backgroundColor: "{colors.lime}"
-    textColor: "{colors.ink}"
-    padding: "52px 52px 48px"
+  gutter: "max(4vw, 16px)"
+  content: "1320px"
+  section-y: "clamp(64px, 9vw, 120px)"
+  head: "44px"
+  topbar: "56px"
+motion:
+  ease: "cubic-bezier(0.16, 1, 0.3, 1)"
 ---
 
 # Design System: Lê Thanh Sơn · Full Stack Developer
 
 ## Overview
 
-**Creative North Star: "The Photocopy Wall"**
+**Creative North Star: "The Tracing Console"**
 
-The page is a street wall of xerox flyers stapled over each other. The newest sheet sits on top and fully legible; older sheets are torn strips underneath, one copy generation greyer each. Paper, toner and staples are the materials. The tech layer is printed into that paper rather than floated over it: halftone dots, registration crosshairs, barcodes, commit counts as stamps, a thermal receipt for the live GitHub log, and a schematic on drafting grid for the architecture.
+The page behaves like the tools a full-stack engineer uses every day. The hero is a request trace: a three.js stack of layers with packets moving through it, synced to a span waterfall. The career is a commit graph. The stack is a patch panel wired to the projects that used each tool. Plan Atlas, the open-source project, is told as a scroll story with its own films.
 
-Density is high but orderly. Huge condensed caps carry identity, mono carries data, and a quiet grotesque carries reading. All colour is greyscale except one fluorescent lime, which is how the wall says "now", "act here" and "you are here". Polish shows up as precision: square paper, exact tears, soft and believable lift, never spectacle.
+The ground is warm graphite with bone text, and a single signal orange marks whatever is live, active or "you are here". Motion is tied to the reader: effects follow scroll position and scroll speed, run in both directions, and come to rest when the reader stops.
 
-**Key Characteristics:**
-- Warm paper and xerox black, four photocopy greys, one fluorescent lime.
-- Torn edges computed per element size in JS; square corners everywhere else.
-- Condensed uppercase display, mono labels with tabular figures, Archivo body.
-- Print-process ornaments (halftone, registration marks, barcodes, staples, punch holes) used as structure, not decoration.
-- Motion is paper behaviour: paste in, rip open, lift on hover. The final state is shown when motion is reduced.
+**Key characteristics:**
+- Graphite, bone and one signal orange. Each section gets its own ground (deep, base, alt, inverse, orange) so the page never reads as one colour.
+- Archivo with wide cuts for names and titles, normal width for reading; Geist Mono only for numbers, timecodes, labels and code.
+- 2px corners everywhere; circles only for ports, packets and live dots.
+- A three.js point field behind the sections that the reader flies through while scrolling.
 
 ## Colors
 
-A photocopy palette: warm paper, toner black, a stepped grey ramp for older copies, and a single fluorescent.
+### Accent
+- **Signal orange** (`acc`, `#ff5b1f`; `#e04a0b` in the light theme): live state, the primary action, the selected item, wires, packets, scanlines, the current section in the progress rail, the crown of the logo. Never a passive background, except the contact band.
+- **Accent ink** (`acc-ink`): text set on orange.
 
-### Primary
-- **Poster Lime** (lime): the only hue. Fills the hero flyer and the contact call block, the active nav item, the "now" badge and tape, the primary open-source card, the first mini-button, the highlighted stamp and award stub, text selection, and the focus halo.
-- **Lime Ink** (lime-ink): body copy set directly on lime (lede, call text), a green-black that stays legible without looking like plain ink on lime.
+### Neutrals
+- **Graphite** (`bg`), **raised** (`bg2`), **panel** (`panel`): page ground, cards, popovers.
+- **Deep** (`deep`, `deep2`): the open-source and projects bands.
+- **Alt** (`alt`): the experience band.
+- **Bone ink** (`ink`), **ink2**, **ink3**: primary, secondary and muted text. `ink3` is the lowest contrast allowed for text.
+- **Lines** (`line`, `line2`): rules and borders at 12% and 22% of ink.
 
-### Neutral
-- **Xerox Black** (ink): primary text, rules, borders, the dark stack behind the hero, ink panels, solid buttons, dark posters and the architecture section.
-- **Toner Grey** (ink-2) and **Faded Toner** (ink-3): secondary text and metadata on paper; ink-3 is the lowest-contrast text allowed on paper.
-- **Worn Paper** (paper): the page ground. **Fresh Sheet** (paper-hi): the topmost, newest sheet (current job strip, reveals, posters, tickets). **Thermal Paper** (receipt): the GitHub receipt only.
-- **Copy 1–4** (copy-1 to copy-4): older photocopy generations, used for the stacked career strips in order and for alternate posters and chips.
-- **Night greys** (night-panel, night-rule, night-wire, night-muted, night-text): text and line tones on ink surfaces (architecture layers, live panel, open-source section, dark posters). These ship as literals in the CSS, not custom properties.
+### Section grounds
+| Section | Ground |
+|---|---|
+| Hero | `bg`, opaque (the field stays hidden behind it) |
+| Open source, Projects | `deep`, 66% so the field glimmers through |
+| About, Achievements | `bg`, 76% |
+| Experience | `alt`, 80% |
+| Stack | inverse band: bone in the dark theme, graphite in the light theme |
+| Contact | solid signal orange with dark ink |
+
+### Themes
+Dark is the default. When the system or the viewer asks for light, every token flips to the `light-*` values; the inverse band flips the other way. Both themes must read well.
 
 ### Named Rules
-**The One Fluorescent Rule.** Lime is the only colour on the page. It marks the current item, the primary action, the active state, or one hero surface per band. Never introduce a second hue, and never use lime as a passive background tint.
-
-**The Copy Generation Rule.** Age is expressed as greyness. The newest layer is paper-hi; each older layer steps down one copy grey (copy-1 → copy-4) and one z-index.
+**The One Signal Rule.** Orange is the only hue. It means live, selected, primary or "here". Do not add a second accent.
+**The Ground Change Rule.** Neighbouring sections never share the same ground.
 
 ## Typography
 
-**Display Font:** Big Shoulders Display (with Archivo Narrow, sans-serif)
-**Body Font:** Archivo (with system-ui)
-**Label/Mono Font:** Geist Mono (with ui-monospace, Menlo)
+**Display and body:** Archivo (variable width and weight, Vietnamese coverage).
+**Data:** Geist Mono (tabular figures, Vietnamese coverage).
 
-**Character:** Poster-condensed caps shout the headline the way a fly-posted bill does; Geist Mono reads like a printed spec or receipt; Archivo stays neutral so long Vietnamese and English paragraphs read cleanly. All three are loaded with Vietnamese coverage; Geist Mono was kept over alternatives for its Vietnamese subset.
+- **Name** (800, 125% width, clamp 44–104px): the hero name only.
+- **Headline** (750, 112% width, clamp 32–54px): section titles, set as slice headings (below).
+- **Title** (700, 112% width, 22–28px): job companies, project titles, Plan Atlas name (larger, 125%).
+- **Body** 16px / 1.55, **lede** 17px, under about 60 characters a line.
+- **Data** (Geist Mono 11.5–13px): dates, timecodes, commit counts, request paths, waterfall rows, status lines.
+- **Figure** (Geist Mono 500, 40–56px): commit counts and the rolling year.
 
-### Hierarchy
-- **Display** (900, clamp 64–96px, 0.86): the hero flyer headline only, uppercase, balanced wrap. The second line may be set as an outline (2px ink text-stroke, transparent fill).
-- **Headline** (900, clamp 56–96px, 0.92): section heads and the call block title, uppercase.
-- **Title** (900, clamp 34–54px, ~0.9–0.96): poster titles, company names on career strips, open-source names; big numbers (commit counts, stats) use the same face at 40–54px with tabular figures.
-- **Title Small** (800, 20–30px, 1): side headings, card and ticket titles, nav links (700, 21px), rail logo (900, 46px).
-- **Body** (400, 16px, 1.55): reading text, capped at 44–68ch depending on container. Lede on flyers and the call block is 17px.
-- **Label** (500, 10–12px, 0.04–0.06em, uppercase, tabular): dates, roles, tags, stamps, captions, stats legends, receipt lines, build line.
-
-### Named Rules
-**The Three Voices Rule.** Display caps for names and claims, mono for anything countable or machine-like, Archivo for sentences. Never set paragraphs in display or mono, and never set numbers in Archivo where they sit in a stat.
+**The Three Voices Rule.** Wide Archivo for names and claims, Geist Mono for anything countable or machine-like, normal Archivo for sentences. No tracked uppercase eyebrows.
 
 ## Layout
 
-A fixed left rail (248px) beside a fluid main column. The first viewport is a two-column wall: an ink "stack" holding the lime flyer with the career strips overlapped beneath it (each strip pulled up 10px so sheets visibly overlap), and a 340px paper side column for open-source drops and the live GitHub panel. A slow full-width ticker separates the wall from the sections.
-
-Sections pad 96px top / 56px sides / 104px bottom. Section heads are a two-column grid (headline, then a ≤420px description) aligned to the baseline end, 48px above content. The projects board is a 12-column grid with posters spanning 7/5 then 4/4/4, each slightly rotated (−0.6° to +0.8°). Common gaps: 6px between chips, 18–26px between cards, 22px in spec columns.
+- A sticky 56px top bar: logo (mark plus wordmark; mark only on phones), section links, Inspect toggle, VI/EN switch.
+- Content up to 1320px, gutters `max(4vw, 16px)`, sections pad `clamp(64px, 9vw, 120px)`.
+- Section heads are a two-column grid: headline left, a description of at most 52 characters per line right.
+- A progress rail on the right edge (desktop only): one tick per section, labels on hover, scroll percentage and a speed meter.
 
 Responsive steps:
-- **1240px:** the side column drops under the stack as a two-column band; tickets go to two columns.
-- **1100px:** architecture layers collapse to a single column.
-- **980px:** the rail becomes a sticky top bar (logo and language only); flyer, strips, reveals, board, open-source cards, spec sheet and end block all stack to one column; sections pad 72px / 22px / 80px.
-- **560px:** tickets go single column; the ink stack tightens to 14px / 12px padding.
-
-## Elevation & Depth
-
-Depth is physical paper: sheets overlap by z-index and negative margin, sit at slight rotations, and cast soft ambient shadows that deepen when lifted. A multiply-blended fractal noise grain (35% opacity) sits over the whole page as photocopy texture.
-
-### Shadow Vocabulary
-- **Lift** (`0 1px 1px rgba(17,17,17,0.12), 0 6px 14px -6px rgba(17,17,17,0.28)`): resting posters, tickets, receipt.
-- **Lift High** (`0 2px 2px rgba(17,17,17,0.12), 0 14px 28px -10px rgba(17,17,17,0.35)`): hover state for posters, tickets and buttons.
-- **Strip Hover** (`drop-shadow(0 10px 10px rgba(0,0,0,0.35))`): career strips, as a filter so the torn edge casts the shadow.
-- **Staple / Tape** (`0 1px 1.5px rgba(0,0,0,0.45)`, `0 1px 2px rgba(0,0,0,0.2)`): tiny contact shadows on hardware.
-
-### Named Rules
-**The Soft Lift Rule.** Shadows are ambient and blurred, never hard offset blocks. A sheet earns a deeper shadow only by being hovered.
-
-## Shapes
-
-Paper is square (0px radius) everywhere: buttons, tags, cards, panels, inputs. Circles appear only for physical objects: staple ends, punch holes, the round sticker, the live pulse dot, registration rings. Edges that matter are torn, not rounded: elements marked as torn get a jagged clip-path polygon (amplitude 7px, 5–14px steps, 14px on a left tear) generated from a seeded random per element and recomputed on resize, font load, language switch and open/close. Tears can sit on the top, bottom, both, or left edge. Borders are 1–2px solid ink for frames, 1px dashed for structural seams (rail edge, side column, spec columns, poster footers, receipt rules), and a 2px dashed paper perforation on ticket stubs.
-
-**The Live Tear Rule.** Torn edges are always computed for the element's current size. Never ship a static torn image or fixed SVG mask.
+- **1100px:** the hero stacks (copy, diagram, trace console); the progress rail hides.
+- **960px / height 700px:** Plan Atlas stops pinning and reads top to bottom with a timed ladder.
+- **900px / height 700px:** projects switch from the pinned track to a native swipe row; the patch panel drops its wires and shows places as pills with a sticky status line.
+- **860px:** heads, about, experience and contact go to one column; the rolling year hides.
+- **600px:** section links hide; the logo shows the mark only.
 
 ## Components
 
-### Buttons
-- **Shape:** square, 2px ink border (0px radius), display caps 19px.
-- **Primary:** ink fill, paper text, lime arrow icon. **Outline:** transparent fill, ink text and border.
-- **Hover / Focus:** lift 2px with Lift High, trailing arrow slides 4px. Focus everywhere is a 2px ink outline offset 3px plus a 5px lime halo.
-- **Mini buttons:** mono 11px, 1.5px ink border; the first in a pair is lime, hover inverts to ink.
+### Request trace (hero)
+Three.js orthographic stack of translucent plates (Client, Edge, Application, Async, Data, Infrastructure) with box nodes and dashed links. A packet with a fading trail follows the selected request's hops; nodes pulse orange on arrival. The blocked request (`POST /auth/login ×20`) shatters at Rate limit and shows 429. HTML labels track the nodes; clicking one opens a card with the tech used and what was built there. Beside it, a request picker and a span waterfall driven by the same clock. Layers, nodes and requests are data in `data/system.js`.
 
-### Tags and Chips
-- **Tag:** mono 11px uppercase, 1px ink border, no fill. On dark posters the border turns night-grey and text paper.
-- **Stamp:** 1.5px ink border, rotated about ±1°, a display-caps number followed by a mono legend; one may be lime.
-- **Schematic chip:** mono 12px on ink, night borders; key technologies get a paper border that turns lime when the layer is hovered.
+### Plan Atlas story
+A 280vh scroll container with a pinned stage: name, tagline, the FR-002 coverage ladder (uncovered → planned → claimed → implemented → verified) that advances with scroll, four facts, and the film player with two tabs. The intro film plays muted when the story first appears.
 
-### Navigation
-- **Left rail:** stacked display-caps links (21px) with 18px line icons. Hover tints copy-1 and nudges 2px right; the section in view is marked lime via an IntersectionObserver. Below: a bordered VI/EN segmented toggle (pressed = ink fill) and an ink contact tag with lime heading, the mail address and square social buttons that go lime on hover. Below 980px only the logo and language remain in a sticky top bar.
+### Video player
+Custom controls on a blurred graphite bar: square play button, mono timecode, orange scrub track with buffered range, hover time tip and drag, mute (narrated film only; the silent film says so), fullscreen. A large orange play button sits in the middle while paused. Arrow keys seek 5s, Space toggles. The bar hides after 2.2s of stillness during playback.
 
-### Hero Flyer
-Lime sheet torn along its bottom, stapled twice, with the name as a byline ruled off by a short ink line, the display headline, lede and two buttons. The halftone portrait is torn into its right side with a registration mark and an ink caption. Portrait provenance: `assets/portrait-xerox.jpg` (600×679) was derived with ffmpeg (crop, grayscale, contrast) from the owner's photo `assets/whale.png`; CSS adds grayscale, 1.25 contrast and multiply over lime, plus the halftone dot layer.
+### Commit graph (experience)
+Job rows on a trunk line; the freelance branch forks off and runs to the top. The lines draw with scroll. A sticky column shows the current job's year in rolling Geist Mono digits (last digit orange) with the company and role. Rows open to show the brief, tags and achievements.
 
-### Experience Strips
-Full-width button rows torn top and bottom, one per job, stepped through the copy greys and overlapped. Columns: mono dates, company in title caps (lime "now" badge on the current one), mono role, a plus icon that rotates 45° when open. Alternate strips carry a staple. Opening tears the reveal sheet underneath into view (clip-path from inset bottom 100% to 0 over 0.6s) and the state persists until closed.
+### Projects track
+Panels on a horizontal track that the vertical scroll drives while the section is pinned. Each panel: commit count (counts up), a usage meter, title, brief, tags, three achievements, an outcome line. Progress bar, "n / 8" counter and ← → buttons.
 
-### Posters Board
-Fresh-sheet, copy-grey or ink posters on the 12-column board, slightly rotated, torn top or bottom, with a punch hole, a large commit count, a title, body, tags, an expanding detail list (same rip reveal) and a dashed-rule outcome footer. The active project carries lime tape. Hover straightens and lifts 4px.
+### Patch panel (stack)
+Tools grouped by layer on a dotted backplane; each chip has a port on its right edge and a small count of places it was used. Jobs and Baezeni projects are listed on the right with round ports. Hovering, focusing or tapping a tool (or a place) draws orange wires from the chip, along its row, across to every connected place, with packets running on them; unconnected items dim. Nothing changes height. Counts are derived from `data/content.js`.
 
-### Architecture Schematic
-Ink section on a 32px drafting grid (paper lines at 4.5%). A mono metrics bar sits above stacked layer panels (night-panel fill, 1px border) joined by a dashed vertical trace and dashed wire labels. Each layer has a connector tick and square node at left. Hovering or focusing a layer dims the others to 45%, gives it a lime border, shifts it 4px right and turns its node lime. A lime square packet travels down the trace on a 7s loop.
+### Contact band
+Solid orange band with dark ink, oversized headline, email with Copy, social buttons, the GitHub activity log, and signal lines that bulge where the pointer is.
 
-### Spec Sheet
-Three columns under a 2px ink rule, separated by dashed seams. Each skill row is name, a barcode-pattern meter (2px bars clipped to the value) and a mono number. Scores are self-assessed and the sheet says so.
+### Inspect mode
+A top-bar toggle that overlays a DevTools-style box model (margin, padding, content) and a tip with selector, size, font and padding on whatever is under the pointer. Esc exits.
 
-### Ticket Stubs
-Paper-hi tickets with an ink date stub (lime for highlighted awards) separated by a dashed perforation; linked tickets open the certificate.
+## Motion
 
-### Thermal Receipt
-Thermal-paper slip rotated −0.6°, torn top and bottom, mono 12.5px, dashed rules, event rows with right-aligned times, skeleton rows while loading, explicit empty and error lines, and a barcode at the foot.
+One easing for everything: `cubic-bezier(0.16, 1, 0.3, 1)`. Effects are tied to scroll and run in both directions:
 
-### Call Block
-Lime sheet torn on top with two staples: headline, lime-ink paragraph, a bordered mail row (display-caps address plus a mono copy button that confirms "copied" or reports failure), then primary and outline buttons for mail and socials.
+- **Scanline reveal:** blocks uncover top to bottom behind an orange line as they enter (`--p`), and sink, shrink and fade as they leave through the top (`--q`). Scrolling back reverses both.
+- **Slice headings:** every section title is three stacked copies clipped to horizontal bands. They assemble as the title enters, and shear apart in the direction of travel with scroll speed (`--vel`); the middle band turns orange at speed.
+- **Slanted section edges:** each band enters with its top edge cut on a slant (alternating sides), straightening by mid-screen and revealing the field behind the cut.
+- **Background field:** a three.js point terrain behind the bands. Scrolling down flies forward and scrolling up flies back; speed raises the waves, banks the camera and lights points orange. It rests after 6s without scrolling.
+- **Pinned stories:** Plan Atlas and the projects track pin while their content advances with scroll.
+- **Counters:** commit counts and GitHub numbers count up the first time they appear.
 
-### Motion
-One easing for everything (`cubic-bezier(0.16, 1, 0.3, 1)`). Paste-in on load: flyer, strips and side drops drop 14px from a slight rotation with a 70ms stagger. Rip-in: section heads clip open from the top once when scrolled into view (1.1s). Hover lift: 2–4px. Trace packet: 7s loop. Ticker: 60s linear, pauses on hover. Under `prefers-reduced-motion: reduce` all animation and transition is removed and the final state shows.
+Under `prefers-reduced-motion: reduce`, all of the above show their final state: no shear, no field motion, no drawing, the ladder rests on verified.
 
 ## Do's and Don'ts
 
-### Do:
-- **Do** keep lime to current, primary or active meaning, plus at most one lime hero surface per band.
-- **Do** step older or secondary sheets down the copy-1 → copy-4 ramp instead of inventing new greys.
-- **Do** regenerate torn clip-paths whenever an element's size or content changes.
-- **Do** set every count, date and stat in Geist Mono or display caps with tabular figures.
-- **Do** use print-process marks (halftone, registration crosshair, barcode, staple, punch hole, stamp) where they carry structure or data.
-- **Do** give every motion a reduced-motion final state.
+### Do
+- Keep orange for live, selected, primary or "here".
+- Give neighbouring sections different grounds.
+- Tie new effects to scroll position or speed so they reverse when the reader scrolls back.
+- Put numbers, times and code in Geist Mono with tabular figures.
+- Add new system layers, nodes and requests in `data/system.js` rather than in code.
+- Give every effect a reduced-motion final state and a no-WebGL fallback.
 
-### Don't:
-- **Don't** add a second accent hue or tint lime into pastel washes.
-- **Don't** round paper corners; circles are for hardware only.
-- **Don't** use hard offset block shadows; lift is soft and ambient.
-- **Don't** ship static torn-edge images or masks.
-- **Don't** set paragraphs in Big Shoulders or Geist Mono.
-- **Don't** swap in a font without Vietnamese coverage.
+### Don't
+- Don't add a second accent hue, gradients, glassmorphism cards or rounded-2xl tiles.
+- Don't show self-assessed skill scores.
+- Don't use sales language for Plan Atlas.
+- Don't let interactive detail change layout height (no panels that push content while hovering).
+- Don't run animations that only fire once and then go dead.
+- Don't swap in a font without Vietnamese coverage.
