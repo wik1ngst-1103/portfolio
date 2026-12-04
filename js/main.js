@@ -92,13 +92,36 @@ function mountFilm(play) {
   if (play) v.play().catch(() => {});
 }
 
+// Newest blog posts come from /api/blog (server-side RSS, cached per language).
+// Without the proxy (local static server) the list simply stays hidden.
+const postCache = {};
+const loadPosts = (lng) => (postCache[lng] ??= location.protocol.startsWith("http")
+  ? fetch(`/api/blog?lang=${lng}`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => d.posts || []).catch(() => { delete postCache[lng]; return []; })
+  : Promise.resolve([]));
+function renderPosts() {
+  const want = lang;
+  loadPosts(want).then((posts) => {
+    const box = $("#blog-posts");
+    if (!box || want !== lang || !posts.length) return;
+    const fmt = new Intl.DateTimeFormat(lang === "vi" ? "vi-VN" : "en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
+    box.innerHTML = `<h4 class="posts-h">${esc(t("latestPosts"))}</h4><ol>${posts.map((p) => `
+      <li><a href="${esc(p.link)}" target="_blank" rel="noopener">
+        <time datetime="${esc(p.date || "")}">${p.date ? esc(fmt.format(new Date(p.date))) : ""}</time>
+        <span class="pt"><b>${esc(p.title)}</b>${p.description ? `<small>${esc(p.description)}</small>` : ""}</span>
+        <span class="tags">${p.tags.slice(0, 2).map((g) => `<i>${esc(g)}</i>`).join("")}</span>
+        ${icon("arrow")}</a></li>`).join("")}</ol>`;
+    box.hidden = false;
+  });
+}
+
 function renderOss() {
   $("#blog-card").innerHTML = `
     <article class="scan"><div class="oss-row">
       <div><span class="st">${esc(t("blogLabel"))} · ${esc(BLOG.host)}</span><h3>${esc(BLOG.name)}</h3><p>${esc(L(BLOG.desc))}</p>
         <div class="actions"><a class="btn solid" href="${BLOG.site}" target="_blank" rel="noopener">${icon("blog")}<span>${esc(t("readBlog"))}</span>${icon("arrow")}</a></div></div>
       <div class="term" data-lines="${esc(JSON.stringify(BLOG.cmd))}"></div>
-    </div></article>`;
+    </div><div class="posts" id="blog-posts" hidden></div></article>`;
+  renderPosts();
   $("#oss-list").innerHTML = OSS.map((o) => `
     <article class="scan"><div class="oss-row">
       <div><span class="st">${esc(t("alsoTool"))} · ${esc(o.stack)}</span><h3>${esc(o.name)}</h3><p>${esc(L(o.desc))}</p>

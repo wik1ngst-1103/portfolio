@@ -2,6 +2,8 @@
 
 Static, no build step, deployed on Vercel. Open `index.html` through any static server (the `/api/github` proxy is used when deployed on Vercel, the public GitHub API otherwise).
 
+The Blog band lists the 3 newest posts from the tech blog through `/api/blog?lang=vi|en`, which reads `https://tech-blog.io/{vi,en}/rss.xml` server-side (no CORS) and caches for 10 minutes. On a plain static server there is no proxy, so the list stays hidden and only the blog card shows.
+
 ## Layout
 
 | Path | What it holds |
@@ -9,6 +11,7 @@ Static, no build step, deployed on Vercel. Open `index.html` through any static 
 | `data/site.js` | All UI copy (VI/EN), facts, socials, other OSS tools, the Plan Atlas block (videos are loaded from the project's GitHub Pages site) |
 | `data/content.js` | Jobs, projects, skills, achievements (carried over unchanged from the current site) |
 | `data/system.js` | Layers, nodes and requests of the hero system diagram |
+| `api/github.js`, `api/blog.js` | Vercel functions: cached GitHub profile/events, newest blog posts from RSS |
 | `js/main.js` | Rendering, language switch, wiring |
 | `js/trace.js` | Request playback clock, picker and span waterfall (works without WebGL) |
 | `js/trace-scene.js` | three.js view of the stack that follows the trace player |
