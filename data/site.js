@@ -26,7 +26,7 @@ export const I18N = {
   vi: {
     pageTitle: "Lê Thanh Sơn · Full Stack Developer",
     skip: "Bỏ qua tới nội dung",
-    nav: { hero: "Đầu trang", oss: "Mã nguồn mở", about: "Giới thiệu", exp: "Kinh nghiệm", work: "Dự án", skills: "Stack", awards: "Thành tựu", contact: "Liên hệ" },
+    nav: { hero: "Đầu trang", oss: "Mã nguồn mở", blog: "Blog", about: "Giới thiệu", exp: "Kinh nghiệm", work: "Dự án", skills: "Stack", awards: "Thành tựu", contact: "Liên hệ" },
     inspect: "Inspect", inspectOn: "Đang inspect · rê chuột lên bất kỳ phần tử nào · Esc để tắt",
     role: "Full stack developer · Hà Nội",
     lede: "Mình xây web app từ đầu đến cuối: giao diện React, API NestJS, MongoDB và Redis bên dưới, đóng gói bằng Docker và chạy trên Kubernetes. Sắp tới mở rộng sang hệ thống điện nhẹ và an toàn thông tin.",
@@ -53,6 +53,8 @@ export const I18N = {
     patchTool: (a, n) => `${a} → ${n} nơi`, patchPlace: (p, n) => `${p} ← ${n} công cụ`, toolsCount: (n) => `${n} công cụ`,
     nextTitle: "Đang mở rộng", nextDesc: "Hệ thống điện nhẹ và an toàn thông tin. Mục này sẽ được cập nhật khi có dự án thật.",
     ossTitle: "Mã nguồn mở", ossDesc: "Công cụ mình viết cho quy trình làm việc với Claude Code, viết bằng Rust, giấy phép MIT. Plan Atlas là dự án đang phát triển chính.",
+    blogTitle: "Blog công nghệ", blogDesc: "Ngoài code, mình viết. Blog là nơi mình ghi lại những gì học được khi xây và vận hành phần mềm.",
+    blogLabel: "Blog cá nhân", readBlog: "Đọc blog",
     visit: "Website", source: "Mã nguồn", watch: "Xem", films: "Video", alsoTool: "Công cụ khác",
     soundOn: "Có thuyết minh", soundOff: "Không tiếng",
     player: { play: "Phát", pause: "Tạm dừng", mute: "Tắt tiếng", unmute: "Bật tiếng", full: "Toàn màn hình", seek: "Tua video" }, speed: "tốc độ", videoErr: "Không tải được video. Xem trên website của dự án.",
@@ -69,7 +71,7 @@ export const I18N = {
   en: {
     pageTitle: "Lê Thanh Sơn · Full Stack Developer",
     skip: "Skip to content",
-    nav: { hero: "Top", oss: "Open source", about: "About", exp: "Experience", work: "Projects", skills: "Stack", awards: "Achievements", contact: "Contact" },
+    nav: { hero: "Top", oss: "Open source", blog: "Blog", about: "About", exp: "Experience", work: "Projects", skills: "Stack", awards: "Achievements", contact: "Contact" },
     inspect: "Inspect", inspectOn: "Inspecting · hover any element · Esc to stop",
     role: "Full stack developer · Hanoi",
     lede: "I build web apps end to end: React on the front, NestJS behind it, MongoDB and Redis underneath, packaged with Docker and run on Kubernetes. Next, I'm expanding into low-voltage systems and information security.",
@@ -96,6 +98,8 @@ export const I18N = {
     patchTool: (a, n) => `${a} → ${n} place${n === 1 ? "" : "s"}`, patchPlace: (p, n) => `${p} ← ${n} tool${n === 1 ? "" : "s"}`, toolsCount: (n) => `${n} tools`,
     nextTitle: "Expanding into", nextDesc: "Low-voltage (ELV) systems and information security. This block will be updated as real projects land.",
     ossTitle: "Open source", ossDesc: "Tools I wrote for my own Claude Code workflow, in Rust under the MIT license. Plan Atlas is the main project in development.",
+    blogTitle: "Tech blog", blogDesc: "Besides code, I write. The blog is where I note down what I learn while building and running software.",
+    blogLabel: "Personal blog", readBlog: "Read the blog",
     visit: "Website", source: "Source", watch: "Watch", films: "Films", alsoTool: "Also",
     soundOn: "Narrated", soundOff: "No sound",
     player: { play: "Play", pause: "Pause", mute: "Mute", unmute: "Unmute", full: "Fullscreen", seek: "Seek" }, speed: "speed", videoErr: "The video didn't load. Watch it on the project site.",
@@ -118,6 +122,14 @@ export const OSS = [
     desc: { vi: "Trung tâm điều khiển desktop cho Claude Code: theo dõi session, sub-agent, workflow và tác vụ nền theo thời gian thực; quản lý skill, plugin, MCP server và agent.",
             en: "Desktop control center for Claude Code: watch sessions, sub-agents, workflows and background tasks live; manage skills, plugins, MCP servers and agents." } },
 ];
+
+// Tech blog, promoted in its own band right after the open-source section.
+export const BLOG = {
+  name: "tech-blog.io", host: "tech-blog.io", site: "https://tech-blog.io/",
+  cmd: ["$ open https://tech-blog.io", "notes · deep dives · lessons from production"],
+  desc: { vi: "Bài viết về công nghệ: ghi chép, phân tích kỹ thuật và kinh nghiệm rút ra từ những hệ thống mình làm hằng ngày.",
+          en: "Writing about technology: notes, technical deep dives and lessons from the systems I work on every day." },
+};
 
 // Plan Atlas: the open-source project in active development. Copy follows its README.
 // Videos are served from the project's own site so the portfolio repo stays small.

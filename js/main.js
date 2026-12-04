@@ -1,7 +1,7 @@
 // Entry point: renders the content from /data, wires language switching,
 // and starts the effects. WebGL parts load lazily and fail soft.
 
-import { LANGS, GH_USER, EMAIL, SOCIALS, FACTS, I18N, OSS, PLAN_ATLAS } from "../data/site.js";
+import { LANGS, GH_USER, EMAIL, SOCIALS, FACTS, I18N, OSS, PLAN_ATLAS, BLOG } from "../data/site.js";
 import { JOBS, PROJECTS, SPEC, ACH } from "../data/content.js";
 import { LAYERS, NODES, REQUESTS } from "../data/system.js";
 import { sliceHeading, watchVisible, reduced, esc } from "./fx.js";
@@ -32,7 +32,7 @@ function toast(msg) {
 }
 
 // ---------- static copy ----------
-const SECTIONS = ["oss", "about", "exp", "work", "skills", "awards", "contact"];
+const SECTIONS = ["oss", "blog", "about", "exp", "work", "skills", "awards", "contact"];
 function renderStatic() {
   document.documentElement.lang = lang;
   document.title = t("pageTitle");
@@ -93,6 +93,12 @@ function mountFilm(play) {
 }
 
 function renderOss() {
+  $("#blog-card").innerHTML = `
+    <article class="scan"><div class="oss-row">
+      <div><span class="st">${esc(t("blogLabel"))} · ${esc(BLOG.host)}</span><h3>${esc(BLOG.name)}</h3><p>${esc(L(BLOG.desc))}</p>
+        <div class="actions"><a class="btn solid" href="${BLOG.site}" target="_blank" rel="noopener">${icon("blog")}<span>${esc(t("readBlog"))}</span>${icon("arrow")}</a></div></div>
+      <div class="term" data-lines="${esc(JSON.stringify(BLOG.cmd))}"></div>
+    </div></article>`;
   $("#oss-list").innerHTML = OSS.map((o) => `
     <article class="scan"><div class="oss-row">
       <div><span class="st">${esc(t("alsoTool"))} · ${esc(o.stack)}</span><h3>${esc(o.name)}</h3><p>${esc(L(o.desc))}</p>
