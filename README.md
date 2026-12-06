@@ -21,6 +21,13 @@ The Blog band lists the 3 newest posts from the tech blog through `/api/blog?lan
 | `js/patch.js` | Stack patch panel: wires between tools and the jobs/projects that used them |
 | `js/inspect.js` | DevTools-style Inspect mode |
 | `js/signal.js` | Signal lines behind the contact block |
+| `js/theme.js` | Light/dark switch: saved choice, clockwise sweep transition (WAAPI mask + anime.js overlay) |
+| `js/glide.js` | Animated in-page travel: from the top the first scroll glides to Open source; in-page links glide too (anime.js) |
+| `js/atlas-fx.js` | Plan Atlas step changes: state scramble, row slide, node ping, scroll meter (anime.js) |
+| `js/duo.js` | The diagonal Wiklabs + blog pair after Plan Atlas: layout, signal wire, entrance (anime.js) |
+| `js/tty.js` | Terminal windows on the cards: prompt, syntax colour, typed command and printed output (anime.js) |
+| `js/cursor.js` | Instrument cursor: dot, trailing reticle that locks onto links and buttons, coordinate readout (anime.js, fine pointers only) |
+| `js/anime.js` | Lazy loader for anime.js, shared by the glide and the theme switch |
 | `js/fx.js` | Shared helpers: reveal on scroll, slice headings, theme, visibility |
 | `styles.css` | All styles; dark graphite by default, light when the system asks for it |
 
@@ -30,5 +37,5 @@ Add a layer to `LAYERS`, its nodes to `NODES` (x in [-14, 14], z in [-8, 8]) and
 
 ## Notes
 
-- three.js 0.170.0 loads from jsdelivr via the import map in `index.html`.
+- three.js 0.170.0 and anime.js 5.0.0 load from jsdelivr via the import map in `index.html`; anime.js is imported lazily when the page is idle (theme switch and glide choreography).
 - Every animation stops under `prefers-reduced-motion`, and the 3D parts are skipped when WebGL is unavailable.

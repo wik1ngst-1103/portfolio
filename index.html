@@ -6,28 +6,35 @@
 <title>Lê Thanh Sơn · Full Stack Developer</title>
 <meta name="description" content="Lê Thanh Sơn (WiK1ngST), Full Stack Developer tại Hà Nội: React, NestJS, MongoDB, Redis, Docker, Kubernetes." />
 <meta name="theme-color" content="#121110" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22340%20360%20560%20400%22%3E%3Crect%20x%3D%22340%22%20y%3D%22360%22%20width%3D%22560%22%20height%3D%22400%22%20rx%3D%2240%22%20fill%3D%22%23121110%22/%3E%3Cg%20fill%3D%22%23ff5b1f%22%3E%3Cpath%20d%3D%22M523%20453%20L606%20492%20L650%20492%20L733%20453%20L708%20511%20L548%20511%20Z%20M628%20419%20L660%20462%20L639%20485%20L617%20485%20L596%20462%20Z%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23ece7dc%22%3E%3Cpath%20d%3D%22M369%20521%20L431%20521%20L497%20628%20L568%20538%20L722%20722%20L660%20722%20L572%20604%20L497%20720%20Z%20M772%20523%20L808%20523%20L716%20600%20L812%20722%20L752%20722%20L652%20600%20Z%20M757%20578%20L816%20523%20L870%20523%20L870%20703%20L816%20703%20L816%20578%20Z%22/%3E%3C/g%3E%3C/svg%3E" />
+<script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2224%22%20fill%3D%22%23121110%22%2F%3E%3Csvg%20x%3D%223%22%20y%3D%2226%22%20width%3D%22122%22%20height%3D%2271%22%20viewBox%3D%22360%20430%20520%20300%22%3E%3Cg%20fill%3D%22%23ff5b1f%22%20transform%3D%22translate(628%20444)%20scale(1.85)%20translate(-50%20-4)%22%3E%3Cpath%20d%3D%22M50%2037C47%2031%2040%2027%2030%2025C20%2023%2011%2020%205%2012C9%2022%2012%2030%2020%2034C28%2038%2040%2037%2047%2041ZM50%2037C53%2031%2060%2027%2070%2025C80%2023%2089%2020%2095%2012C91%2022%2088%2030%2080%2034C72%2038%2060%2037%2053%2041ZM50%204C53.5%2010%2056%2013.5%2056%2017A6%206%200%200%201%2044%2017C44%2013.5%2046.5%2010%2050%204Z%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%23ece7dc%22%20d%3D%22M369%20521L431%20521L497%20628L568%20538L722%20722L660%20722L572%20604L497%20720ZM772%20523L808%20523L716%20600L812%20722L752%20722L652%20600ZM757%20578L816%20523L870%20523L870%20703L816%20703L816%20578Z%22%2F%3E%3C%2Fsvg%3E%3C%2Fsvg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist+Mono:wght@400;500&family=Patrick+Hand&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "animejs": "https://cdn.jsdelivr.net/npm/animejs@5.0.0/dist/bundles/anime.esm.min.js" } }</script>
 </head>
 <body>
 <a class="skip" href="#about" data-t="skip"></a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="logo-mark" viewBox="360 410 520 320"><g class="crown" style="fill: var(--logo-crown, #ff5b1f)"><path d="M523 453 L606 492 L650 492 L733 453 L708 511 L548 511 Z M628 419 L660 462 L639 485 L617 485 L596 462 Z"/></g><g class="letters" style="fill: var(--logo-ink, currentColor)"><path d="M369 521 L431 521 L497 628 L568 538 L722 722 L660 722 L572 604 L497 720 Z M772 523 L808 523 L716 600 L812 722 L752 722 L652 600 Z M757 578 L816 523 L870 523 L870 703 L816 703 L816 578 Z"/></g></symbol>
+  <symbol id="logo-mark" viewBox="360 430 520 300"><g class="crown" style="fill: var(--logo-crown, #ff5b1f)" transform="translate(628 444) scale(1.85) translate(-50 -4)"><path d="M50 37C47 31 40 27 30 25C20 23 11 20 5 12C9 22 12 30 20 34C28 38 40 37 47 41ZM50 37C53 31 60 27 70 25C80 23 89 20 95 12C91 22 88 30 80 34C72 38 60 37 53 41ZM50 4C53.5 10 56 13.5 56 17A6 6 0 0 1 44 17C44 13.5 46.5 10 50 4Z"/></g><path class="letters" style="fill: var(--logo-ink, currentColor)" d="M369 521L431 521L497 628L568 538L722 722L660 722L572 604L497 720ZM772 523L808 523L716 600L812 722L752 722L652 600ZM757 578L816 523L870 523L870 703L816 703L816 578Z"/></symbol>
+  <symbol id="logo-drop" viewBox="43 3 14 21"><path d="M50 4C53.5 10 56 13.5 56 17A6 6 0 0 1 44 17C44 13.5 46.5 10 50 4Z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></symbol>
   <symbol id="i-inspect" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5"/><path d="M12 12l8 3-3.5 1.5L15 20z" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></symbol>
   <symbol id="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
   <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
   <symbol id="i-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
   <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.1c2.1-.2 3.9.9 5.4 2.8 1.5-1.9 3.3-3 5.4-2.8 3.7.4 5.7 4.3 4.2 7.7C19.5 16.4 12 21 12 21z"/></symbol>
   <symbol id="i-blog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8.5 11h7M8.5 14.5h7M8.5 18h4"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.5 2 10.5 3.5 10.5 6v2H8v3h2.5v11H14V11h2.6L17 8z"/></symbol>
   <symbol id="i-dc" viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 5.3A16.5 16.5 0 0 0 15.2 4l-.5 1a15 15 0 0 0-5.4 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C2.2 9.2 1.5 13 1.8 16.7a16.6 16.6 0 0 0 5 2.5l1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.8 11.8 0 0 0 11 0l.4.3-1.7.8 1 1.7a16.5 16.5 0 0 0 5-2.5c.4-4.3-.7-8-2.9-11.4zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></symbol>
@@ -36,9 +43,12 @@
 <canvas class="field" id="field" aria-hidden="true"></canvas>
 
 <header class="topbar">
-  <a class="logo" href="#top" aria-label="WiK1ngST"><svg class="mk" aria-hidden="true"><use href="#logo-mark"/></svg><span class="wm">WiK1ngST</span></a>
+  <a class="logo" href="#top" aria-label="WiK1ngST"><svg class="mk" aria-hidden="true"><use href="#logo-mark"/></svg><span class="wm" aria-hidden="true">W<span class="ii">ı<svg><use href="#logo-drop"/></svg></span><span class="k">K1ng</span>ST</span></a>
   <nav class="links" id="nav" aria-label="Sections"></nav>
   <div class="tools">
+    <button class="tool sq" id="theme-btn" type="button"><svg><use href="#i-moon"/></svg></button>
+    <!-- presentation mode: the page narrated top to bottom (js/present.js) -->
+    <button class="tool sq" id="present-btn" type="button" aria-pressed="false"><svg><use href="#i-play"/></svg></button>
     <button class="tool" id="inspect-btn" type="button" aria-pressed="false"><svg><use href="#i-inspect"/></svg><span data-t="inspect"></span></button>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></div>
   </div>
@@ -49,16 +59,23 @@
   <section class="hero" id="hero">
     <div class="hero-copy">
       <p class="role" data-t="role"></p>
-      <h1 class="name">Lê Thanh Sơn</h1>
+      <h1 class="name">Lê Thanh <span class="nw">Sơn<span class="caret" aria-hidden="true"></span></span></h1>
       <p class="lede" data-t="lede"></p>
+      <p class="readout" id="readout"></p>
       <div class="actions">
-        <a class="btn solid" href="#oss"><span data-t="ctaWork"></span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn solid" href="https://wiklabs.dev/" target="_blank" rel="noopener"><span data-t="ctaWork"></span><svg><use href="#i-arrow"/></svg></a>
         <a class="btn" href="#contact" data-t="ctaContact"></a>
       </div>
     </div>
 
     <div class="stage" id="stage">
       <canvas id="trace-canvas" aria-hidden="true"></canvas>
+      <div class="stage-hud" aria-hidden="true">
+        <span class="live"><i></i><span data-t="liveTrace"></span></span>
+        <span><time id="clock">--:--:--</time> GMT+7</span>
+        <span class="geo">21.03°N 105.85°E</span>
+      </div>
+      <i class="crop tl" aria-hidden="true"></i><i class="crop tr" aria-hidden="true"></i><i class="crop bl" aria-hidden="true"></i><i class="crop br" aria-hidden="true"></i>
       <div class="labels" id="trace-labels"></div>
       <div class="node-card" id="node-card" hidden></div>
       <p class="stage-fallback" id="trace-fallback" hidden data-t="noWebgl"></p>
@@ -77,72 +94,116 @@
     </div>
   </section>
 
-  <!-- Open source first: Plan Atlas as a scroll-driven story -->
-  <section class="band deep" id="oss">
-    <div class="sec">
-      <div class="head scan"><h2 class="sl" data-t="ossTitle"></h2><p data-t="ossDesc"></p></div>
-    </div>
+  <!-- Tools first: entered through a film-style chapter card (js/chapter.js), then Plan Atlas as a scroll-driven story -->
+  <section class="band deep" id="oss" aria-labelledby="oss-title">
+    <h2 class="vh" id="oss-title" data-t="ossTitle"></h2>
     <div class="atlas-scrolly" id="atlas-scrolly"><article class="atlas" id="atlas"></article></div>
-    <div class="sec tight">
-      <div class="principles scan" id="principles"></div>
-      <div class="oss" id="oss-list"></div>
-    </div>
-  </section>
-
-  <!-- Tech blog: promoted right after the open-source work -->
-  <section class="band alt" id="blog">
-    <div class="sec">
-      <div class="head scan"><h2 class="sl" data-t="blogTitle"></h2><p data-t="blogDesc"></p></div>
-      <div class="oss" id="blog-card"></div>
-    </div>
-  </section>
-
-  <section class="band" id="about">
-    <div class="sec about">
-      <div class="about-body scan">
-        <h2 class="sl" data-t="aboutTitle"></h2>
-        <p class="big" data-t="aboutText"></p>
-        <figure class="portrait">
-          <div class="portrait-photo"><img src="assets/portrait.webp" width="600" height="600" alt="Lê Thanh Sơn" loading="lazy" decoding="async"></div>
-          <figcaption>
-            <b>Lê Thanh Sơn</b>
-            <span data-t="role"></span>
-            <span class="portrait-tag"><i aria-hidden="true"></i>@WiK1ngST</span>
-          </figcaption>
-        </figure>
+    <!-- one block after the pinned story: the other tools and the blog
+         set on a diagonal and patched together by a signal wire -->
+    <div class="sec tight oss-more" id="oss-more">
+      <div class="duo" id="duo">
+        <svg class="duo-wire" id="duo-wire" aria-hidden="true"></svg>
+        <div class="duo-a" id="oss-list"></div>
+        <div class="duo-b" id="blog"></div>
       </div>
-      <div class="about-side scan">
-        <dl class="facts" id="facts"></dl>
-        <div class="gh" id="gh">
-          <div><b id="gh-repos" class="count">—</b><span data-t="ghRepos"></span></div>
-          <div><b id="gh-foll" class="count">—</b><span data-t="ghFollowers"></span></div>
-          <div class="wide"><b id="gh-last" class="small">—</b><span data-t="ghLast"></span></div>
+    </div>
+    </div>
+  </section>
+
+
+  <!-- About: entered through chapter card 02 (js/chapter.js via js/glide.js), then two one-screen
+       pages, one wheel step each (glide stops): the story, then the basics with the portrait -->
+  <section class="band" id="about" aria-labelledby="about-title">
+    <h2 class="vh" id="about-title" data-t="aboutTitle"></h2>
+    <div class="about-page" id="about-p1">
+      <div class="sec about-a">
+        <p class="ab-kicker" data-in="rise"><b>01 / 02</b><i></i><span data-t="aboutP1"></span></p>
+        <h3 class="ab-h" data-in="rise" data-t="aboutHead"></h3>
+        <div class="ab-cols">
+          <p class="big" data-in="rise" data-t="aboutText"></p>
+          <div class="ab-aside" data-in="rise">
+            <p data-t="aboutIntro"></p>
+            <p class="ch-chips ab-chips" id="ab-chips"></p>
+          </div>
+        </div>
+        <p class="ab-next" data-in="rise"><span data-t="aboutNext"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></p>
+      </div>
+    </div>
+    <div class="about-page" id="about-p2">
+      <!-- interactive backdrop (js/ab2-fx.js): a circuit board wired to the pointer; hearts rise on a like -->
+      <div class="ab2-fx" aria-hidden="true"></div>
+      <div class="sec about-b">
+        <p class="ab-kicker" data-in="rise"><b>02 / 02</b><i></i><span data-t="aboutP2"></span></p>
+        <div class="ab-grid">
+          <!-- profile card, social-app style: a story ring, floating stickers, double-tap to like (js/profile.js) -->
+          <figure class="pf" id="pf">
+            <div class="pf-stage">
+              <span class="pf-ico i1" data-in="pop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
+              <span class="pf-ico i2" data-in="pop" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M12.5 15H17"/></svg></span>
+              <div class="pf-ring" data-in="open">
+                <div class="pf-photo">
+                  <img src="assets/portrait.webp" width="600" height="600" alt="Lê Thanh Sơn" loading="lazy" decoding="async" draggable="false">
+                  <canvas class="pf-matrix" aria-hidden="true"></canvas>
+                  <i class="pf-scan" aria-hidden="true"></i>
+                  <svg class="pf-pop" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg>
+                </div>
+              </div>
+              <span class="pf-st s1" data-in="pop" aria-hidden="true">{ full-stack }</span>
+              <span class="pf-st s2" data-in="pop" aria-hidden="true"><i></i>since 2021</span>
+              <span class="pf-st s3" data-in="pop" aria-hidden="true">TS · React · Nest</span>
+              <span class="pf-note" data-in="pop" aria-hidden="true">
+                <span data-t="pfNote"></span>
+                <svg viewBox="0 0 80 50" fill="none"><path d="M74 6C58 4 34 10 22 26c-4 5-6 11-7 17"/><path d="M8 34l7 10 8-9"/></svg>
+              </span>
+              <svg class="pf-doodle" aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M20 3v10M20 27v10M3 20h10M27 20h10M8 8l6 6M26 26l6 6M32 8l-6 6M14 26l-6 6"/></svg>
+            </div>
+            <figcaption data-in="rise">
+              <div class="pf-name"><b>Lê Thanh Sơn</b><svg class="pf-spark" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg></div>
+              <span class="pf-handle">@WiK1ngST · <span data-t="role"></span></span>
+              <ul class="pf-stats" id="pf-stats"></ul>
+              <div class="pf-actions">
+                <button type="button" class="pf-like" id="pf-like" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg><span class="vh" data-t="pfLike"></span></button>
+                <span class="pf-hint" data-t="pfHint"></span>
+              </div>
+            </figcaption>
+          </figure>
+          <dl class="facts pf-facts" id="facts" data-in="rise"></dl>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band alt" id="exp">
-    <div class="sec">
-      <div class="head scan"><h2 class="sl" data-t="expTitle"></h2><p data-t="expDesc"></p></div>
-      <div class="exp-grid">
-        <div class="year-col" aria-hidden="true"><div class="year" id="year"></div><div class="year-co" id="year-co"></div></div>
-        <div class="graph" id="graph"><svg class="rails" id="rails" aria-hidden="true"></svg><ol class="jobs" id="jobs"></ol></div>
-      </div>
-    </div>
+  <!-- Experience: entered through chapter card 03, then a horizontal slider, one job per slide,
+       oldest first, one wheel step each: the section is N screens tall, a sticky stage slides the
+       track sideways with the scroll (js/jobs-slider.js), invisible markers are the glide stops -->
+  <section class="band alt" id="exp" aria-labelledby="exp-title">
+    <h2 class="vh" id="exp-title" data-t="careerTitle"></h2>
+    <div class="jobs-scroller" id="jobs"></div>
   </section>
 
   <!-- Projects: vertical scroll drives a horizontal track -->
-  <section class="band deep" id="work">
-    <div class="hscroll" id="hscroll">
-      <div class="hpin">
-        <div class="sec hhead scan"><h2 class="sl" data-t="workTitle"></h2><p data-t="workDesc"></p></div>
-        <div class="track-wrap" id="track-wrap"><ol class="htrack" id="projects"></ol></div>
-        <div class="sec hfoot"><div class="hbar"><i id="hbar"></i></div><span class="mono" id="hcount"></span>
-          <span class="hnav"><button class="mini" id="hprev" type="button" aria-label="Previous">←</button><button class="mini" id="hnext" type="button" aria-label="Next">→</button></span></div>
+  <!-- What I shipped at Baezeni: one screen held in place while the projects are dealt like cards,
+       one per wheel step (js/deal.js): deck on the right, the card being read in the middle, the dealt
+       pile on the left. Markers one screen apart are the glide stops; past the last card the next
+       wheel step goes straight to the next section. -->
+  <section class="band deep" id="work" aria-labelledby="work-title">
+    <div class="deal-scroller" id="deal">
+      <div class="deal-stage">
+        <div class="deal-bg" aria-hidden="true"><i class="deal-scan"></i></div>
+        <div class="sec deal-head">
+          <p class="ab-kicker"><b>CDE · Baezeni</b><i></i><span id="deal-count"></span></p>
+          <h2 class="deal-h" id="work-title" data-t="workTitle"></h2>
+          <p class="deal-desc" data-t="workDesc"></p>
+          <p class="deal-idx" aria-hidden="true"><span class="deal-num">01</span><small></small></p>
+        </div>
+        <div class="table">
+          <span class="pile-tag deck-tag" aria-hidden="true"><span data-t="dealDeck"></span> · <b class="deck-n"></b></span>
+          <span class="pile-tag pile-tag-r" aria-hidden="true"><span data-t="dealPile"></span> · <b class="pile-n"></b></span>
+          <ol class="hand" id="projects"></ol>
+        </div>
+        <div class="sec deal-foot"><nav class="deal-ticks" id="deal-ticks" aria-label="Projects"></nav><p class="fine"><span data-t="dealHint"></span> · <span data-t="workFoot"></span></p></div>
       </div>
     </div>
-    <div class="sec tight"><p class="fine" data-t="workFoot"></p></div>
   </section>
 
   <section class="band light" id="skills">
@@ -189,5 +250,19 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module" src="js/main.js"></script>
+<!-- back to top: shows once past the hero; the bar along its foot is the page progress (js/main.js) -->
+<a class="to-top" id="to-top" href="#top"><svg aria-hidden="true"><use href="#i-arrow"/></svg><i aria-hidden="true"></i></a>
+<!-- presentation bar: caption, title, progress strip, controls (js/present.js) -->
+<div class="presenter" id="presenter" role="region" hidden>
+  <p class="pz-cap" aria-live="polite"></p>
+  <div class="pz-bar">
+    <button type="button" class="pz-btn pz-prev"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button type="button" class="pz-btn pz-play"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+    <button type="button" class="pz-btn pz-next"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <div class="pz-mid"><span class="pz-title"></span><div class="pz-strip"></div></div>
+    <span class="pz-time">00:00</span>
+    <button type="button" class="pz-btn pz-stop">✕</button>
+  </div>
+</div>
 </body>
 </html>

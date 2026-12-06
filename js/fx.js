@@ -29,8 +29,8 @@ export function sliceHeading(h) {
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-// Reads a CSS custom property from :root.
-export const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+// Reads a CSS custom property from :root, or from el when a section overrides the theme tokens.
+export const cssVar = (name, el = document.documentElement) => getComputedStyle(el).getPropertyValue(name).trim();
 
 // Fires cb when the colour scheme changes (system setting or the viewer's data-theme).
 export function onThemeChange(cb) {
@@ -45,4 +45,8 @@ export const isLight = () => {
 };
 
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+// An element's top in the document from layout offsets. Unlike getBoundingClientRect it ignores
+// transforms, so it stays right while the portal twists <main> (js/portal.js).
+export const docTop = (el) => { let y = 0; for (let n = el; n; n = n.offsetParent) y += n.offsetTop; return y; };
 export const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);

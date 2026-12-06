@@ -70,11 +70,19 @@ export function createField(canvas, hero) {
   }
 
   let raf = 0, t0 = performance.now(), bank = 0, idleSince = performance.now();
+  // The canvas stays hidden until it has drawn a frame: some GPUs (Edge on Windows) briefly show
+  // an uninitialised, black back buffer, which the slanted band edges would otherwise reveal.
+  let shown = false;
+  const show = (v) => { if (v !== shown) { shown = v; canvas.style.opacity = v ? "1" : "0"; } };
+  // hero height is cached: reading offsetHeight inside the frame would force a layout after the scroll writes
+  let heroH = hero.offsetHeight;
+  new ResizeObserver(() => { heroH = hero.offsetHeight; }).observe(hero);
   function frame(now) {
     raf = 0;
-    const h = hero.offsetHeight;
+    const h = heroH;
     uni.uFade.value = clamp((scrollY - h * 0.55) / (h * 0.45));
-    if (uni.uFade.value <= 0) { renderer.clear(); return; }
+    if (uni.uFade.value <= 0) { renderer.clear(); show(false); return; }
+    show(true);
     uni.uTravel.value = scrollY * 0.05;
     uni.uTime.value = reduced.matches ? 0 : (now - t0) / 1000;
     uni.uAv.value = reduced.matches ? 0 : Math.min(60, Math.abs(motion.vel));

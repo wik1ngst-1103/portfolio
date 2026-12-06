@@ -1,6 +1,11 @@
 // Scroll-driven effects, all fed by one rAF-throttled scroll handler:
-// the progress rail, the Plan Atlas story, the horizontal project track,
-// the commit-graph drawing and the rolling year beside the jobs.
+// the progress rail and the Plan Atlas story
+// (the experience section is paged by js/glide.js stops and built by js/about.js).
+//
+// Performance: each frame first READS (only elements near the viewport, tracked
+// by an IntersectionObserver; the current section is read from layout offsets), then
+// WRITES. Nothing writes to :root per frame: the velocity goes straight onto the
+// headings that use it, so a scroll never restyles the whole document.
 
 import { reduced, clamp } from "./fx.js";
 
@@ -21,16 +26,25 @@ export function countUp(el, to, pre = "") {
   requestAnimationFrame(step);
 }
 
-export function initScroll({ sections, ladder, jobs, setYear, film }) {
+export function initScroll({ sections, ladder, film, onStep }) {
   const $ = (s) => document.querySelector(s);
-  const pinnedMQ = matchMedia("(min-width: 901px) and (min-height: 701px)");
-  let hDist = 0, pinned = false, ladderTimer = 0, atlasSeen = false, lastStep = -1, lastJob = -1;
+  let ladderTimer = 0, atlasSeen = false, lastStep = -1, atlasSticky = false;
+  let maxScroll = 1;
+
+  // Elements within half a screen of the viewport; only these are measured per frame.
+  const near = new Set();
+  const nearIO = new IntersectionObserver((ents) => ents.forEach((e) => (e.isIntersecting ? near.add(e.target) : near.delete(e.target))), { rootMargin: "50% 0px" });
 
   // ---------- Plan Atlas: ladder follows scroll when pinned, a timer otherwise ----------
   function setStep(i, p) {
     const items = document.querySelectorAll("#ladder li");
-    items.forEach((li, k) => { li.classList.toggle("cur", k === i); li.classList.toggle("past", k < i); });
-    const st = $("#ladder-state"); if (st) st.textContent = ladder[i].s;
+    // DOM work only when the step changes (or the ladder was re-rendered, e.g. a language switch)
+    if (i !== lastStep || !items[i]?.classList.contains("cur")) {
+      items.forEach((li, k) => { li.classList.toggle("cur", k === i); li.classList.toggle("past", k < i); });
+      const fresh = !items[i]?.dataset.seen; items.forEach((li) => (li.dataset.seen = "1"));
+      if (onStep) onStep(i, fresh ? -1 : lastStep);
+      else { const st = $("#ladder-state"); if (st) st.textContent = ladder[i].s; }
+    }
     const lad = $("#ladder"), hint = $(".atlas-hint");
     const ap = p ?? i / (ladder.length - 1);
     lad?.style.setProperty("--ap", ap.toFixed(3)); hint?.style.setProperty("--ap", ap.toFixed(3));
@@ -42,15 +56,17 @@ export function initScroll({ sections, ladder, jobs, setYear, film }) {
     setStep(i);
     ladderTimer = setTimeout(() => timerLadder(i === ladder.length - 1 ? 0 : i + 1), i === ladder.length - 1 ? 2800 : 1300);
   }
-  const atlasPinned = () => getComputedStyle($("#atlas")).position === "sticky";
-
-  function updateAtlas() {
-    if (!atlasPinned()) return;
-    clearTimeout(ladderTimer);
-    const box = $("#atlas-scrolly").getBoundingClientRect();
-    const p = clamp((TOP - box.top) / Math.max(1, box.height - (innerHeight - TOP)));
-    const i = Math.min(ladder.length - 1, Math.floor(p * ladder.length * 0.999));
-    setStep(i, p);
+  const scrolly = $("#atlas-scrolly");
+  nearIO.observe(scrolly);
+  function readAtlas() {
+    if (!atlasSticky || !near.has(scrolly)) return null;
+    const box = scrolly.getBoundingClientRect(), vh = innerHeight;
+    return () => {
+      clearTimeout(ladderTimer);
+      const p = clamp((TOP - box.top) / Math.max(1, box.height - (vh - TOP)));
+      const i = Math.min(ladder.length - 1, Math.floor(p * ladder.length * 0.999));
+      setStep(i, p);
+    };
   }
 
   // Start the silent intro film and the counters the first time Plan Atlas shows.
@@ -58,91 +74,39 @@ export function initScroll({ sections, ladder, jobs, setYear, film }) {
     if (!e.isIntersecting || atlasSeen) return;
     atlasSeen = true; io.disconnect();
     document.querySelectorAll("#atlas .count").forEach((c) => countUp(c, +c.dataset.to));
-    if (!atlasPinned()) timerLadder(0);
+    if (!atlasSticky) timerLadder(0);
     const video = $("#player video"), f = film();
     if (video && f.muted && !reduced.matches && !navigator.connection?.saveData) { video.preload = "auto"; video.play().catch(() => {}); }
   }, { rootMargin: "-25% 0px" }).observe($("#atlas"));
 
-  // ---------- projects: vertical scroll drives the horizontal track ----------
-  const hs = $("#hscroll"), wrap = $("#track-wrap"), track = $("#projects");
-  function layoutTrack() {
-    pinned = pinnedMQ.matches && !reduced.matches;
-    hs.classList.toggle("native", !pinned);
-    if (pinned) {
-      hDist = Math.max(0, track.scrollWidth - wrap.clientWidth);
-      hs.style.height = $(".hpin").offsetHeight + hDist + "px";
-    } else {
-      hs.style.height = ""; track.style.transform = "";
-    }
-  }
-  function updateTrack() {
-    const n = track.children.length;
-    let p;
-    if (pinned) {
-      const r = hs.getBoundingClientRect();
-      p = hDist ? clamp((TOP - r.top) / hDist) : 0;
-      track.style.transform = `translate3d(${(-p * hDist).toFixed(1)}px,0,0)`;
-    } else {
-      const max = wrap.scrollWidth - wrap.clientWidth;
-      p = max > 0 ? wrap.scrollLeft / max : 0;
-    }
-    $("#hbar").style.setProperty("--hp", p.toFixed(3));
-    $("#hcount").textContent = `${Math.round(p * (n - 1)) + 1} / ${n}`;
-  }
-  const panelStep = () => (track.children[0]?.offsetWidth || 400) + 18;
-  const go = (dir) => {
-    if (pinned) scrollBy({ top: dir * panelStep(), behavior: reduced.matches ? "auto" : "smooth" });
-    else wrap.scrollBy({ left: dir * panelStep(), behavior: reduced.matches ? "auto" : "smooth" });
-  };
-  $("#hprev").addEventListener("click", () => go(-1));
-  $("#hnext").addEventListener("click", () => go(1));
-  wrap.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
-  wrap.tabIndex = 0;
-  wrap.addEventListener("scroll", () => !pinned && updateTrack(), { passive: true });
-  new IntersectionObserver(([e], io) => {
-    if (!e.isIntersecting) return; io.disconnect();
-    track.querySelectorAll(".count").forEach((c) => countUp(c, +c.dataset.to, c.dataset.pre || ""));
-  }, { rootMargin: "-30% 0px" }).observe(hs);
-
-  // ---------- experience: graph drawing + rolling year ----------
-  function updateExp() {
-    const g = $("#graph").getBoundingClientRect();
-    const p = reduced.matches ? 1 : clamp((innerHeight * 0.75 - g.top) / g.height);
-    document.querySelectorAll("#rails .draw").forEach((path) => { path.style.strokeDasharray = "1"; path.style.strokeDashoffset = String(1 - p); });
-    const rows = [...document.querySelectorAll(".job")];
-    const inView = g.top < innerHeight * 0.6 && g.bottom > innerHeight * 0.3;
-    $("#jobs").classList.toggle("focus", inView);
-    let idx = 0;
-    rows.forEach((r, i) => { if (r.getBoundingClientRect().top < innerHeight * 0.5) idx = i; });
-    rows.forEach((r, i) => r.classList.toggle("act", i === idx));
-    if (idx !== lastJob) { lastJob = idx; setYear(idx); }
-  }
 
   // ---------- reversible reveals: progress follows position, both directions ----------
   let revealEls = [], bands = [];
-  const root = document.documentElement.style;
   function collect() {
+    revealEls.forEach((el) => nearIO.unobserve(el)); bands.forEach((el) => nearIO.unobserve(el));
     revealEls = [...document.querySelectorAll(".scan, h2.sl")];
     bands = [...document.querySelectorAll(".band")];
     bands.forEach((b, i) => b.classList.toggle("flip", i % 2 === 1));
+    revealEls.forEach((el) => nearIO.observe(el)); bands.forEach((el) => nearIO.observe(el));
   }
-  function updateReveal() {
-    const vh = innerHeight;
-    if (reduced.matches) return;
-    revealEls.forEach((el) => {
+  function readReveal() {
+    if (reduced.matches) return null;
+    const vh = innerHeight, out = [];
+    for (const el of revealEls) {
+      if (!near.has(el)) continue;
       const r = el.getBoundingClientRect();
-      if (r.top > vh * 1.2 || r.bottom < -vh * 0.4) return;
       const p = clamp((vh * 0.98 - r.top) / (vh * 0.36));   // entering from below
       // leaving through the top (blocks inside a pinned stage stay put, so they never sink)
       const q = el.closest(".hpin, .atlas") ? 1 : clamp((r.bottom - vh * 0.06) / (vh * 0.32));
-      el.style.setProperty("--p", p.toFixed(3));
-      el.style.setProperty("--q", q.toFixed(3));
-    });
-    bands.forEach((b) => {
+      out.push([el, "--p", p.toFixed(3)], [el, "--q", q.toFixed(3)]);
+    }
+    for (const b of bands) {
+      if (!near.has(b)) continue;
       const r = b.getBoundingClientRect();
-      if (r.top > vh || r.bottom < 0) return;
-      b.style.setProperty("--e", ((1 - clamp((vh - r.top) / (vh * 0.7))) * 110).toFixed(1) + "px");
-    });
+      if (r.top > vh || r.bottom < 0) continue;
+      out.push([b, "--e", ((1 - clamp((vh - r.top) / (vh * 0.7))) * 110).toFixed(1) + "px"]);
+    }
+    return () => out.forEach(([el, k, v]) => { if (el.style.getPropertyValue(k) !== v) el.style.setProperty(k, v); });
   }
 
   // ---------- scroll velocity: drives heading shear, the field and the speed meter ----------
@@ -153,36 +117,65 @@ export function initScroll({ sections, ladder, jobs, setYear, film }) {
     motion.vel += ((dy * 16) / dt - motion.vel) * 0.18;
     if (Math.abs(motion.vel) < 0.02) motion.vel = 0;
     motion.y = scrollY;
-    const v = reduced.matches ? 0 : clamp(motion.vel, -60, 60);
-    root.setProperty("--vel", v.toFixed(2));
-    root.setProperty("--av", Math.abs(v).toFixed(2));
+  }
+  function writeVelocity() {
+    const v = reduced.matches ? 0 : clamp(motion.vel, -60, 60), key = v.toFixed(1), abs = Math.abs(v).toFixed(1);
+    for (const h of revealEls) {
+      if (h.tagName !== "H2" || !near.has(h) || h.style.getPropertyValue("--vel") === key) continue;
+      h.style.setProperty("--vel", key); h.style.setProperty("--av", abs);
+    }
     const spd = $("#spd"); if (spd) spd.style.setProperty("--s", Math.min(1, Math.abs(v) / 40).toFixed(3));
   }
 
-  // ---------- progress rail ----------
-  function updateHud() {
+  // ---------- current section: one answer for the side index and the top bar ----------
+  // Section tops are read live from the layout (offsetTop through the offset parents), so they stay
+  // right when tall blocks set their own height after load (the career slider, the card table) and
+  // are not thrown off by transforms (the portal twists <main> while it plays). The current section
+  // is the last one whose top has passed 40% of the screen below the top bar; above the first one
+  // the hero is current, and the top bar then marks nothing.
+  const docTop = (el) => { let y = 0; for (let n = el; n; n = n.offsetParent) y += n.offsetTop; return y; };
+  function measure() {
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    atlasSticky = getComputedStyle($("#atlas")).position === "sticky";
+  }
+  let lastCur = null, lastPct = "";
+  function writeHud() {
+    const line = scrollY + TOP + (innerHeight - TOP) * 0.4;
     let cur = sections[0];
-    sections.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.4) cur = id; });
-    document.querySelectorAll("#hud a").forEach((a) => a.setAttribute("aria-current", a.dataset.id === cur));
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const pct = $("#pct"); if (pct) pct.textContent = Math.round(clamp(scrollY / Math.max(1, max)) * 100) + "%";
+    for (const id of sections) { const el = document.getElementById(id); if (el && docTop(el) <= line) cur = id; }
+    if (cur !== lastCur) {
+      lastCur = cur;
+      document.querySelectorAll("#hud a").forEach((a) => a.setAttribute("aria-current", String(a.dataset.id === cur)));
+      document.querySelectorAll("#nav a").forEach((a) => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + cur)));
+    }
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const pct = Math.round(clamp(scrollY / maxScroll) * 100) + "%";
+    if (pct !== lastPct) { lastPct = pct; const el = $("#pct"); if (el) el.textContent = pct; }
   }
 
   let raf = 0;
   const frame = (now = performance.now()) => {
     raf = 0;
-    updateVelocity(now); updateHud(); updateAtlas(); updateTrack(); updateExp(); updateReveal();
+    updateVelocity(now);
+    // read phase
+    const writes = [readAtlas(), readReveal()];
+    // write phase
+    writeVelocity(); writeHud();
+    writes.forEach((w) => w?.());
     if (motion.vel !== 0) raf = requestAnimationFrame(frame); // keep easing the velocity back to rest
   };
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(frame); };
   addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", () => { layoutTrack(); onScroll(); });
-  pinnedMQ.addEventListener("change", () => { layoutTrack(); onScroll(); });
+  addEventListener("resize", () => { measure(); onScroll(); });
 
   return {
     refresh() {
-      lastJob = -1; collect(); layoutTrack(); frame();
-      if (!atlasPinned()) {
+      collect(); measure(); lastCur = null;
+      // the observer reports asynchronously; seed the near set so the first frame is right
+      const vh = innerHeight;
+      [...revealEls, ...bands, scrolly].forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom > -vh / 2 && r.top < vh * 1.5) near.add(el); });
+      frame();
+      if (!atlasSticky) {
         if (atlasSeen || reduced.matches) timerLadder(Math.max(0, lastStep));
         else setStep(0);
       }

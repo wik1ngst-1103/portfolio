@@ -22,8 +22,8 @@ export function createTraceScene({ canvas, stage, labelsEl, layers, nodes, reque
     mats.push(m); return m;
   };
   function readColors() {
-    col.ink = new THREE.Color(cssVar("--ink")); col.ink2 = new THREE.Color(cssVar("--ink2")); col.ink3 = new THREE.Color(cssVar("--ink3"));
-    col.acc = new THREE.Color(cssVar("--acc")); col.panel = new THREE.Color(cssVar("--panel")); col.bg = new THREE.Color(cssVar("--bg")); col.bg2 = new THREE.Color(cssVar("--bg2"));
+    col.ink = new THREE.Color(cssVar("--ink", stage)); col.ink2 = new THREE.Color(cssVar("--ink2", stage)); col.ink3 = new THREE.Color(cssVar("--ink3", stage));
+    col.acc = new THREE.Color(cssVar("--acc", stage)); col.panel = new THREE.Color(cssVar("--panel", stage)); col.bg = new THREE.Color(cssVar("--bg", stage)); col.bg2 = new THREE.Color(cssVar("--bg2", stage));
   }
   readColors();
 

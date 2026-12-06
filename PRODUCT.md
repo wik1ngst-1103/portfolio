@@ -37,7 +37,7 @@ Personal portfolio of Lê Thanh Sơn (handle WiK1ngST, GitHub `thanhson0514`), a
 ## Page Structure
 
 1. Hero: name, role, pitch, and the request trace (3D system diagram + span waterfall).
-2. Open source: Plan Atlas as a pinned scroll story with its two films, then cc-monitor.
+2. Open source: Plan Atlas as one pinned block (timeline, films, about), its two principles inside the about, then one screen with the Wiklabs and tech-blog cards on a diagonal (the blog no longer has its own band).
 3. About: statement, key facts (including the "expanding into" line), GitHub numbers.
 4. Experience: commit graph of jobs with a rolling year.
 5. Projects at Baezeni: horizontal track of eight workstreams with commit counts.
@@ -57,7 +57,7 @@ Personal portfolio of Lê Thanh Sơn (handle WiK1ngST, GitHub `thanhson0514`), a
 ## Brand Commitments
 
 - Name: Lê Thanh Sơn; handle WiK1ngST; GitHub thanhson0514.
-- Logo: the WK1 crown mark (redrawn as an inline SVG symbol, crown in the accent colour) used in the top bar, footer and favicon; the WiK1ngST wordmark beside it on wide screens. The wordmark is currently set in Archivo; replace it with the owner's SVG when available.
+- Logo (December 2026): the **WK1** letters of the original mark under a new crown, a **blue-whale fluke** whose two lobes are the two fish of **Pisces** (the owner's sign) and whose middle point is an orange **wish drop** ("Wist": WiK1ngST = Wi + K1ng + ST). Crown in the accent colour, letters in ink. An earlier whale-only mark (an S-curved body) was rejected by the owner as reading odd and losing the letters; keep the letters as the base. Inline SVG symbols `#logo-mark` and `#logo-drop` in `index.html`; source files in `assets/logo/` (`mark.svg` for light grounds, `mark-on-dark.svg`, `favicon.svg`). Wordmark: WiK1ngST with Wi and ST in heavy Archivo, K1ng lighter in the middle (reads as WiST first), and the dot of the i replaced by the orange drop; hidden on phones.
 
 ## Evidence on Hand
 
@@ -65,7 +65,7 @@ All factual content lives in `data/` and must be preserved, not invented:
 
 - `JOBS`: Baezeni (05/2023 → now, BIM-hub · CDE/ADSCivil; ~2.4K commits, top contributor, 90 NestJS modules), VSEC, IKAME, Appota, freelance since 2021.
 - `PROJECTS`: eight CDE workstreams with commit counts (keyword estimates that overlap; the page says so).
-- Open source: Plan Atlas (Rust · Svelte · SQLite · MCP, MIT, in development; copy follows its README) and cc-monitor (Rust · Tauri, MIT).
+- Open source: Plan Atlas (Rust · Svelte · SQLite · MCP, MIT, in development; copy follows its README) and Wiklabs, the hub site that gathers the tools (Plan Atlas, ccmon, a third in progress; static HTML/CSS/JS with three.js and anime.js). Its repo is private and the site is not deployed yet, so the card has no links until they are public; cc-monitor (ccmon) no longer has its own card and is mentioned inside the Wiklabs copy.
 - `ACH`: awards, certificates (HackerRank links), research and activities.
 - `SPEC`: the tools used daily, grouped by layer (scores in the data are no longer displayed).
 
