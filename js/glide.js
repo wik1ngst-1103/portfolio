@@ -51,7 +51,8 @@ export function initGlide({ hero, first, label, story, names = {}, chapter = nul
   measure();
   new ResizeObserver(() => { measure(); sync(); }).observe(hero);
   addEventListener("resize", measure);
-  addEventListener("load", measure);
+  // main.js may be imported after the load event (js boot is deferred on a splash visit): run now if it has passed
+  if (document.readyState === "complete") measure(); else addEventListener("load", measure);
 
   // stops are read and measured live: they may be rendered after this runs (or again on a language
   // switch), and content above them changes height as it renders. stopsIn: an array or a function.
@@ -214,7 +215,7 @@ export function initGlide({ hero, first, label, story, names = {}, chapter = nul
     if (t) glideTo(t);   // a settle is never a chapter change
   }
   addEventListener("scroll", () => { sync(); clearTimeout(settleT); settleT = setTimeout(settle, 160); }, { passive: true });
-  addEventListener("load", () => setTimeout(settle, 250));   // after the browser restores the scroll position
+  if (document.readyState === "complete") setTimeout(settle, 250); else addEventListener("load", () => setTimeout(settle, 250));   // after the browser restores the scroll position
   sync();
 
   addEventListener("keydown", (e) => {

@@ -235,7 +235,7 @@ function renderProjects() {
   $("#deal-ticks").innerHTML = PROJECTS.map((p, i) => `<a href="#card-${i}" aria-label="${esc(L(p.title))}"><i></i></a>`).join("");
   $("#projects").innerHTML = PROJECTS.map((p, i) => `
     <li class="pcard${p.active ? " live" : ""}" aria-roledescription="card">
-      <div class="pc-face pc-back" aria-hidden="true"><svg viewBox="360 430 520 300"><use href="#logo-mark"/></svg><i>${pad(i + 1)} / ${pad(n)}</i></div>
+      <div class="pc-face pc-back" aria-hidden="true"><svg><use href="#logo-mark"/></svg><i>${pad(i + 1)} / ${pad(n)}</i></div>
       <article class="pc-face pc-front">
         <p class="pc-top"><span class="pc-no">${pad(i + 1)} / ${pad(n)}</span>${p.active ? `<em>${esc(t("now"))}</em>` : ""}<span class="pc-ct"><b>${esc(p.commits)}</b> ${esc(t("commits"))}</span></p>
         <span class="pc-meter" style="--v:${(num(p) / max).toFixed(3)}"><i></i></span>
@@ -340,9 +340,13 @@ async function startScene() {
   const { createTraceScene } = await import("./trace-scene.js");
   scene = createTraceScene({ canvas: $("#trace-canvas"), stage: $("#stage"), labelsEl: $("#trace-labels"), layers: LAYERS, nodes: NODES, requests: REQUESTS, trace, L, onNode: openNode });
 }
-startScene().catch(() => { $("#trace-fallback").hidden = false; }).finally(() => {
+// the hero's render loops run while the hero is on screen, and not under the splash once they have warmed up
+const splashUp = !!document.querySelector(".splash-screen");
+let heroOn = false, heroHold = false;
+const heroVis = () => { const v = heroOn && !heroHold; trace.setVisible(v); scene?.setVisible(v); };
+const sceneReady = startScene().catch(() => { $("#trace-fallback").hidden = false; }).finally(() => {
   trace.start();
-  watchVisible($("#hero"), (v) => { trace.setVisible(v); scene?.setVisible(v); }, "0px");
+  watchVisible($("#hero"), (v) => { heroOn = v; heroVis(); }, "0px");
 });
 
 // ---------- hero clock: local time in Hanoi, ticking while the hero is on screen ----------
@@ -355,7 +359,15 @@ tick(); setInterval(tick, 1000);
 watchVisible($("#hero"), (v) => { clockOn = v; tick(); }, "0px");
 
 // ---------- background field: a point terrain you fly through as the page scrolls ----------
-if (hasWebGL()) import("./field.js").then(({ createField }) => createField($("#field"), $("#hero"))).catch(() => {});
+const fieldReady = hasWebGL() ? import("./field.js").then(({ createField }) => createField($("#field"), $("#hero"))).catch(() => {}) : null;
+// the splash (index.html) lifts once these are up, so their shader compiles and first frames happen behind it;
+// two animation frames more so the first renders have been drawn
+window.__heroReady = Promise.all([sceneReady, fieldReady]).then(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))).then(() => {
+  // warmed up (shaders compiled, first frames drawn): hold still while the splash intro plays, resume once it is gone
+  if (!splashUp || window.__splashGone) return;
+  heroHold = true; heroVis();
+  document.addEventListener("splash:gone", () => { heroHold = false; heroVis(); }, { once: true });
+});
 
 // ---------- scroll-driven pieces ----------
 const scroll = initScroll({ sections: ["hero", ...SECTIONS], ladder: PLAN_ATLAS.ladder, film: () => film,

@@ -1,0 +1,11 @@
+{
+  "name": "Lê Thanh Sơn · Full Stack Developer",
+  "short_name": "WiK1ngST",
+  "icons": [
+    { "src": "assets/logo/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/logo/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#121110",
+  "background_color": "#121110",
+  "display": "standalone"
+}
