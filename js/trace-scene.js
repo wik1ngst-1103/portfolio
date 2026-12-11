@@ -2,13 +2,13 @@
 // packet follows the hops of whichever request the trace player is running.
 
 import * as THREE from "three";
-import { cssVar, onThemeChange, reduced, esc } from "./fx.js";
+import { cssVar, onThemeChange, reduced, esc, compact } from "./fx.js";
 
 const PLATE_W = 34, PLATE_D = 20, GAP = 10.5, NODE = { w: 6, h: 1.6, d: 3.6 };
 
 export function createTraceScene({ canvas, stage, labelsEl, layers, nodes, requests, trace, L, onNode }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, compact.matches ? 1.5 : 2));
   const scene = new THREE.Scene();
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -200, 400);
   const rig = new THREE.Group(); scene.add(rig);
@@ -164,9 +164,13 @@ export function createTraceScene({ canvas, stage, labelsEl, layers, nodes, reque
       const v = new THREE.Vector3(x, y, z).applyMatrix4(cam.matrixWorldInverse);
       x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
     }
-    const half = Math.max((y1 - y0) / 2 * 1.08, ((x1 - x0) / 2 + (W < 640 ? 15 : 9)) / aspect);
-    const cy = (y0 + y1) / 2;
-    cam.left = -half * aspect; cam.right = half * aspect; cam.top = half + cy; cam.bottom = -half + cy;
+    // the layer names hang off the plates' left edge: a narrow stage keeps a fixed strip of px for them
+    // on the left and fits the stack in the rest, instead of padding both sides in world units
+    const narrow = W < 640, m = narrow ? 1.5 : 9, strip = narrow ? Math.min(96, W * 0.26) : 0;
+    const spanX = (x1 - x0 + 2 * m) / (1 - strip / W);
+    const half = Math.max((y1 - y0) / 2 * 1.08, spanX / 2 / aspect);
+    const cy = (y0 + y1) / 2, right = narrow ? x1 + m : half * aspect;
+    cam.left = right - 2 * half * aspect; cam.right = right; cam.top = half + cy; cam.bottom = -half + cy;
     cam.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(stage); resize();

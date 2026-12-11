@@ -54,6 +54,7 @@ function renderStatic() {
   document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
   document.querySelectorAll("h2.sl").forEach(sliceHeading);
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  $("#menu-btn").setAttribute("aria-label", t("menu"));
   $("#to-top").setAttribute("aria-label", t("toTop")); $("#to-top").title = t("toTop");
   $("#present-btn").setAttribute("aria-label", t("presentStart")); $("#present-btn").title = `${t("presentStart")} · ${t("presentNote")}`;
   $("#presenter").setAttribute("aria-label", t("presentLabel"));
@@ -483,6 +484,17 @@ booted = true;
   upd();
 }
 initProfile($("#pf"));
+
+// compact screens: the section links live in a sheet under the top bar, opened by the menu button
+{
+  const btn = $("#menu-btn"), bar = $(".topbar");
+  const set = (open) => { bar.classList.toggle("menu-open", open); btn.setAttribute("aria-expanded", String(open)); };
+  btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+  $("#nav").addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && bar.classList.contains("menu-open")) { set(false); btn.focus(); } });
+  document.addEventListener("pointerdown", (e) => { if (bar.classList.contains("menu-open") && !bar.contains(e.target)) set(false); });
+  addEventListener("scroll", () => { if (bar.classList.contains("menu-open") && !bar.matches(":focus-within")) set(false); }, { passive: true });
+}
 document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
   if (b.dataset.lang === lang) return;
   lang = b.dataset.lang;

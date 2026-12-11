@@ -14,7 +14,7 @@
 // refreshed when the hero resizes. The glide writes one scroll position per frame.
 // Reduced motion, or anime.js failing to load: an instant (or native smooth) jump.
 
-import { reduced, docTop } from "./fx.js";
+import { reduced, compact, docTop } from "./fx.js";
 import { loadAnime } from "./anime.js";
 import { playPortal } from "./portal.js";
 
@@ -81,7 +81,8 @@ export function initGlide({ hero, first, label, story, names = {}, chapter = nul
     return null;
   }
   const inStops = () => { const ys = stopYs(); return ys.length > 0 && scrollY >= ys[0] - screen() - 16 && scrollY <= ys[ys.length - 1] + BAND; };
-  const inZone = () => scrollY <= firstY + BAND || (gate && scrollY >= gate.last - 4 && scrollY <= gate.nextY + BAND) || inStops();
+  // on compact screens nothing snaps: swipes scroll the page natively (links still glide)
+  const inZone = () => !compact.matches && (scrollY <= firstY + BAND || (gate && scrollY >= gate.last - 4 && scrollY <= gate.nextY + BAND) || inStops());
   const canGoDown = () => !!downTarget();
   const canGoUp = () => !!upTarget();
   const isHome = (el) => el === hero || el.id === "top";
@@ -207,7 +208,7 @@ export function initGlide({ hero, first, label, story, names = {}, chapter = nul
   // Keyboard focus inside the hero wins, so the trace console stays reachable with Tab.
   let settleT = 0;
   function settle() {
-    if (presenting() || busy || performance.now() < lockUntil || reduced.matches) return;
+    if (presenting() || busy || performance.now() < lockUntil || reduced.matches || compact.matches) return;
     if (scrollY <= ARM || scrollY >= firstY - 8) return;
     const a = document.activeElement;
     if (a && a !== document.body && hero.contains(a)) return;
@@ -217,6 +218,7 @@ export function initGlide({ hero, first, label, story, names = {}, chapter = nul
   addEventListener("scroll", () => { sync(); clearTimeout(settleT); settleT = setTimeout(settle, 160); }, { passive: true });
   if (document.readyState === "complete") setTimeout(settle, 250); else addEventListener("load", () => setTimeout(settle, 250));   // after the browser restores the scroll position
   sync();
+  compact.addEventListener("change", () => { measure(); sync(); });
 
   addEventListener("keydown", (e) => {
     if (presenting()) return;   // Space and the arrows belong to the presentation then

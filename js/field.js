@@ -4,13 +4,13 @@
 
 import * as THREE from "three";
 import { motion } from "./scroll.js";
-import { cssVar, isLight, onThemeChange, reduced, clamp } from "./fx.js";
+import { cssVar, isLight, onThemeChange, reduced, clamp, compact } from "./fx.js";
 
 const COLS = 120, ROWS = 160, STEP = 1.5, DEPTH = ROWS * STEP;
 
 export function createField(canvas, hero) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
-  const pr = Math.min(devicePixelRatio, 1.5);
+  const pr = Math.min(devicePixelRatio, compact.matches ? 1 : 1.5);   // a full-screen backdrop: phones draw it at 1x
   renderer.setPixelRatio(pr);
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(58, 1, 0.1, 400);

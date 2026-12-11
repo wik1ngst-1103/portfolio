@@ -1257,3 +1257,107 @@ html.splash .splash-screen.out .sp-in { animation: sp-lift .8s cubic-bezier(.76,
 @keyframes in-stage { from { opacity: 0; } }
 @keyframes in-mark { from { opacity: 0; transform: scale(.4) rotate(-25deg); } }
 @media (prefers-reduced-motion: reduce) { .splash-screen { display: none !important; } }
+
+/* ---------- compact screens (phones, narrow tablets) ----------
+   Mirrors `compact` in js/fx.js (max-width: 960px): the page scrolls natively there. The pinned
+   one-screen pieces (experience slider, project deal) become plain stacked lists, the section
+   links open as a sheet from the menu button, desktop-only tools step aside. */
+.menu-btn { display: none; }
+.hint-touch { display: none; }
+.menu-btn .m1, .menu-btn .m2, .menu-btn .m3 { transition: transform .3s var(--ease), opacity .2s; transform-origin: 12px 12px; }
+.topbar.menu-open .menu-btn .m1 { transform: translateY(5px) rotate(45deg); }
+.topbar.menu-open .menu-btn .m2 { opacity: 0; }
+.topbar.menu-open .menu-btn .m3 { transform: translateY(-5px) rotate(-45deg); }
+
+@media (max-width: 960px) {
+  /* top bar: logo, tools, menu; the links drop down as a sheet */
+  .topbar { gap: 10px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .tools { margin-left: auto; gap: 6px; }
+  .menu-btn { display: inline-flex; }
+  #inspect-btn { display: none; }
+  .tool { height: 40px; } .tool.sq { width: 40px; }
+  .lang button { height: 38px; padding: 0 11px; }
+  .links { display: flex; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; overflow: auto; max-height: calc(100svh - 56px);
+    padding: 6px max(16px, env(safe-area-inset-left)) 14px; background: var(--bg); border-bottom: 1px solid var(--line2);
+    box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .5);
+    opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .22s, transform .3s var(--ease), visibility 0s .3s; }
+  .topbar.menu-open .links { opacity: 1; visibility: visible; transform: none; transition: opacity .22s, transform .3s var(--ease); }
+  .links a { padding: 14px 4px; font-size: 17px; color: var(--ink); border-bottom: 1px solid var(--line); border-radius: 0; }
+  .links a:last-child { border-bottom: 0; }
+  .links a[aria-current="true"] { box-shadow: inset 3px 0 0 var(--acc); padding-left: 14px; color: var(--acc); }
+
+  /* hero: copy first, the trace below, readable without the pinned stage */
+  .hero { min-height: 0; }
+  .hero-copy { padding-top: 36px; }
+  .lede { font-size: 16px; margin: 18px 0 22px; }
+  .actions .btn { flex: 1 1 auto; justify-content: center; }
+  .stage { height: min(56svh, 460px); }
+
+  /* about: two pages read as one flowing section */
+  .about-page { min-height: 0; }
+  .ab-next { display: none; }
+
+  /* experience: stacked jobs, newest at the bottom like the timeline */
+  .jobs-scroller { height: auto !important; }
+  .jobs-stage { position: static; height: auto; overflow: visible; display: block; }
+  .jp-line { display: none; }
+  .jobs-track { display: block; width: 100%; transform: none !important; }
+  .job-page { display: block; overflow: hidden; border-top: 1px dashed var(--line); }
+  .job-page:first-child { border-top: 0; }
+  .jp { padding-top: 48px; padding-bottom: 48px; }
+  .jp-main > :not(.jp-year) { opacity: 1; transform: none; }
+  .jp-year { translate: 0 0; top: 22px; right: 0; font-size: clamp(72px, 14vw, 130px); opacity: .7; }
+  .jp-co { font-size: clamp(38px, 11vw, 64px); overflow-wrap: anywhere; }
+  .jp-co em { display: inline-block; margin: 0 0 0 10px; vertical-align: middle; }
+  .jp-role { font-size: 17px; }
+  .jp-cols { margin-top: 22px; gap: 20px; }
+
+  /* projects: the deal becomes a list of face-up cards */
+  .deal-scroller { height: auto !important; }
+  .deal-stage { position: static; height: auto; overflow: visible; display: block; }
+  .deal-head { display: block; padding-top: 64px; padding-bottom: 20px; }
+  .deal-head .deal-h { font-size: clamp(30px, 8vw, 44px); }
+  .deal-desc { display: block; margin-top: 12px; }
+  .deal-idx, .pile-tag, .deal-ticks, .deal-scan { display: none; }
+  .table { perspective: none; padding: 0 max(4vw, 16px); }
+  .hand { position: static; display: grid; gap: 18px; max-width: 720px; margin: 0 auto; }
+  .pcard { position: relative; left: auto; top: auto; width: auto; transform: none !important; z-index: auto !important; cursor: auto; }
+  .pcard .pc-back { display: none; }
+  .pcard .pc-front { visibility: visible; padding: 20px 18px; }
+  .pc-title { font-size: clamp(24px, 6.4vw, 32px); }
+  .deal-foot { padding-top: 20px; padding-bottom: 56px; }
+  .hint-wide { display: none; } .hint-touch { display: inline; }
+
+  /* profile card: keep the stickers inside the screen */
+  .pf { max-width: min(380px, 100%); }
+  .pf-note { right: 0; top: -36px; }
+  .pf-st.s1 { left: 0; } .pf-st.s2 { right: 0; }
+  .pf-doodle { left: -6px; }
+  .pf-facts dt { padding-right: 12px; }
+
+  /* floating controls clear the home indicator */
+  .to-top { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); }
+  .presenter { bottom: max(12px, env(safe-area-inset-bottom)); }
+  .foot { padding-right: 80px; padding-bottom: max(18px, env(safe-area-inset-bottom)); flex-wrap: wrap; }
+
+  /* chapter cards: smaller frame on a phone */
+  .ch-title { font-size: clamp(34px, 10vw, 56px); }
+  .ch-meta { font-size: 10.5px; }
+}
+@media (max-width: 960px) and (max-height: 820px) { .deal-desc { display: block; } }
+@media (max-width: 960px) and (max-height: 700px) { .pc-brief { display: block; } }
+@media (max-width: 600px) {
+  .jp-year { display: none; }   /* the kicker already carries the dates; the big year would sit on the name */
+  .labels { font-size: 10.5px; }
+}
+@media (max-width: 420px) {
+  .pf-ico.i1 { left: 4px; } .pf-ico.i2 { right: 4px; }
+  .pf-st { font-size: 12px; padding: 6px 10px; }
+  .pf-note { display: none; }
+  .jp-diff li { padding-left: 34px; } .jp-diff li::before { left: 12px; }
+}
+/* touch: nothing waits for a hover, tap targets are full size */
+@media (hover: none) {
+  .btn:hover, .tool.sq:hover svg, .to-top:hover svg { transform: none; }
+  .reqs button { min-height: 40px; }
+}

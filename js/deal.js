@@ -6,8 +6,10 @@
 // back runs it in reverse. Markers one screen apart (#card-0 … #card-N) are the glide stops, so one
 // wheel step deals exactly one card. The index in the header (03 / 08) and the ticks follow p.
 // Reduced motion keeps the same positions, without the flip in between (the card just swaps).
+// Compact screens (phones): no table. The cards stack face up in a plain list that scrolls
+// natively; each marker sits on its card so the #card-i links still land on it.
 
-import { reduced, docTop } from "./fx.js";
+import { reduced, compact, docTop } from "./fx.js";
 
 const TOP = 56;   // sticky top bar
 const ease = (t) => t * t * (3 - 2 * t);
@@ -15,7 +17,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 
 export function initDeal(root) {
   if (!root) return { refresh() {} };
-  let cards = [], ticks = [], n = 1, screen = 1, raf = 0, cur = -1, num = null, cnt = null, deckN = null, pileN = null, table = null;
+  let lastW = 0, lastH = 0, cards = [], ticks = [], n = 1, screen = 1, raf = 0, cur = -1, num = null, cnt = null, deckN = null, pileN = null, table = null;
 
   function refresh() {
     cards = [...root.querySelectorAll(".pcard")];
@@ -26,6 +28,8 @@ export function initDeal(root) {
     table = root.querySelector(".table");
     n = Math.max(1, cards.length);
     if (total) total.textContent = `/ ${String(n).padStart(2, "0")}`;
+    if (compact.matches) { flat(); return; }
+    lastW = innerWidth; lastH = innerHeight;
     screen = innerHeight - TOP;
     root.style.height = `${n * screen}px`;
     root.querySelectorAll(".deal-stop").forEach((m, i) => (m.style.top = `${i * screen}px`));
@@ -33,9 +37,16 @@ export function initDeal(root) {
     frame();
   }
 
+  function flat() {
+    root.style.height = "";
+    cards.forEach((c) => { c.style.transform = ""; c.style.zIndex = ""; c.classList.remove("flip", "down", "is-cur"); c.removeAttribute("aria-hidden"); });
+    root.querySelectorAll(".deal-stop").forEach((m, i) => { const c = cards[i]; m.style.top = c ? `${docTop(c) - docTop(root)}px` : "0px"; });
+    if (cnt) cnt.textContent = `${String(n).padStart(2, "0")}`;
+    cur = -1;
+  }
   function frame() {
     raf = 0;
-    if (!table || !cards.length) return;
+    if (!table || !cards.length || compact.matches) return;
     // layout offsets, not the on-screen rect (which the portal distorts)
     const p = Math.min(n - 1, Math.max(0, (scrollY + TOP - docTop(root)) / screen));
     const W = table.clientWidth, narrow = W < 900;
@@ -87,13 +98,19 @@ export function initDeal(root) {
   // so the glide carries it)
   root.addEventListener("click", (e) => {
     const c = e.target.closest(".pcard");
-    if (!c || c.classList.contains("is-cur")) return;
+    if (!c || compact.matches || c.classList.contains("is-cur")) return;
     const i = cards.indexOf(c), to = i > cur ? cur + 1 : cur - 1;
     ticks[to]?.click();
   });
 
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
-  addEventListener("resize", refresh);
+  // only a real resize re-measures (a phone's toolbar changes innerHeight while scrolling)
+  addEventListener("resize", () => {
+    if (compact.matches) { flat(); return; }
+    if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 140) refresh();
+  });
+  compact.addEventListener("change", refresh);
+  new ResizeObserver(() => { if (compact.matches) flat(); }).observe(root);
   refresh();
   return { refresh };
 }

@@ -1,6 +1,9 @@
 // Small shared helpers for motion and visibility.
 
 export const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+// Phones and narrow tablets: the page scrolls naturally there. No glide snapping, no pinned
+// one-screen sliders (experience, projects); those sections stack vertically instead.
+export const compact = matchMedia("(max-width: 960px)");
 
 // Calls cb(true/false) as the element enters or leaves the viewport.
 export function watchVisible(el, cb, rootMargin = "100px") {

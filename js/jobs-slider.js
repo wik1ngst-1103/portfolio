@@ -7,9 +7,11 @@
 //   and shrinks as it leaves, the big year behind it moves at its own pace (parallax)
 // - the slide that becomes current rolls its year like an odometer from 0000 up to the milestone,
 //   decodes the company name, and its timeline node sends out a ping; a dot rides the head of the fill
-// Narrow screens get the same behaviour; reduced motion keeps the slide, without the effects.
+// Compact screens (phones): no pinning. The slides stack vertically and scroll natively; each
+// marker sits on its slide so the #job-i links still land on it. Reduced motion keeps the slide,
+// without the effects.
 
-import { reduced, docTop } from "./fx.js";
+import { reduced, compact, docTop } from "./fx.js";
 
 const GLYPHS = "!<>-_/[]{}=+*^?#01";
 function decode(h) {
@@ -31,7 +33,7 @@ const TOP = 56;   // sticky top bar
 
 export function initJobsSlider(root) {
   if (!root) return { refresh() {}, replay() {} };
-  let track = null, fill = null, line = null, nodes = [], slides = [], n = 1, top = 0, screen = 1, cur = -1, raf = 0;
+  let lastW = 0, lastH = 0, track = null, fill = null, line = null, nodes = [], slides = [], n = 1, top = 0, screen = 1, cur = -1, raf = 0;
 
   function refresh() {
     track = root.querySelector(".jobs-track");
@@ -40,6 +42,8 @@ export function initJobsSlider(root) {
     slides = [...root.querySelectorAll(".job-page")];
     line = root.querySelector(".jp-line");
     n = Math.max(1, nodes.length);
+    if (compact.matches) { flat(); return; }
+    lastW = innerWidth; lastH = innerHeight;
     screen = innerHeight - TOP;
     // the section's height and the markers are set here in px, from the same screen as p,
     // so a glide onto marker i always lands on slide i
@@ -49,9 +53,17 @@ export function initJobsSlider(root) {
     cur = -1;
     frame();
   }
+  // compact: drop everything the slider wrote, pin each marker to its slide
+  function flat() {
+    root.style.height = "";
+    if (track) track.style.transform = "";
+    slides.forEach((s) => { s.style.removeProperty("--d"); s.style.removeProperty("--a"); s.querySelector(".jp-year")?.classList.add("roll"); });
+    root.querySelectorAll(".job-stop").forEach((m, i) => (m.style.top = slides[i] ? `${docTop(slides[i]) - docTop(root)}px` : "0px"));
+    cur = -1;
+  }
   function frame() {
     raf = 0;
-    if (!track) return;
+    if (!track || compact.matches) return;
     // layout offsets (not the on-screen rect, which the portal distorts); content above may change height
     const t0 = docTop(root) - scrollY;
     top = t0 + scrollY - TOP;
@@ -89,9 +101,16 @@ export function initJobsSlider(root) {
   }
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(frame); };
   addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", refresh);
+  // a phone's toolbar showing or hiding changes innerHeight by a few dozen px while scrolling:
+  // resizing the section then would make the page jump, so only a real resize re-measures
+  addEventListener("resize", () => {
+    if (compact.matches) { flat(); return; }
+    if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 140) refresh();
+  });
+  compact.addEventListener("change", refresh);
+  new ResizeObserver(() => { if (compact.matches) flat(); }).observe(root);   // fonts, language switch
   refresh();
   // play the current slide's effects again (after the chapter card has lifted)
-  function replay() { slides.forEach((s) => s.querySelector(".jp-year")?.classList.remove("roll")); cur = -2; frame(); }
+  function replay() { if (compact.matches) return; slides.forEach((s) => s.querySelector(".jp-year")?.classList.remove("roll")); cur = -2; frame(); }
   return { refresh, replay };
 }
